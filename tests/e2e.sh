@@ -1,0 +1,45 @@
+#!/bin/zsh
+# End-to-end test in a throw-away environment (no private data, no real CapCut projects touched):
+# synthetic footage -> spec -> narration -> test voice (macOS say) -> voice fit -> build -> check -> QA (+space)
+# -> space fill -> rebuild -> QA -> install into a FAKE CapCut folder -> EXISTING_UNCHANGED.
+# usage: tests/e2e.sh            (uses $AVS_CONFIG if set, otherwise creates a temp config)
+set -euo pipefail
+REPO="${0:A:h:h}"; S="$REPO/skills/video-director/scripts"; V="$REPO/skills/video-voiceover/scripts"
+TMP="$(mktemp -d /tmp/avs-e2e.XXXXXX)"
+MEDIA="$HOME/Movies/AVS-e2e-$(basename "$TMP")"          # must be inside ~/Movies (CapCut sandbox rule)
+cleanup() { rm -rf "${TMP:?}"; rm -rf "${MEDIA:?}"; }
+trap cleanup EXIT
+mkdir -p "$TMP/capcut" "$TMP/capcut/AVS_existing_user_project"; echo '{"keep":"me"}' > "$TMP/capcut/AVS_existing_user_project/draft_info.json"
+cat > "$TMP/studio.json" <<EOF
+{"workspace": "$TMP/ws", "scratch": "$TMP/scratch", "capcut_projects": "$TMP/capcut", "media_dir": "$MEDIA",
+ "draft_prefix": "AVS_", "base_draft": "AVS_BASE", "profile": "profiles/default"}
+EOF
+export AVS_CONFIG="$TMP/studio.json"
+step() { print -P "%F{cyan}== $1%f"; }
+[[ -x "$S/bin/qa_render" && -x "$S/bin/make_test_media" ]] || { step bootstrap; bash "$S/bootstrap.sh"; }
+step "synthetic footage";  "$S/bin/make_test_media" "$TMP/demo.mp4" 24
+step "base (synthetic)";   python3 -I "$S/make_base.py" --synthetic
+P="$TMP/ws/Projects/2026-01-01_demo"
+step "spec";               python3 -I "$REPO/examples/demo/make_demo.py" "$TMP/demo.mp4" "$P" en
+cd "$P"
+python3 -I "$S/validate_spec.py" work/DEMO_v1.base.json --files
+step "narration";          python3 -I "$S/voice_script.py" work/DEMO_v1.base.json voice/DEMO_v1.narration.json voice/DEMO_v1
+python3 -I "$V/vrew_sheet.py" voice/DEMO_v1 "test voice" >/dev/null
+step "test voice (say)";   python3 -I -c "print(' [[slnc 300]] '.join(l.strip() for l in open('voice/DEMO_v1.txt') if l.strip()))" > voice/DEMO_v1.say.txt
+say -v Samantha -r 210 -f voice/DEMO_v1.say.txt -o voice/DEMO_v1.testvoice.aiff
+step "voice fit";          python3 -I "$S/voice_fit.py" work/DEMO_v1.base.json voice/DEMO_v1.json voice/DEMO_v1.testvoice.aiff work/DEMO_v1.voice.json
+D="$TMP/scratch/drafts"
+step "build + check";      python3 -I "$S/build.py" "$D/AVS_BASE" "$D/AVS_Demo_EN_demo_v1a_20260101" work/DEMO_v1.voice.json
+python3 -I "$S/check.py" "$D/AVS_Demo_EN_demo_v1a_20260101"
+step "QA + space";         python3 -I "$S/qa.py" "$D/AVS_Demo_EN_demo_v1a_20260101" en --no-loop --spec work/DEMO_v1.voice.json || true
+step "space fill";         python3 -I "$S/space_fill.py" work/DEMO_v1.voice.json "$D/AVS_Demo_EN_demo_v1a_20260101" specs/DEMO_v1.json --graphics graphics/space
+step "rebuild + QA";       python3 -I "$S/build.py" "$D/AVS_BASE" "$D/AVS_Demo_EN_demo_v1_20260101" specs/DEMO_v1.json
+python3 -I "$S/check.py" "$D/AVS_Demo_EN_demo_v1_20260101"
+python3 -I "$S/qa.py" "$D/AVS_Demo_EN_demo_v1_20260101" en --no-loop --spec specs/DEMO_v1.json
+step "install into FAKE CapCut folder"
+OUT=$(zsh "$S/install_draft.sh" AVS_Demo_EN_demo_v1_20260101 2>&1); print -r -- "$OUT"
+[[ "$OUT" == *EXISTING_UNCHANGED* ]] || { print "install did not prove existing drafts unchanged"; exit 1; }
+[[ "$(cat "$TMP/capcut/AVS_existing_user_project/draft_info.json")" == '{"keep":"me"}' ]] || { print "existing project modified!"; exit 1; }
+grep -q "$MEDIA" "$TMP/capcut/AVS_Demo_EN_demo_v1_20260101/draft_info.json" || { print "media not staged under ~/Movies"; exit 1; }
+print -P "%F{green}E2E OK%f  (storyboard: $TMP/scratch/qa/AVS_Demo_EN_demo_v1_20260101/storyboard.jpg — deleted on exit; set KEEP=1 to keep)"
+[[ -n "${KEEP:-}" ]] && { trap - EXIT; print "kept: $TMP"; }

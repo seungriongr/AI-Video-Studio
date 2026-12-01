@@ -1,0 +1,204 @@
+{
+ "sources": [
+  {
+   "path": "/path/to/footage.mov",
+   "durationUs": 214633333,
+   "width": 1080,
+   "height": 1906
+  }
+ ],
+ "max_sec": 35,
+ "font": "/Applications/CapCut.app/Contents/Resources/Font/SystemFont/ja.ttf",
+ "highlight": "#FFC700",
+ "stroke": {
+  "color": "#000000",
+  "width": 0.08
+ },
+ "keywords": [
+  "Shop",
+  "Station"
+ ],
+ "shots": [
+  {
+   "src": 37,
+   "dur": 2.5,
+   "speed": 1
+  },
+  {
+   "src": 52.5,
+   "dur": 3,
+   "speed": 1.17
+  },
+  {
+   "src": 57,
+   "dur": 2.5,
+   "speed": 2
+  },
+  {
+   "src": 86,
+   "dur": 2.5,
+   "speed": 1.4
+  },
+  {
+   "src": 92.5,
+   "dur": 2.5,
+   "speed": 2.2
+  },
+  {
+   "src": 115,
+   "dur": 3,
+   "speed": 1.5
+  },
+  {
+   "src": 148,
+   "dur": 2.5,
+   "speed": 2
+  },
+  {
+   "src": 170,
+   "dur": 2,
+   "speed": 2
+  },
+  {
+   "src": 182,
+   "dur": 3,
+   "speed": 2
+  },
+  {
+   "src": 192,
+   "dur": 2,
+   "speed": 2.5
+  },
+  {
+   "src": 201,
+   "dur": 3,
+   "speed": 1.66
+  },
+  {
+   "src": 208,
+   "dur": 4,
+   "speed": 1.4
+  }
+ ],
+ "texts": [
+  {
+   "shot": 0,
+   "text": "Start here\nTurn left",
+   "y": 0.05,
+   "scale": 0.85,
+   "fx": "基础白立体投影",
+   "fx_native": true
+  },
+  {
+   "shot": 1,
+   "text": "Walk straight",
+   "y": 0.3,
+   "scale": 0.95
+  },
+  {
+   "shot": 2,
+   "text": "Keep going",
+   "scale": 0.76
+  },
+  {
+   "shot": 3,
+   "text": "Turn left\nAlmost there",
+   "scale": 0.76
+  },
+  {
+   "shot": 4,
+   "text": "Turn right",
+   "scale": 0.76
+  },
+  {
+   "shot": 5,
+   "text": "Cross here",
+   "y": 0.3,
+   "scale": 0.95,
+   "fx": "ART EN HAND-DRAWN M7 Watercolor",
+   "fx_native": true
+  },
+  {
+   "shot": 6,
+   "text": "Almost there",
+   "scale": 0.76
+  },
+  {
+   "shot": 7,
+   "text": "Arrived",
+   "scale": 0.76
+  },
+  {
+   "shot": 8,
+   "text": "Step 1",
+   "y": 0.3,
+   "scale": 1.1,
+   "fx": "ART EN HAND-DRAWN M7 Watercolor",
+   "fx_native": true
+  },
+  {
+   "shot": 9,
+   "text": "Step 2",
+   "scale": 0.76
+  },
+  {
+   "shot": 10,
+   "text": "Step 3",
+   "y": 0.3,
+   "scale": 0.95,
+   "fx": "ART EN HAND-DRAWN M7 Watercolor",
+   "fx_native": true
+  },
+  {
+   "shot": 11,
+   "text": "Look for the sign\nStart here",
+   "scale": 0.8,
+   "fx": "ART EN Multicolor Simple Red",
+   "fx_native": true
+  }
+ ],
+ "arrow": {
+  "name": "up arrow pointer ID",
+  "native": "up",
+  "anim": "anim:sticker_animation:loop",
+  "scale": 0.8
+ },
+ "arrows": [
+  {
+   "shot": 1,
+   "dir": "left"
+  },
+  {
+   "shot": 2,
+   "dir": "up"
+  },
+  {
+   "shot": 4,
+   "dir": "up"
+  },
+  {
+   "shot": 5,
+   "dir": "left"
+  },
+  {
+   "shot": 6,
+   "dir": "up"
+  },
+  {
+   "shot": 8,
+   "dir": "right"
+  },
+  {
+   "shot": 9,
+   "dir": "up"
+  },
+  {
+   "shot": 10,
+   "dir": "right"
+  },
+  {
+   "shot": 11,
+   "dir": "left"
+  }
+ ]
+}

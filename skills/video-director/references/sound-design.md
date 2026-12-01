@@ -1,0 +1,5 @@
+# Sound direction
+
+Plan sound with the narrative. Route guides prioritize clear directions; service stories may use real ambient luggage/door/transport sounds when safe; cinematic videos benefit from intentional dynamics. Keep voice, BGM and effects separable/editable when available. Existing builder supports source volume and one music track; do not imply multi-track SFX is implemented. Without a licensed track or audio template, leave music absent and report the limitation.
+
+Record asset source, license/usage confirmation, music intent, desired cut beats, source ambience decision and narrator voice per language. Voice clarity outranks music loudness; avoid clipping, abrupt cuts and excessive effects. Use a lower music level beneath narration and verify audibly on the actual export; numerical mix settings are not proof of loudness. Do not use a reference video's music unless usage rights are verified. Avoid private conversations. Verify pronunciation of real shop names, especially Korean/English names in zh-TW and ja.

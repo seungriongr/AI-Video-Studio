@@ -1,0 +1,18 @@
+# build products
+skills/*/scripts/bin/
+skills/*/scripts/.bin-build.*
+__pycache__/
+*.pyc
+# local data — never commit
+.scratch/
+/workspace/
+*.mov
+*.mp4
+*.m4a
+*.wav
+*.aiff
+*.mp3
+profiles/*/
+!profiles/default/
+config/studio.json
+.DS_Store

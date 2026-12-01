@@ -1,0 +1,27 @@
+{
+ "_comment": "How CapCut resources look on THIS machine after a human checked them (verified / unverified). arrow_native lists the native direction of common CapCut arrow stickers (public library names).",
+ "status": {},
+ "notes": {},
+ "arrow_native": {
+  "Static-Collage EN Arrow Mark": "up",
+  "Emphasis EN Upward Arrow": "up",
+  "Pixelated Up Arrow": "up",
+  "up arrow pointer ID": "up",
+  "RGB Arrow": "up",
+  "Emphasis EN Red Arrow 3d": "right",
+  "Arrow Function Element-18": "right",
+  "Collage Arrows EN - Left Arrow": "left",
+  "arrow yes": "diagonal"
+ },
+ "audio_template": {
+  "status": "unverified",
+  "how_to_verify": "open a voiced draft in CapCut once: the voice track shows a waveform and plays in sync; then set status to verified"
+ },
+ "pending_checks": [
+  "glyph arrows with text effects",
+  "loop seam",
+  "transitions",
+  "text shadow / background plates",
+  "graphic layers"
+ ]
+}

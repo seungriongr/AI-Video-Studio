@@ -1,0 +1,56 @@
+# Capabilities — what is automated, what is manual, what is planned
+
+Status words: **Verified** = tested on a real Mac with CapCut 9.5 and real footage in production, and covered by tests ·
+**Tested** = covered by automated tests (unit / synthetic end-to-end) but not yet confirmed in many real projects ·
+**Manual** = a person must do it · **Planned** = not built yet.
+
+## Automated by Claude + the scripts
+| Step | Status | Notes |
+|---|---|---|
+| Probe footage (duration, size, fps, audio) | Verified | `probe_media` (AVFoundation) |
+| Footage analysis: sharpness, motion, contact sheets, camera pan, signs (OCR) | Verified | `analyze_video`, `pan_track`, `frames_sheet`; a human/Claude still looks at the sheets |
+| Reference-video analysis (cuts, rhythm, on-screen text, palette, audio) | Verified | `analyze_reference.py` + `ref_scan` |
+| Concept, style, script and multi-language copy | Verified | Claude, using `references/` (director, styles, localization) |
+| Spec validation (timeline, ranges, ≤35 s, voice/music bounds) | Verified | `validate_spec.py`, unit tests |
+| Narration timeline + TTS clip sheet | Verified | `voice_script.py`, `vrew_sheet.py` |
+| Fitting the real voice to shots, subtitle retiming, mix levels | Verified (macOS test voices) | `voice_fit.py`, `audio_probe`; Vrew audio not yet tested end-to-end |
+| Building an editable CapCut draft: video, subtitles, titles, text effects, arrows, stickers, graphics, voice, music — each on its own track | Verified | `build.py`; CapCut 9.5 drafts opened and played |
+| Designed graphics (info card, progress bar, arrow badges, brand end card, route-trail motion) | Verified (looks confirmed in CapCut by the maintainer) | `design_kit.py` + `graphic` |
+| Structure check | Verified | `check.py` |
+| Visual QA with storyboard: layout, faces, signs, attention, overlaps, IG UI zones, arrow vs camera pan, reading time, pacing, loop seam | Verified | `qa.py` + `qa_render` (Vision); approximate render, see "cannot" below |
+| Audio QA: completeness, edits in pauses, subtitle sync, levels, licence | Verified | `qa.py` section 6 |
+| Composition auto-layout | Tested | `auto_layout.py` (always compare storyboards by eye) |
+| Negative-space analysis and informative space fill | Tested (one real project + e2e) | `space.py`, `space_fill.py` |
+| Safe install into CapCut (new folder, snapshot proves nothing else changed; media staged for the sandbox) | Verified | `install_draft.sh`, `stage_media.py` |
+| Feedback routing and rule tiers (L1/L2/L3) | Verified | profile `feedback.md`, `effects-palette.md` |
+| Regression of your own specs | Verified | `regress.py` (+ golden) |
+
+## Manual (a person does it)
+| Step | Why |
+|---|---|
+| Shooting footage, stating the goal | — |
+| Confirming route/place facts that the footage does not show, and service facts (hours, prices) | the tools never invent facts |
+| Making the base draft once in CapCut (2 clips, 2 texts, 1 sticker) | it must come from your own CapCut version |
+| Generating the voice in the TTS app (e.g. Vrew) and exporting the audio | no TTS API is used; with Claude **Computer use** enabled, Claude can operate the app — not yet verified |
+| Quitting CapCut before an install (Claude asks each time) | CapCut rewrites its index on quit |
+| Reviewing in CapCut and **exporting the final MP4** | CapCut has no export API |
+| Choosing/adding licensed music and a logo (`Brand/`) | licences |
+| Publishing | always a human decision |
+
+## Cannot be checked automatically (reported as UNVERIFIED)
+The exact look of CapCut text effects, animations, transitions, sticker sizes, text shadows/background plates, and the
+final mix by ear. Compare a real export (`analyze_reference.py` on the MP4 + frames) — the maintainer found a real bug
+this way (an inherited text effect), now fixed and covered.
+
+## Planned
+- Verified Computer-use flow for Vrew (click path recorded) → voice step automated end-to-end.
+- Music selection from a licensed library in `Brand/` with beat-aware cuts.
+- More styles built on real footage (viral story, cinematic brand), more languages.
+- Logo support in the brand end card (PNG from the profile).
+- CapCut export automation if CapCut ever offers an API.
+- Windows support (CapCut Windows draft paths) — not started.
+
+## Bottom line
+Put footage in `Input/`, ask Claude: you get an **editable CapCut draft** with cuts, subtitles, graphics, text effects,
+arrows, and (after you generate the voice in your TTS app) the fitted voice-over and music on separate tracks.
+**Voice generation and the final MP4 export are manual today.**

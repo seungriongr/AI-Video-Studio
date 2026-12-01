@@ -1,0 +1,10 @@
+{
+  "_comment": "Copy to ~/.config/ai-video-studio/studio.json (install.sh does it). Paths may use ~. See docs/CONFIG.md.",
+  "workspace": "~/AI-Video-Studio-Workspace",
+  "scratch": "~/AI-Video-Studio-Workspace/.scratch",
+  "capcut_projects": "~/Movies/CapCut/User Data/Projects/com.lveditor.draft",
+  "media_dir": "~/Movies/AI-Video-Studio-Media",
+  "draft_prefix": "AVS_",
+  "base_draft": "AVS_BASE",
+  "profile": "profiles/default"
+}

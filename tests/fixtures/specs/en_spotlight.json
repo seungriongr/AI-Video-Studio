@@ -1,0 +1,264 @@
+{
+ "sources": [
+  {
+   "path": "/path/to/footage.mov",
+   "durationUs": 214633333,
+   "width": 1080,
+   "height": 1906
+  }
+ ],
+ "max_sec": 35,
+ "font": "/Applications/CapCut.app/Contents/Resources/Font/SystemFont/en.ttf",
+ "highlight": "#FFC700",
+ "stroke": {
+  "color": "#000000",
+  "width": 0.08
+ },
+ "keywords": [
+  "Shop",
+  "Station"
+ ],
+ "shots": [
+  {
+   "src": 0,
+   "dur": 2,
+   "speed": 1
+  },
+  {
+   "src": 52.5,
+   "dur": 2.5,
+   "speed": 1.4
+  },
+  {
+   "src": 57,
+   "dur": 2,
+   "speed": 2.5
+  },
+  {
+   "src": 86,
+   "dur": 2.5,
+   "speed": 1.4
+  },
+  {
+   "src": 92.5,
+   "dur": 2,
+   "speed": 2.5
+  },
+  {
+   "src": 115,
+   "dur": 3,
+   "speed": 1.5
+  },
+  {
+   "src": 148,
+   "dur": 2,
+   "speed": 2.5
+  },
+  {
+   "src": 170,
+   "dur": 2.5,
+   "speed": 1.6
+  },
+  {
+   "src": 182,
+   "dur": 3,
+   "speed": 2
+  },
+  {
+   "src": 192,
+   "dur": 2,
+   "speed": 2.5
+  },
+  {
+   "src": 201,
+   "dur": 3,
+   "speed": 1.66
+  },
+  {
+   "src": 207.6,
+   "dur": 3.5,
+   "speed": 1.71
+  }
+ ],
+ "texts": [
+  {
+   "shot": 0,
+   "text": "Start here\nTurn left",
+   "y": 0.0,
+   "scale": 0.85,
+   "fx": "Title ART EN Multicolor Theme effect",
+   "fx_native": true
+  },
+  {
+   "shots": [
+    1,
+    1
+   ],
+   "text": "Walk straight",
+   "y": 0.76,
+   "scale": 0.7,
+   "layer": 1,
+   "fx": "ART EN Effect Pink Blue Gradient 3D ",
+   "fx_native": true
+  },
+  {
+   "shots": [
+    3,
+    3
+   ],
+   "text": "Keep going",
+   "y": 0.76,
+   "scale": 0.7,
+   "layer": 1,
+   "fx": "ART EN Effect Pink Blue Gradient 3D ",
+   "fx_native": true
+  },
+  {
+   "shots": [
+    5,
+    5
+   ],
+   "text": "Turn left",
+   "y": 0.76,
+   "scale": 0.7,
+   "layer": 1,
+   "fx": "ART EN Effect Pink Blue Gradient 3D ",
+   "fx_native": true
+  },
+  {
+   "shots": [
+    7,
+    8
+   ],
+   "text": "Turn right",
+   "y": 0.76,
+   "scale": 0.7,
+   "layer": 1,
+   "fx": "ART EN Effect Pink Blue Gradient 3D ",
+   "fx_native": true
+  },
+  {
+   "shots": [
+    10,
+    10
+   ],
+   "text": "Cross here",
+   "y": 0.76,
+   "scale": 0.7,
+   "layer": 1,
+   "fx": "ART EN Effect Pink Blue Gradient 3D ",
+   "fx_native": true
+  },
+  {
+   "shot": 1,
+   "text": "Almost there",
+   "y": 0.45,
+   "scale": 0.85
+  },
+  {
+   "shot": 2,
+   "text": "Arrived",
+   "y": 0.45,
+   "scale": 0.85
+  },
+  {
+   "shot": 3,
+   "text": "Step 1",
+   "y": 0.45,
+   "scale": 0.85
+  },
+  {
+   "shot": 4,
+   "text": "Step 2",
+   "y": 0.45,
+   "scale": 0.85
+  },
+  {
+   "shot": 5,
+   "text": "Step 3",
+   "y": 0.45,
+   "scale": 0.85
+  },
+  {
+   "shot": 6,
+   "text": "Look for the sign",
+   "y": 0.45,
+   "scale": 0.85
+  },
+  {
+   "shot": 7,
+   "text": "Go up this street",
+   "y": 0.45,
+   "scale": 0.85
+  },
+  {
+   "shot": 8,
+   "text": "This corner",
+   "y": 0.45,
+   "scale": 0.85
+  },
+  {
+   "shot": 9,
+   "text": "Start here",
+   "y": 0.45,
+   "scale": 0.85
+  },
+  {
+   "shot": 10,
+   "text": "Walk straight",
+   "y": 0.45,
+   "scale": 0.85
+  },
+  {
+   "shot": 11,
+   "text": "Keep going\nCross here",
+   "y": 0.4,
+   "scale": 0.85,
+   "fx": "ART EN DYNAMIC COMIC M6 PURPLE",
+   "fx_native": true
+  }
+ ],
+ "arrow": {
+  "name": "RGB Arrow",
+  "native": "up",
+  "scale": 0.8
+ },
+ "arrows": [
+  {
+   "shot": 1,
+   "dir": "left"
+  },
+  {
+   "shot": 2,
+   "dir": "up"
+  },
+  {
+   "shot": 4,
+   "dir": "up"
+  },
+  {
+   "shot": 5,
+   "dir": "left"
+  },
+  {
+   "shot": 6,
+   "dir": "up"
+  },
+  {
+   "shot": 8,
+   "dir": "right"
+  },
+  {
+   "shot": 9,
+   "dir": "up"
+  },
+  {
+   "shot": 10,
+   "dir": "right"
+  },
+  {
+   "shot": 11,
+   "dir": "left"
+  }
+ ]
+}

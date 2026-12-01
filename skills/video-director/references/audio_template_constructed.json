@@ -1,0 +1,15 @@
+{
+ "_status": "UNVERIFIED - constructed 2026-12-01 from the base draft (CapCut 9.5.0) video segment fields + CapCut local-audio material fields. Becomes verified only after a draft built with it opens and plays in CapCut (see verified.json audio_template). A harvested real template (any CapCut draft with audio) always wins.",
+ "track": {"type": "audio", "flag": 0, "attribute": 0, "name": "", "is_default_name": true},
+ "segment_overrides": {"clip": null, "hdr_settings": null, "uniform_scale": null, "enable_adjust": false, "enable_lut": false,
+   "enable_color_correct_adjust": false, "enable_color_curves": false, "enable_color_wheels": false, "enable_hsl": false,
+   "enable_video_mask": false, "is_tone_modify": false, "last_nonzero_volume": 1.0, "reverse": false, "intensifies_audio": false},
+ "segment_refs": ["speeds", "placeholder_infos", "sound_channel_mappings", "vocal_separations"],
+ "material": {"app_id": 0, "category_id": "", "category_name": "local", "check_flag": 1, "copyright_limit_type": "none",
+   "duration": 0, "effect_id": "", "formula_id": "", "id": "", "intensifies_path": "", "is_ai_clone_tone": false,
+   "is_text_edit_overdub": false, "is_ugc": false, "local_material_id": "", "music_id": "", "name": "", "path": "",
+   "query": "", "request_id": "", "resource_id": "", "search_id": "", "source_from": "", "source_platform": 0, "team_id": "",
+   "text_id": "", "tone_category_id": "", "tone_category_name": "", "tone_effect_id": "", "tone_effect_name": "",
+   "tone_platform": "", "tone_second_category_id": "", "tone_second_category_name": "", "tone_speaker": "", "tone_type": "",
+   "type": "extract_music", "video_id": "", "wave_points": []}
+}

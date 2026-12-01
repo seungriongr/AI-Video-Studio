@@ -1,0 +1,16 @@
+{
+  "_comment": "Brand profile. Copy profiles/default to profiles/<your-brand> and point studio.json 'profile' at it. Private brand data should stay in a private profile folder (not committed).",
+  "name": "Your Brand",
+  "colors": {"brand": "#FFC700", "ink": "#141414", "paper": "#FFFFFF", "muted": "#6B6B6B"},
+  "languages": ["zh-TW", "ja", "en"],
+  "fonts": {
+    "zh-TW": "/Applications/CapCut.app/Contents/Resources/Font/SystemFont/zh-hant.ttf",
+    "ja": "/Applications/CapCut.app/Contents/Resources/Font/SystemFont/ja.ttf",
+    "en": "/Applications/CapCut.app/Contents/Resources/Font/SystemFont/en.ttf"
+  },
+  "voice": {"tool": "Vrew", "name": "", "speed": 1.1},
+  "max_seconds": 35,
+  "logo_png": "",
+  "end_card": {"wordmark": "Your Brand", "service": "", "place": "", "cta": ""},
+  "facts_policy": "Only facts visible in the footage or confirmed by the user may appear on screen or in the voice-over."
+}

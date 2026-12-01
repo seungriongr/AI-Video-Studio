@@ -1,0 +1,257 @@
+{
+ "_about": "structural fixture (sanitised from a real CapCut 9.5 production spec)",
+ "sources": [
+  {
+   "path": "/path/to/footage.mov",
+   "durationUs": 214633333,
+   "width": 1080,
+   "height": 1906
+  }
+ ],
+ "highlight": "#FFC700",
+ "stroke": {
+  "color": "#000000",
+  "width": 0.08
+ },
+ "keywords": [
+  "Shop",
+  "Station"
+ ],
+ "max_sec": 35,
+ "font": "/Applications/CapCut.app/Contents/Resources/Font/SystemFont/zh-hant.ttf",
+ "shots": [
+  {
+   "src": 0,
+   "dur": 1.5,
+   "speed": 1
+  },
+  {
+   "src": 37,
+   "dur": 1.5,
+   "speed": 1.5
+  },
+  {
+   "src": 52.5,
+   "dur": 2.5,
+   "speed": 1.4
+  },
+  {
+   "src": 57,
+   "dur": 2.5,
+   "speed": 2
+  },
+  {
+   "src": 86,
+   "dur": 2.5,
+   "speed": 1.4
+  },
+  {
+   "src": 92.5,
+   "dur": 2.5,
+   "speed": 2
+  },
+  {
+   "src": 115,
+   "dur": 3,
+   "speed": 1.5
+  },
+  {
+   "src": 148,
+   "dur": 2.5,
+   "speed": 2
+  },
+  {
+   "src": 170,
+   "dur": 2.5,
+   "speed": 1.6
+  },
+  {
+   "src": 182,
+   "dur": 3,
+   "speed": 2
+  },
+  {
+   "src": 192,
+   "dur": 2.5,
+   "speed": 2
+  },
+  {
+   "src": 201,
+   "dur": 3,
+   "speed": 1.66
+  },
+  {
+   "src": 207,
+   "dur": 4,
+   "speed": 1.6
+  }
+ ],
+ "arrow": {
+  "name": "Emphasis EN Upward Arrow",
+  "native": "up",
+  "anim": "anim:sticker_animation:loop"
+ },
+ "texts": [
+  {
+   "shot": 0,
+   "text": "Start here\nTurn left",
+   "y": 0.0,
+   "scale": 0.9
+  },
+  {
+   "shots": [
+    1,
+    2
+   ],
+   "text": "Walk straight\nTurn right",
+   "align": "left",
+   "x": -0.42,
+   "y": 0.74,
+   "scale": 0.45,
+   "layer": 1
+  },
+  {
+   "shots": [
+    3,
+    6
+   ],
+   "text": "Keep going\nCross here",
+   "align": "left",
+   "x": -0.42,
+   "y": 0.74,
+   "scale": 0.45,
+   "layer": 1
+  },
+  {
+   "shots": [
+    7,
+    9
+   ],
+   "text": "Turn left\nAlmost there",
+   "align": "left",
+   "x": -0.42,
+   "y": 0.74,
+   "scale": 0.45,
+   "layer": 1
+  },
+  {
+   "shots": [
+    10,
+    11
+   ],
+   "text": "Turn right\nArrived",
+   "align": "left",
+   "x": -0.42,
+   "y": 0.74,
+   "scale": 0.45,
+   "layer": 1
+  },
+  {
+   "shots": [
+    12,
+    12
+   ],
+   "text": "Cross here\nStep 1",
+   "align": "left",
+   "x": -0.42,
+   "y": 0.74,
+   "scale": 0.45,
+   "layer": 1
+  },
+  {
+   "shot": 2,
+   "text": "Almost there",
+   "y": 0.3,
+   "scale": 1.2,
+   "fx": "复古黄色立体字体",
+   "fx_native": true
+  },
+  {
+   "shot": 3,
+   "text": "Arrived",
+   "y": 0.3,
+   "scale": 1.2,
+   "fx": "复古黄色立体字体",
+   "fx_native": true
+  },
+  {
+   "shot": 4,
+   "text": "Step 1",
+   "y": 0.3,
+   "scale": 1.2,
+   "fx": "复古黄色立体字体",
+   "fx_native": true
+  },
+  {
+   "shot": 6,
+   "text": "Step 2",
+   "y": 0.3,
+   "scale": 1.2,
+   "fx": "复古黄色立体字体",
+   "fx_native": true
+  },
+  {
+   "shot": 9,
+   "text": "Step 3",
+   "y": 0.3,
+   "scale": 1.2,
+   "fx": "复古黄色立体字体",
+   "fx_native": true
+  },
+  {
+   "shot": 11,
+   "text": "Look for the sign",
+   "y": 0.3,
+   "scale": 1.2,
+   "fx": "复古黄色立体字体",
+   "fx_native": true
+  },
+  {
+   "shot": 12,
+   "text": "Go up this street",
+   "y": 0.3,
+   "scale": 1.2,
+   "fx": "复古黄色立体字体",
+   "fx_native": true
+  }
+ ],
+ "stickers": [],
+ "arrows": [
+  {
+   "shot": 2,
+   "dir": "left"
+  },
+  {
+   "shot": 3,
+   "dir": "up"
+  },
+  {
+   "shot": 5,
+   "dir": "up"
+  },
+  {
+   "shot": 6,
+   "dir": "left"
+  },
+  {
+   "shot": 7,
+   "dir": "up"
+  },
+  {
+   "shot": 9,
+   "dir": "right"
+  },
+  {
+   "shot": 10,
+   "dir": "up"
+  },
+  {
+   "shot": 11,
+   "dir": "right"
+  },
+  {
+   "shot": 12,
+   "dir": "left"
+  }
+ ]
+}

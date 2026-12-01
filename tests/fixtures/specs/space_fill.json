@@ -1,0 +1,1124 @@
+{
+ "sources": [
+  {
+   "path": "/path/to/footage.mov",
+   "durationUs": 214633333,
+   "width": 1080,
+   "height": 1906
+  }
+ ],
+ "max_sec": 35,
+ "font": "/Applications/CapCut.app/Contents/Resources/Font/SystemFont/zh-hant.ttf",
+ "stroke": null,
+ "keywords": [],
+ "lang": "zh-TW",
+ "graphics": [
+  {
+   "png": "/path/to/graphics/hook.png",
+   "shot": 0,
+   "glayer": 0
+  },
+  {
+   "png": "/path/to/graphics/prog_1.png",
+   "shot": 1,
+   "glayer": 0
+  },
+  {
+   "png": "/path/to/graphics/prog_2.png",
+   "shot": 2,
+   "glayer": 0
+  },
+  {
+   "png": "/path/to/graphics/prog_3.png",
+   "shot": 3,
+   "glayer": 0
+  },
+  {
+   "png": "/path/to/graphics/prog_4.png",
+   "shot": 4,
+   "glayer": 0
+  },
+  {
+   "png": "/path/to/graphics/arrow_left_4.png",
+   "shot": 4,
+   "glayer": 1
+  },
+  {
+   "png": "/path/to/graphics/prog_5.png",
+   "shot": 5,
+   "glayer": 0
+  },
+  {
+   "png": "/path/to/graphics/prog_6.png",
+   "shot": 6,
+   "glayer": 0
+  },
+  {
+   "png": "/path/to/graphics/prog_7.png",
+   "shot": 7,
+   "glayer": 0
+  },
+  {
+   "png": "/path/to/graphics/arrow_right_7.png",
+   "shot": 7,
+   "glayer": 1
+  },
+  {
+   "png": "/path/to/graphics/prog_8.png",
+   "shot": 8,
+   "glayer": 0
+  },
+  {
+   "png": "/path/to/graphics/arrow_right_8.png",
+   "shot": 8,
+   "glayer": 1
+  },
+  {
+   "png": "/path/to/graphics/prog_9.png",
+   "shot": 9,
+   "glayer": 0
+  },
+  {
+   "png": "/path/to/graphics/arrow_left_9.png",
+   "shot": 9,
+   "glayer": 1
+  },
+  {
+   "png": "/path/to/graphics/route_card.png",
+   "shot": 10,
+   "glayer": 0
+  },
+  {
+   "png": "/path/to/graphics/brand_end.png",
+   "shot": 11,
+   "glayer": 0
+  },
+  {
+   "png": "/path/to/graphics/next_5.png",
+   "shot": 5,
+   "glayer": 2,
+   "fill": true
+  },
+  {
+   "png": "/path/to/graphics/trail_5_0.png",
+   "at": 13.0,
+   "dur": 0.4,
+   "glayer": 3,
+   "fill": true
+  },
+  {
+   "png": "/path/to/graphics/trail_5_1.png",
+   "at": 13.4,
+   "dur": 0.4,
+   "glayer": 3,
+   "fill": true
+  },
+  {
+   "png": "/path/to/graphics/trail_5_2.png",
+   "at": 13.8,
+   "dur": 0.4,
+   "glayer": 3,
+   "fill": true
+  },
+  {
+   "png": "/path/to/graphics/trail_5_3.png",
+   "at": 14.2,
+   "dur": 0.4,
+   "glayer": 3,
+   "fill": true
+  },
+  {
+   "png": "/path/to/graphics/trail_5_0.png",
+   "at": 14.6,
+   "dur": 0.4,
+   "glayer": 3,
+   "fill": true
+  }
+ ],
+ "texts": [
+  {
+   "text": "Start here",
+   "x": 0.5278,
+   "y": -0.0521,
+   "scale": 0.36,
+   "align": "center",
+   "color": "#141414",
+   "layer": 4,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shot": 0
+  },
+  {
+   "text": "Walk straight",
+   "x": 0.3889,
+   "y": -0.1719,
+   "scale": 1.016,
+   "align": "right",
+   "color": "#FFFFFF",
+   "layer": 4,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "shot": 0
+  },
+  {
+   "text": "Keep going",
+   "x": 0.3111,
+   "y": -0.2917,
+   "scale": 0.635,
+   "align": "right",
+   "color": "#FFFFFF",
+   "layer": 4,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "shot": 0
+  },
+  {
+   "text": "Turn left",
+   "x": -0.7027,
+   "y": 0.7896,
+   "scale": 0.36,
+   "align": "left",
+   "color": "#FFC700",
+   "layer": 3,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "shot": 1
+  },
+  {
+   "text": "Turn right",
+   "x": -0.3471,
+   "y": 0.7896,
+   "scale": 0.36,
+   "align": "left",
+   "color": "#FFFFFF",
+   "layer": 3,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "shot": 1
+  },
+  {
+   "text": "Cross here",
+   "x": -0.7027,
+   "y": 0.7896,
+   "scale": 0.36,
+   "align": "left",
+   "color": "#FFC700",
+   "layer": 3,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "shot": 2
+  },
+  {
+   "text": "Almost there",
+   "x": -0.4369,
+   "y": 0.7896,
+   "scale": 0.36,
+   "align": "left",
+   "color": "#FFFFFF",
+   "layer": 3,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "shot": 2
+  },
+  {
+   "text": "Arrived",
+   "x": -0.7027,
+   "y": 0.7896,
+   "scale": 0.36,
+   "align": "left",
+   "color": "#FFC700",
+   "layer": 3,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "shot": 3
+  },
+  {
+   "text": "Step 1",
+   "x": -0.4006,
+   "y": 0.7896,
+   "scale": 0.36,
+   "align": "left",
+   "color": "#FFFFFF",
+   "layer": 3,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "shot": 3
+  },
+  {
+   "text": "Step 2",
+   "x": -0.7027,
+   "y": 0.7896,
+   "scale": 0.36,
+   "align": "left",
+   "color": "#FFC700",
+   "layer": 3,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "shot": 4
+  },
+  {
+   "text": "Step 3",
+   "x": -0.3282,
+   "y": 0.7896,
+   "scale": 0.36,
+   "align": "left",
+   "color": "#FFFFFF",
+   "layer": 3,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "shot": 4
+  },
+  {
+   "text": "Look for the sign",
+   "x": -0.7027,
+   "y": 0.7896,
+   "scale": 0.36,
+   "align": "left",
+   "color": "#FFC700",
+   "layer": 3,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "shot": 5
+  },
+  {
+   "text": "Go up this street",
+   "x": -0.4054,
+   "y": 0.7896,
+   "scale": 0.36,
+   "align": "left",
+   "color": "#FFFFFF",
+   "layer": 3,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "at": 13.1,
+   "dur": 1.17
+  },
+  {
+   "text": "This corner",
+   "x": -0.7027,
+   "y": 0.7896,
+   "scale": 0.36,
+   "align": "left",
+   "color": "#FFC700",
+   "layer": 3,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "shot": 6
+  },
+  {
+   "text": "Start here",
+   "x": -0.3928,
+   "y": 0.7896,
+   "scale": 0.36,
+   "align": "left",
+   "color": "#FFFFFF",
+   "layer": 3,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "shot": 6
+  },
+  {
+   "text": "Walk straight",
+   "x": -0.7027,
+   "y": 0.7896,
+   "scale": 0.36,
+   "align": "left",
+   "color": "#FFC700",
+   "layer": 3,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "shot": 7
+  },
+  {
+   "text": "Keep going",
+   "x": -0.3204,
+   "y": 0.7896,
+   "scale": 0.36,
+   "align": "left",
+   "color": "#FFFFFF",
+   "layer": 3,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "shot": 7
+  },
+  {
+   "text": "Turn left",
+   "x": -0.7027,
+   "y": 0.7896,
+   "scale": 0.36,
+   "align": "left",
+   "color": "#FFC700",
+   "layer": 3,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "shot": 8
+  },
+  {
+   "text": "Turn right",
+   "x": -0.3109,
+   "y": 0.7896,
+   "scale": 0.36,
+   "align": "left",
+   "color": "#FFFFFF",
+   "layer": 3,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "shot": 8
+  },
+  {
+   "text": "Cross here",
+   "x": -0.7641,
+   "y": 0.7896,
+   "scale": 0.36,
+   "align": "left",
+   "color": "#FFC700",
+   "layer": 3,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "shot": 9
+  },
+  {
+   "text": "Almost there",
+   "x": -0.4542,
+   "y": 0.7896,
+   "scale": 0.36,
+   "align": "left",
+   "color": "#FFFFFF",
+   "layer": 3,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "shot": 9
+  },
+  {
+   "text": "Arrived",
+   "x": 0.0,
+   "y": 0.2708,
+   "scale": 1.058,
+   "align": "center",
+   "color": "#FFFFFF",
+   "layer": 4,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "shot": 9
+  },
+  {
+   "text": "Step 1",
+   "x": -0.1531,
+   "y": 0.474,
+   "scale": 0.444,
+   "align": "left",
+   "color": "#141414",
+   "layer": 4,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shot": 10
+  },
+  {
+   "text": "Step 2",
+   "x": -0.2027,
+   "y": 0.276,
+   "scale": 0.487,
+   "align": "left",
+   "color": "#141414",
+   "layer": 4,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shot": 10
+  },
+  {
+   "text": "Step 3",
+   "x": -0.2623,
+   "y": 0.1198,
+   "scale": 0.487,
+   "align": "left",
+   "color": "#141414",
+   "layer": 4,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shot": 10
+  },
+  {
+   "text": "Look for the sign",
+   "x": -0.2517,
+   "y": -0.0365,
+   "scale": 0.487,
+   "align": "left",
+   "color": "#141414",
+   "layer": 4,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shot": 10
+  },
+  {
+   "text": "Go up this street",
+   "x": -0.2389,
+   "y": -0.1927,
+   "scale": 0.487,
+   "align": "left",
+   "color": "#141414",
+   "layer": 4,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shot": 10
+  },
+  {
+   "text": "This corner",
+   "x": -0.1686,
+   "y": -0.349,
+   "scale": 0.487,
+   "align": "left",
+   "color": "#141414",
+   "layer": 4,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shot": 10
+  },
+  {
+   "text": "Start here",
+   "x": 0.0,
+   "y": -0.4708,
+   "scale": 0.339,
+   "align": "center",
+   "color": "#6B6B6B",
+   "layer": 4,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shot": 10
+  },
+  {
+   "text": "Walk straight",
+   "x": 0.0,
+   "y": 0.1458,
+   "scale": 1.587,
+   "align": "center",
+   "color": "#141414",
+   "layer": 4,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shot": 11
+  },
+  {
+   "text": "Keep going",
+   "x": 0.0,
+   "y": 0.0208,
+   "scale": 0.571,
+   "align": "center",
+   "color": "#141414",
+   "layer": 4,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shot": 11
+  },
+  {
+   "text": "Turn left",
+   "x": 0.0185,
+   "y": -0.1458,
+   "scale": 0.423,
+   "align": "center",
+   "color": "#141414",
+   "layer": 4,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shot": 11
+  },
+  {
+   "text": "Turn right",
+   "x": 0.0,
+   "y": -0.3938,
+   "scale": 0.402,
+   "align": "center",
+   "color": "#FFC700",
+   "layer": 4,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shot": 11
+  },
+  {
+   "text": "Cross here",
+   "x": 0.0,
+   "y": -0.4583,
+   "scale": 0.466,
+   "align": "center",
+   "color": "#FFFFFF",
+   "layer": 0,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "at": 0.1,
+   "dur": 3.7
+  },
+  {
+   "text": "Almost there",
+   "x": 0.0,
+   "y": 0.6562,
+   "scale": 0.508,
+   "align": "center",
+   "color": "#FFFFFF",
+   "layer": 0,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "at": 3.8,
+   "dur": 1.8
+  },
+  {
+   "text": "Arrived",
+   "x": 0.0,
+   "y": 0.6562,
+   "scale": 0.508,
+   "align": "center",
+   "color": "#FFFFFF",
+   "layer": 0,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "at": 5.6,
+   "dur": 2.21
+  },
+  {
+   "text": "Step 1",
+   "x": 0.0,
+   "y": 0.6562,
+   "scale": 0.508,
+   "align": "center",
+   "color": "#FFFFFF",
+   "layer": 0,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "at": 8.1,
+   "dur": 1.47
+  },
+  {
+   "text": "Step 2",
+   "x": 0.0,
+   "y": 0.6562,
+   "scale": 0.508,
+   "align": "center",
+   "color": "#FFFFFF",
+   "layer": 0,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "at": 10.1,
+   "dur": 1.71
+  },
+  {
+   "text": "Step 3",
+   "x": 0.0,
+   "y": 0.6562,
+   "scale": 0.508,
+   "align": "center",
+   "color": "#FFFFFF",
+   "layer": 0,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "shot": 5
+  },
+  {
+   "text": "Look for the sign",
+   "x": 0.0,
+   "y": 0.6562,
+   "scale": 0.508,
+   "align": "center",
+   "color": "#FFFFFF",
+   "layer": 0,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "at": 15.1,
+   "dur": 1.69
+  },
+  {
+   "text": "Go up this street",
+   "x": 0.0,
+   "y": 0.6562,
+   "scale": 0.508,
+   "align": "center",
+   "color": "#FFFFFF",
+   "layer": 0,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "at": 17.6,
+   "dur": 1.69
+  },
+  {
+   "text": "This corner",
+   "x": 0.0,
+   "y": 0.6562,
+   "scale": 0.508,
+   "align": "center",
+   "color": "#FFFFFF",
+   "layer": 0,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "at": 20.6,
+   "dur": 1.002
+  },
+  {
+   "text": "Start here",
+   "x": 0.0,
+   "y": 0.6562,
+   "scale": 0.508,
+   "align": "center",
+   "color": "#FFFFFF",
+   "layer": 0,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "at": 24.1,
+   "dur": 2.87
+  },
+  {
+   "text": "Walk straight",
+   "x": 0.0,
+   "y": 0.6094,
+   "scale": 0.508,
+   "align": "center",
+   "color": "#FFFFFF",
+   "layer": 0,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "at": 27.1,
+   "dur": 1.47
+  },
+  {
+   "text": "Keep going",
+   "x": 0.0,
+   "y": -0.5,
+   "scale": 0.508,
+   "align": "center",
+   "color": "#141414",
+   "layer": 0,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "at": 30.94,
+   "dur": 2.56
+  },
+  {
+   "text": "Turn left",
+   "x": 0.0,
+   "y": 0.6562,
+   "scale": 0.508,
+   "align": "center",
+   "color": "#FFFFFF",
+   "layer": 0,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "at": 21.602,
+   "dur": 2.498
+  },
+  {
+   "text": "Turn right",
+   "x": 0.0,
+   "y": 0.6094,
+   "scale": 0.508,
+   "align": "center",
+   "color": "#FFFFFF",
+   "layer": 0,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shadow": {
+    "color": "#000000",
+    "alpha": 0.6,
+    "blur": 0.7,
+    "dist": 3.0
+   },
+   "at": 29.35,
+   "dur": 1.23
+  },
+  {
+   "text": "Cross here",
+   "x": -0.3209,
+   "y": -0.0625,
+   "scale": 0.402,
+   "align": "left",
+   "color": "#FFFFFF",
+   "layer": 5,
+   "stroke": null,
+   "hl_color": "#FFC700",
+   "shot": 5,
+   "fill": true
+  }
+ ],
+ "shots": [
+  {
+   "src": 211.5,
+   "dur": 3.0,
+   "speed": 1.0,
+   "file": 0,
+   "volume": 0.0,
+   "role": "hook"
+  },
+  {
+   "src": 52.5,
+   "dur": 2.5,
+   "speed": 1.4,
+   "file": 0,
+   "volume": 0.0,
+   "role": "walk"
+  },
+  {
+   "src": 86.0,
+   "dur": 2.5,
+   "speed": 1.4,
+   "file": 0,
+   "volume": 0.0,
+   "role": "walk"
+  },
+  {
+   "src": 104.0,
+   "dur": 2.0,
+   "speed": 1.8,
+   "file": 0,
+   "volume": 0.0,
+   "role": "approach"
+  },
+  {
+   "src": 115.0,
+   "dur": 3.0,
+   "speed": 1.5,
+   "file": 0,
+   "volume": 0.0,
+   "role": "turn"
+  },
+  {
+   "src": 148.0,
+   "dur": 2.0,
+   "speed": 1.8,
+   "file": 0,
+   "volume": 0.0,
+   "role": "straight"
+  },
+  {
+   "src": 170.0,
+   "dur": 2.5,
+   "speed": 1.6,
+   "file": 0,
+   "volume": 0.0,
+   "role": "approach"
+  },
+  {
+   "src": 182.0,
+   "dur": 3.0,
+   "speed": 1.8,
+   "file": 0,
+   "volume": 0.0,
+   "role": "turn"
+  },
+  {
+   "src": 201.0,
+   "dur": 3.5,
+   "speed": 1.66,
+   "file": 0,
+   "volume": 0.0,
+   "role": "turn"
+  },
+  {
+   "src": 208.5,
+   "dur": 3.0,
+   "speed": 1.0,
+   "file": 0,
+   "volume": 0.0,
+   "role": "arrival"
+  },
+  {
+   "src": 205.0,
+   "dur": 4.0,
+   "speed": 0.6,
+   "file": 0,
+   "volume": 0.0,
+   "role": "card"
+  },
+  {
+   "src": 213.0,
+   "dur": 2.5,
+   "speed": 0.6,
+   "file": 0,
+   "volume": 0.0,
+   "role": "brand"
+  }
+ ],
+ "voice": {
+  "path": "/path/to/voice.m4a",
+  "durationUs": 27304000,
+  "volume": 1.0,
+  "segments": [
+   {
+    "at": 0.15,
+    "src": 0.04,
+    "dur": 3.62,
+    "text": "Start here"
+   },
+   {
+    "at": 3.85,
+    "src": 4.12,
+    "dur": 1.5,
+    "text": "Walk straight"
+   },
+   {
+    "at": 5.65,
+    "src": 5.92,
+    "dur": 1.86,
+    "text": "Keep going"
+   },
+   {
+    "at": 8.15,
+    "src": 8.04,
+    "dur": 1.12,
+    "text": "Turn left"
+   },
+   {
+    "at": 10.15,
+    "src": 9.5,
+    "dur": 1.36,
+    "text": "Turn right"
+   },
+   {
+    "at": 13.15,
+    "src": 11.12,
+    "dur": 0.82,
+    "text": "Cross here"
+   },
+   {
+    "at": 15.15,
+    "src": 12.22,
+    "dur": 1.34,
+    "text": "Almost there"
+   },
+   {
+    "at": 17.65,
+    "src": 13.84,
+    "dur": 1.34,
+    "text": "Arrived"
+   },
+   {
+    "at": 20.65,
+    "src": 15.46,
+    "dur": 0.68,
+    "text": "Step 1"
+   },
+   {
+    "at": 21.652,
+    "src": 16.44,
+    "dur": 2.2,
+    "text": "Step 2"
+   },
+   {
+    "at": 24.15,
+    "src": 19.04,
+    "dur": 2.52,
+    "text": "Step 3"
+   },
+   {
+    "at": 27.15,
+    "src": 22.02,
+    "dur": 1.12,
+    "text": "Look for the sign"
+   },
+   {
+    "at": 29.4,
+    "src": 23.4,
+    "dur": 0.88,
+    "text": "Go up this street"
+   },
+   {
+    "at": 30.99,
+    "src": 24.82,
+    "dur": 2.46,
+    "text": "This corner"
+   }
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: secrets and personal paths
+        run: |
+          ! grep -rInE '(/Users/[a-z0-9._-]+/|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|sk-[A-Za-z0-9]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)' --exclude-dir=.git . \
+            | grep -v '^./.github/workflows/ci.yml'
+      - name: no media files
+        run: "! git ls-files | grep -iE '\\.(mov|mp4|m4a|wav|aiff|mp3|psd)$'"
+  test:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: build Swift tools
+        run: bash skills/video-director/scripts/bootstrap.sh
+      - name: unit tests
+        run: python3 -I tests/test_portable.py
+      - name: end-to-end (synthetic footage, fake CapCut folder)
+        run: zsh tests/e2e.sh
