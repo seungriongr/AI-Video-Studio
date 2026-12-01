@@ -8,7 +8,7 @@ jobs:
   scan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: secrets and personal paths
         run: |
           ! grep -rInE '(/Users/[a-z0-9._-]+/|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|sk-[A-Za-z0-9]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)' --exclude-dir=.git . \
@@ -16,9 +16,9 @@ jobs:
       - name: no media files
         run: "! git ls-files | grep -iE '\\.(mov|mp4|m4a|wav|aiff|mp3|psd)$'"
   test:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: build Swift tools
         run: bash skills/video-director/scripts/bootstrap.sh
       - name: unit tests
