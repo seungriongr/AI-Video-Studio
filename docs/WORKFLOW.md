@@ -7,7 +7,7 @@
 | 3 | You (only if needed) | confirm facts the footage does not show (turns, names, prices, hours) | answers |
 | 4 | Claude | concept + style, design (graphics), specs per language, narration | `specs/`, `voice/*.txt` |
 | 5 | Claude | build → check → QA (storyboard) → auto-layout / space fill → rebuild (≤3 rounds) | drafts in scratch, QA reports |
-| 6 | You | generate the voice in your TTS app from `voice/<stem>.txt`, save audio to `voice/` | `<stem>.vrew.wav` (+ `.srt`) |
+| 6 | You, or Claude via Computer use (Vrew, supervised) | generate the voice from `voice/<stem>.txt`, export WAV + SRT to `voice/`; `srt_split.py` re-cuts the SRT per row | `<stem>.vrew.wav`, `.vrew.srt`, `.vrew.rows.srt` |
 | 7 | Claude | voice fit → rebuild → QA (audio sync/levels) | `work/<stem>.voice.json` |
 | 8 | Claude (asks first) | quit CapCut, install NEW drafts (snapshot proves nothing else changed) | drafts in CapCut |
 | 9 | You | review in CapCut, export the MP4, give feedback | MP4 |

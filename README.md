@@ -6,13 +6,15 @@ audio, composition and negative-space QA. macOS · CapCut Desktop · Claude Code
 
 [中文](README_CN.md) · [한국어](README_KR.md) · Version `VERSION` · MIT License
 
-> **Manual today:** generating the voice in your TTS app (e.g. Vrew) and the final MP4 export from CapCut.
+> **Manual today:** the final MP4 export from CapCut. **New in 3.3.0:** with Claude **Computer use**, Claude can generate
+> the voice in Vrew and export WAV + SRT (tested on one real 3-language project, supervised —
+> [docs/VREW_AUTOMATION.md](docs/VREW_AUTOMATION.md)); without it you generate the voice yourself.
 > Everything in between is automated — see [docs/CAPABILITIES.md](docs/CAPABILITIES.md).
 
 ## How it works
 ```
 footage (Input/) ──► Claude + video-director skill
-   analyse · plan · design · spec ──► narration ──► [you: TTS audio] ──► voice fit
+   analyse · plan · design · spec ──► narration ──► [TTS audio: you, or Claude in Vrew] ──► SRT re-cut ──► voice fit
    build CapCut draft ──► check ──► visual/audio/space QA (+ self-fix) ──► install as a NEW draft
                                                                   └─► [you: review + export MP4 in CapCut]
 ```
@@ -22,7 +24,8 @@ viewer would notice. Facts (routes, places, prices) are never invented: Claude a
 ## Requirements
 macOS 13+ (Apple Silicon or Intel) · Xcode Command Line Tools (`xcode-select --install`, gives Swift + Python 3.9+) ·
 [CapCut Desktop](https://www.capcut.com/) (tested 9.5) · [Claude Code](https://claude.com/claude-code) (CLI or desktop app) ·
-optional: a TTS app that exports audio (Vrew tested for the workflow), APFS home volume (free media clones).
+optional: a TTS app that exports audio (Vrew 5.0 tested), Claude desktop app with Computer use + macOS Accessibility and
+Screen Recording for Claude (to let Claude run Vrew), APFS home volume (free media clones).
 
 ## Install
 ```bash
@@ -43,7 +46,8 @@ git clone https://github.com/seungriongr/AI-Video-Studio.git ~/AI-Video-Studio &
 1. Put footage in `~/AI-Video-Studio-Workspace/Input/`.
 2. In Claude Code (in any folder): *"Use the video-director skill: make a 3-language route video from Input/<file> to <place>."*
 3. Claude analyses, asks only for facts it cannot see, builds and QA-checks the drafts, and gives you the narration
-   `.txt` for each language → generate the voice in your TTS app, save the audio into the project's `voice/` folder.
+   `.txt` for each language → generate the voice in your TTS app (or let Claude run Vrew via Computer use), save the
+   audio + SRT into the project's `voice/` folder.
 4. Claude fits the voice, rebuilds, checks, and installs **new** drafts into CapCut (it asks before quitting CapCut).
 5. Open the draft in CapCut, review, export the MP4. Tell Claude what to change — feedback is routed to the right
    level (this video / your brand / a style / technical) and remembered.
@@ -61,13 +65,13 @@ git clone https://github.com/seungriongr/AI-Video-Studio.git ~/AI-Video-Studio &
 Workspace (default `~/AI-Video-Studio-Workspace`): `Input/ Brand/ Reference/ Projects/ Output/ Backup/` + `.scratch/`.
 
 ## Docs
-[Capabilities](docs/CAPABILITIES.md) · [Configuration](docs/CONFIG.md) · [Workflow](docs/WORKFLOW.md) ·
+[Capabilities](docs/CAPABILITIES.md) · [Configuration](docs/CONFIG.md) · [Workflow](docs/WORKFLOW.md) · [Vrew automation](docs/VREW_AUTOMATION.md) ·
 [Architecture](docs/ARCHITECTURE.md) · [Development](docs/DEVELOPMENT.md) · [Third-party](docs/THIRD_PARTY.md) ·
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Safety
 Never modifies existing CapCut projects (new folders only; a snapshot proves nothing else changed) · never changes your
-footage (checksums) · never logs in, buys, publishes or quits apps without asking · media for CapCut is cloned into a
+footage (checksums) · never logs in, buys (TTS credits included), publishes or quits apps without asking · media for CapCut is cloned into a
 folder inside `~/Movies` because CapCut is sandboxed.
 
 ## Not affiliated

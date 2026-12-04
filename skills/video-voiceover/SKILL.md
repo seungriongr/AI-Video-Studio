@@ -24,17 +24,21 @@ Never finish the video in the TTS tool; never burn its subtitles into the video.
 the TTS tool), `.json` (planned windows), `.srt`. Speaking-rate defaults: zh 6.5 chars/s, ja 8.5, en 3.0 words/s.
 `python3 -I scripts/vrew_sheet.py $P/voice/<stem> "<voice>"` → `.vrew_sheet.md` (clip list).
 
-## Step 2 — TTS: voice audio only (MANUAL — see docs/CAPABILITIES.md)
-Vrew example: new project from text / AI voice (not "AI short-form from video": it needs a video, writes its own script
-and may cost credits) → paste `.txt` (one line per clip, keep the pause between clips) → choose the voice → export audio
-(wav/mp3; if only MP4 is offered, export MP4 — voice_fit extracts the audio) + SRT if offered →
-save as `$P/voice/<stem>.vrew.wav` (+ `.vrew.srt`). The exact menu names depend on the Vrew version.
+## Step 2 — TTS: voice audio only (Vrew + Computer use: tested on one real project; manual path always works)
+With Claude **Computer use** (Accessibility + Screen Recording granted, Vrew approved): follow the verified click path
+in `docs/VREW_AUTOMATION.md` (new project "AI 목소리로 시작하기" → AI 목소리 panel → voice → whole narration as one
+line → 목소리 사용 → export WAV + SRT). Supervised: screenshot before every click, stop on sign-in/credit prompts.
+Without it: hand over `.txt` + `.vrew_sheet.md`; the user exports audio (wav/mp3; if only MP4, export MP4 —
+voice_fit extracts the audio) + SRT → `$P/voice/<stem>.vrew.wav` (+ `.vrew.srt`).
+Then re-cut the tool's SRT to one cue per row (tools join/split clips):
+`python3 -I $S/scripts/srt_split.py $P/voice/<stem>.vrew.srt $P/voice/<stem>.json <audio> $P/voice/<stem>.vrew.rows.srt`.
 
 ## Step 3 — Fit the real voice (automated, tested with macOS voices)
 `python3 -I $S/scripts/voice_fit.py <spec> $P/voice/<stem>.json <voice file> $P/work/<stem>.voice.json [--srt <srt>]`
 measures the audio (`bin/audio_probe`), matches phrases to lines (text length + pauses, or SRT), places each line at its
 shot, retimes subtitles (one per clip), sets the mix (footage muted, music ≤ 0.25, voice 1.0) and writes `.fit.md`.
-FAIL = too long for the video / a line after its shot / phrase-count mismatch → shorten lines or pass --srt.
+FAIL = too long for the video / a line after its shot / phrase-count mismatch → shorten lines or pass --srt (the
+re-cut `.rows.srt`). TTS exports that peak above -1 dBFS (Vrew ≈ +1): set `voice.volume` 0.8 in the fitted spec.
 
 ## Step 4 — Build, check, review (video-director steps 7–11)
 QA checks every spoken phrase is on the timeline, edits fall in pauses, subtitles start with each line (±0.3 s) and stay
@@ -42,6 +46,6 @@ until it ends, voice level (peak ≤ -1 dBFS, voiced RMS -24…-10), footage/mus
 `<workspace>/Brand/` count as licensed).
 
 ## Automation status
-Automated + tested: steps 1, 3, 4. Manual: step 2 (generating the voice in the TTS app). Claude can drive the TTS app
-only with Computer use (desktop) or a browser extension (web); without them it hands over the `.txt` and the clip sheet
-and never claims the voice was generated.
+Automated + tested: steps 1, 3, 4 (unit + synthetic e2e, incl. the tool-SRT path) and on real Vrew voices in three
+languages (one project). Step 2 with Vrew: Computer-use click path tested once (Vrew 5.0.0); not covered by automated
+tests, speed slider not controllable. Without Computer use, step 2 is manual and Claude never claims the voice was made.

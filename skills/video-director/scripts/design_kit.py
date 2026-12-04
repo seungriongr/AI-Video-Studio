@@ -6,7 +6,7 @@ Layouts/compositions are the director's choice per video (references/graphic-des
     png, texts = K["route_card"](out_dir, "card", rows=[...], header="...", footer="...")
 
 Canvas 1080x1920 px, origin top-left. CapCut: x = X/540 - 1, y = 1 - Y/960; text scale = px / (15 * 6.3)
-(calibrated: CJK glyph width = size 15 x K 6.3 x scale; Latin ~0.55 of it)."""
+(calibrated: CJK glyph width = size 15 x K 6.3 x scale; Latin capitals ~0.66, lowercase ~0.5 of it)."""
 import json, os, re, runpy, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -18,10 +18,11 @@ def cx(X): return round(X / 540 - 1, 4)
 def cy(Y): return round(1 - Y / 960, 4)
 def sc(px): return round(px / K, 3)
 def text_w(s, px):
-    """estimated rendered width in px (CJK = 1 em, Latin/digits ~0.55 em, space 0.3 em)"""
+    """estimated rendered width in px (CJK = 1 em, capitals/digits ~0.66 em, lowercase Latin ~0.5 em, space 0.3 em).
+    One flat Latin factor under-estimated all-caps words ('GOAL', capitalised sign names) and let labels overlap (3.3.0)."""
     w = 0.0
     for ch in s:
-        w += px * (0.3 if ch == " " else 0.55 if ch.isascii() else 1.0)
+        w += px * (0.3 if ch == " " else 0.66 if (ch.isupper() or ch.isdigit()) else 0.5 if ch.isascii() else 1.0)
     return w
 
 def T(s, X, Y, px, color=PAPER, align="center", hl=None, hl_color=BRAND, layer=1, shadow=False, **kw):

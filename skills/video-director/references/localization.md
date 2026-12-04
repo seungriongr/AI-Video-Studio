@@ -24,3 +24,9 @@ Rules
 
 ## Voice (2026-12-01)
 Vrew voice **애덤** for zh-TW, ja and en (user's choice). Check zh-TW/JA pronunciation of 애덤 on the first real run.
+
+## 3.3.0 real voices, three languages
+- One narration per language, each fitted with its real length: real TTS lengths differ a lot (≈ 28 s ja, ≈ 28 s zh-TW,
+  ≈ 22 s en for the same 14 lines). Plan the closing line short; the longest language decides.
+- Vrew's SRT never has one cue per script row → `srt_split.py` before `voice_fit.py --srt` (docs/VREW_AUTOMATION.md).
+- English layout runs wider than CJK at the same size: check all-caps labels and right-aligned groups per language.

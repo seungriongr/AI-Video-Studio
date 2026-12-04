@@ -3,6 +3,24 @@ Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](http
 
 ## [Unreleased]
 
+## [3.3.0] — 2026-12-04 — Vrew voice via Computer use, real-voice three-language fitting
+### Added
+- `docs/VREW_AUTOMATION.md`: macOS permissions, the Vrew 5.0.0 click path Claude runs with Computer use (new AI-voice
+  project → voice → whole narration → 목소리 사용 → export WAV + SRT), recovery table, manual fallback.
+  Status **Tested (1 real project, 3 languages)**, supervised; not covered by automated tests.
+- `srt_split.py`: re-cuts a TTS tool's SRT (one cue per tool clip) to one cue per script row, snapping boundaries to
+  audio pauses; refuses reworded text. Unit tests + an e2e step that runs the tool-SRT path through `voice_fit --srt`.
+- Multilingual layout and social safe-area guidance (`graphic-design.md` §4): right-edge groups clear of the IG
+  right-button column, per-language right edge, fixed groups, two-line long subtitles.
+### Fixed
+- `design_kit.text_w`: Latin capitals/digits 0.66 em, lowercase 0.5 em (was one 0.55 factor): all-caps labels no
+  longer collide with the next label. Unit tests.
+### Changed
+- Capability matrix, workflow, voice-over skill and the three READMEs describe the Computer-use voice step and what is
+  still unverified (speed slider, other Vrew versions, voice playback inside CapCut).
+- Documented: Vrew WAV exports peak ≈ +1 dBFS → `voice.volume` 0.8; holding an end card for a long real voice within
+  the length cap (same source span, lower speed).
+
 ## [3.2.0] — first public release candidate
 ### Added
 - Negative Space Intelligence: detail + attention grids, natural vs dead space, density curve, informative space fill.
