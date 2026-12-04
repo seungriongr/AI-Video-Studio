@@ -76,8 +76,10 @@ LANG = TW / JA / EN (or your profile's codes).
 5. **Resources**: `python3 -I scripts/index_library.py` lists what this Mac's CapCut has downloaded (+ verified looks).
 6. **Spec + narration**: format in `references/spec.md`; `validate_spec.py <spec> --files`; narration →
    `voice_script.py <spec> <narration.json> $P/voice/<stem>` (fails if a line cannot be spoken in its shot).
-6b. **Voice** (`video-voiceover` skill): TTS audio from `<stem>.txt` → `voice_fit.py <spec> <stem>.json <audio>
-   $P/work/<stem>.voice.json [--srt]` (measures the real voice; never speeds it up; retimes subtitles; sets the mix).
+6b. **Voice** (`video-voiceover` skill): TTS audio from `<stem>.txt` (Vrew via Computer use: docs/VREW_AUTOMATION.md, or
+   the user) → `srt_split.py` (tool SRT → one cue per row) → `voice_fit.py <spec> <stem>.json <audio>
+   $P/work/<stem>.voice.json [--srt <stem>.vrew.rows.srt]` (measures the real voice; never speeds it up; retimes
+   subtitles; sets the mix).
 7. **Build**: `python3 -I scripts/build.py <base> <scratch>/drafts/<Name> <spec>` (base = config `base`).
 8. **Check**: `python3 -I scripts/check.py <draft>` → OK.
 9. **Visual QA**: `python3 -I scripts/qa.py <draft> [lang] [--no-loop] --spec <spec>` → storyboard + report

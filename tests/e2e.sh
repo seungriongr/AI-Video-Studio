@@ -1,6 +1,6 @@
 #!/bin/zsh
 # End-to-end test in a throw-away environment (no private data, no real CapCut projects touched):
-# synthetic footage -> spec -> narration -> test voice (macOS say) -> voice fit -> build -> check -> QA (+space)
+# synthetic footage -> spec -> narration -> test voice (macOS say) -> voice fit (audio + tool-SRT path) -> build -> check -> QA (+space)
 # -> space fill -> rebuild -> QA -> install into a FAKE CapCut folder -> EXISTING_UNCHANGED.
 # usage: tests/e2e.sh            (uses $AVS_CONFIG if set, otherwise creates a temp config)
 set -euo pipefail
@@ -28,6 +28,18 @@ python3 -I "$V/vrew_sheet.py" voice/DEMO_v1 "test voice" >/dev/null
 step "test voice (say)";   python3 -I -c "print(' [[slnc 300]] '.join(l.strip() for l in open('voice/DEMO_v1.txt') if l.strip()))" > voice/DEMO_v1.say.txt
 say -v Samantha -r 210 -f voice/DEMO_v1.say.txt -o voice/DEMO_v1.testvoice.aiff
 step "voice fit";          python3 -I "$S/voice_fit.py" work/DEMO_v1.base.json voice/DEMO_v1.json voice/DEMO_v1.testvoice.aiff work/DEMO_v1.voice.json
+step "tool SRT path";      python3 -I - "$S" <<'PY'
+import json, runpy, subprocess, sys
+S = sys.argv[1]; vf = runpy.run_path(f"{S}/voice_fit.py"); ss = runpy.run_path(f"{S}/srt_split.py")
+rows = [r["text"] for r in json.load(open("voice/DEMO_v1.json"))]
+segs = json.loads(subprocess.run([f"{S}/bin/audio_probe", "voice/DEMO_v1.testvoice.aiff", "--min-gap", "0.08", "--thr", "-45"],
+                                 capture_output=True, text=True, check=True).stdout)["segments"]
+b = vf["group"](segs, rows, "en")                   # like a TTS tool: rows 1+2 in ONE cue, the rest one cue each
+cues = [(b[0][0], b[1][1], rows[0] + " " + rows[1])] + [(x0, x1, t) for (x0, x1), t in zip(b[2:], rows[2:])]
+open("voice/DEMO_v1.tool.srt", "w").write("".join(f"{i}\n{ss['ts'](a)} --> {ss['ts'](z)}\n{t}\n\n" for i, (a, z, t) in enumerate(cues, 1)))
+PY
+python3 -I "$S/srt_split.py" voice/DEMO_v1.tool.srt voice/DEMO_v1.json voice/DEMO_v1.testvoice.aiff voice/DEMO_v1.rows.srt
+python3 -I "$S/voice_fit.py" work/DEMO_v1.base.json voice/DEMO_v1.json voice/DEMO_v1.testvoice.aiff work/DEMO_v1.voice_srt.json --srt voice/DEMO_v1.rows.srt
 D="$TMP/scratch/drafts"
 step "build + check";      python3 -I "$S/build.py" "$D/AVS_BASE" "$D/AVS_Demo_EN_demo_v1a_20260101" work/DEMO_v1.voice.json
 python3 -I "$S/check.py" "$D/AVS_Demo_EN_demo_v1a_20260101"

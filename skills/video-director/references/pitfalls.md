@@ -102,3 +102,12 @@
 - First threshold (largest block ≥ 22 %, safe area to 1440 px) missed the shot the user pointed at → safe area to 1560 px, block ≥ 18 % or empty ≥ 28 %.
 - Trail chevrons at 70 px were invisible on the storyboard → 170 px. Always look at the filled frame.
 - A sed-style replace in qa.py docstring also hit a code comment → syntax error; check with ast.parse after edits.
+
+## 3.3.0 (real Vrew voices, three languages)
+- TTS SRT cue count ≠ script rows (12 / 9 / 11 vs 14) → `voice_fit --srt` refused. `srt_split.py` re-cuts per row,
+  snapping inner boundaries to audio pauses (all 11 real splits snapped to a pause).
+- A real voice ran 0.74 s past the video (closing line 3.04 s) → end card held longer within the length cap; holding
+  it at the old speed ran past the source clip (build preflight FAIL) → same source span at a lower speed.
+- English all-caps label overlapped the next label: one flat Latin width factor (0.55) → capitals 0.66 / lowercase 0.5.
+- Opening group drifted into the IG right-button zone and auto_layout moved one member away from the others →
+  right edge 945 px (905 px for English) + `layout: fixed` on every member.

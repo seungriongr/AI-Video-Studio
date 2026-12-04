@@ -13,12 +13,16 @@ Status words: **Verified** = tested on a real Mac with CapCut 9.5 and real foota
 | Concept, style, script and multi-language copy | Verified | Claude, using `references/` (director, styles, localization) |
 | Spec validation (timeline, ranges, ≤35 s, voice/music bounds) | Verified | `validate_spec.py`, unit tests |
 | Narration timeline + TTS clip sheet | Verified | `voice_script.py`, `vrew_sheet.py` |
-| Fitting the real voice to shots, subtitle retiming, mix levels | Verified (macOS test voices) | `voice_fit.py`, `audio_probe`; Vrew audio not yet tested end-to-end |
+| Fitting the real voice to shots, subtitle retiming, mix levels | Verified | `voice_fit.py`, `audio_probe`; macOS test voices; real Vrew voices tested in 1 project (3 languages, 3.3.0) |
+| Re-cutting a TTS tool's SRT to one cue per script row (pause-snapped) | Tested (1 real project, 3 languages) | `srt_split.py`; unit + e2e |
+| Generating the voice in Vrew via Claude Computer use (new project, voice, export WAV + SRT) | Tested (1 real project, Vrew 5.0.0) | supervised; `docs/VREW_AUTOMATION.md`; no automated test can drive Vrew; speed slider not controllable |
 | Building an editable CapCut draft: video, subtitles, titles, text effects, arrows, stickers, graphics, voice, music — each on its own track | Verified | `build.py`; CapCut 9.5 drafts opened and played |
 | Designed graphics (info card, progress bar, arrow badges, brand end card, route-trail motion) | Verified (looks confirmed in CapCut by the maintainer) | `design_kit.py` + `graphic` |
+| Multilingual layout: per-language text widths (CJK / Latin capitals / lowercase), right-edge groups clear of IG buttons, fixed groups | Tested (1 real 3-language project) | `design_kit.text_w`, `references/graphic-design.md` §4; unit tests |
 | Structure check | Verified | `check.py` |
 | Visual QA with storyboard: layout, faces, signs, attention, overlaps, IG UI zones, arrow vs camera pan, reading time, pacing, loop seam | Verified | `qa.py` + `qa_render` (Vision); approximate render, see "cannot" below |
 | Audio QA: completeness, edits in pauses, subtitle sync, levels, licence | Verified | `qa.py` section 6 |
+| Voice track playing inside CapCut (constructed audio template) | UNVERIFIED | open one voiced draft and listen; record it in `verified.json` |
 | Composition auto-layout | Tested | `auto_layout.py` (always compare storyboards by eye) |
 | Negative-space analysis and informative space fill | Tested (one real project + e2e) | `space.py`, `space_fill.py` |
 | Safe install into CapCut (new folder, snapshot proves nothing else changed; media staged for the sandbox) | Verified | `install_draft.sh`, `stage_media.py` |
@@ -31,7 +35,8 @@ Status words: **Verified** = tested on a real Mac with CapCut 9.5 and real foota
 | Shooting footage, stating the goal | — |
 | Confirming route/place facts that the footage does not show, and service facts (hours, prices) | the tools never invent facts |
 | Making the base draft once in CapCut (2 clips, 2 texts, 1 sticker) | it must come from your own CapCut version |
-| Generating the voice in the TTS app (e.g. Vrew) and exporting the audio | no TTS API is used; with Claude **Computer use** enabled, Claude can operate the app — not yet verified |
+| Generating the voice in the TTS app — when Computer use is off, or for other TTS apps | no TTS API is used; with Computer use on, Claude can run Vrew (tested once, above) |
+| Signing in to the TTS app, buying credits | never done by Claude |
 | Quitting CapCut before an install (Claude asks each time) | CapCut rewrites its index on quit |
 | Reviewing in CapCut and **exporting the final MP4** | CapCut has no export API |
 | Choosing/adding licensed music and a logo (`Brand/`) | licences |
@@ -43,7 +48,7 @@ final mix by ear. Compare a real export (`analyze_reference.py` on the MP4 + fra
 this way (an inherited text effect), now fixed and covered.
 
 ## Planned
-- Verified Computer-use flow for Vrew (click path recorded) → voice step automated end-to-end.
+- Vrew via Computer use on more projects/versions → status Verified; speed slider control.
 - Music selection from a licensed library in `Brand/` with beat-aware cuts.
 - More styles built on real footage (viral story, cinematic brand), more languages.
 - Logo support in the brand end card (PNG from the profile).
@@ -53,4 +58,4 @@ this way (an inherited text effect), now fixed and covered.
 ## Bottom line
 Put footage in `Input/`, ask Claude: you get an **editable CapCut draft** with cuts, subtitles, graphics, text effects,
 arrows, and (after you generate the voice in your TTS app) the fitted voice-over and music on separate tracks.
-**Voice generation and the final MP4 export are manual today.**
+**The final MP4 export is manual.** Voice generation in Vrew can run through Computer use (tested once, supervised); otherwise it is manual.

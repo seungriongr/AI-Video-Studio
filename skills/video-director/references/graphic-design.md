@@ -37,6 +37,13 @@ Yellow text on bright footage needs a dark base (chip, scrim); ink on yellow for
   against the subject (subject left → text right).
 - Never cover faces, readable signs or the subject the shot is about — unless the text names it (arrival label).
 - Leave breathing space: ≥ 1 line-height between blocks; group related items (chip + headline + sub).
+- Multilingual groups (3.3.0, tested on one real 3-language project): anchor a right-aligned opening group
+  (chip + headline + sub) at a right edge LEFT of the IG right-button column (≈ 945 px; English runs wider → ≈ 905 px),
+  size the chip from its own text width, and mark every member `"layout": "fixed"` so auto_layout never splits the
+  group. Give each language its own vertical rhythm (headline line count differs) instead of one shared y list.
+- Long opening/closing subtitles: break into two lines at the clause boundary rather than shrinking the type.
+- Width estimates (`design_kit.text_w`): CJK 1 em, Latin capitals/digits ≈ 0.66 em, lowercase ≈ 0.5 em. All-caps labels
+  (STEP/GOAL, sign names) need the wider factor or they collide with the next label.
 - Scrims instead of outlines: a gradient from the edge where the text sits keeps footage visible and text legible.
 
 ## 5. Editorial (magazine) patterns usable in vertical video

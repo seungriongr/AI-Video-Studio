@@ -14,6 +14,7 @@ skills/video-director/
     auto_layout.py          composition fixer (faces, signs, focus, UI zones, semantics, balance)
     design_kit.py + graphic.swift   graphic components → transparent PNG layers
     voice_script.py, voice_fit.py + audio_probe.swift   narration timeline, real-voice fitting
+    srt_split.py                                     TTS-tool SRT -> one cue per script row (pause-snapped)
     analyze_reference.py + ref_scan.swift, analyze_video/pan_track/frames_sheet/probe_media.swift   analysis tools
     index_library.py, scan_library.py   what CapCut resources exist on this Mac
     make_base.py, install_draft.sh, stage_media.py   base draft, safe install, sandbox media staging

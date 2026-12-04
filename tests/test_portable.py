@@ -72,6 +72,34 @@ class Voice(unittest.TestCase):
             subprocess.run([sys.executable,'-I',str(S/'voice_script.py'),str(p/'s.json'),str(p/'n.json'),pre],check=True,capture_output=True)
             subprocess.run([sys.executable,'-I',str(REPO/'skills'/'video-voiceover'/'scripts'/'vrew_sheet.py'),pre,'애덤'],check=True,capture_output=True)
             self.assertEqual((p/'out.txt').read_text().splitlines(),[r['text'] for r in json.loads((p/'out.json').read_text())]); self.assertIn('Walk straight',(p/'out.vrew_sheet.md').read_text()); self.assertIn('00:00:04,900',(p/'out.srt').read_text())
+class SrtSplit(unittest.TestCase):
+    """3.3.0: TTS tool SRT (one cue per tool clip) -> one cue per script row"""
+    ss=runpy.run_path(str(S/'srt_split.py'))
+    def test_merged_and_split_cues(self):
+        # tool joined rows 1+2 into one cue and split row 3 into two cues; pause at 2.05 s inside cue 1
+        cues=[(0.0,4.0,'Exit 9, three turns! Go straight'),(4.2,5.0,'Turn three:'),(5.1,6.5,'right at the sign.')]
+        rows=['Exit 9, three turns!','Go straight.','Turn three: right at the sign.']
+        segs=[[0.0,2.0],[2.1,4.0],[4.2,5.0],[5.1,6.5]]
+        cut,log=self.ss['split'](cues,rows,segs)
+        self.assertEqual([r for _,_,r in cut],rows)
+        self.assertAlmostEqual(cut[0][1],2.05); self.assertAlmostEqual(cut[1][0],2.05)
+        self.assertEqual((cut[1][1],cut[2][0]),(4.0,4.2)); self.assertEqual((cut[2][0],cut[2][1]),(4.2,6.5))
+        self.assertIn('pause',log[0])
+    def test_no_pause_falls_back_to_characters(self):
+        cut,log=self.ss['split']([(0.0,2.0,'左轉直走')],['左轉','直走'],[[0.0,2.0]])
+        self.assertAlmostEqual(cut[0][1],1.0); self.assertIn('character estimate',log[0])
+    def test_reworded_text_is_refused(self):
+        with self.assertRaises(ValueError): self.ss['split']([(0.0,1.0,'Turn right')],['Turn left'],[[0.0,1.0]])
+    def test_parse_bom_crlf_and_time_format(self):
+        c=self.ss['parse_srt']('\ufeff1\r\n00:00:01,500 --> 00:00:02,250\r\nHi\r\n'); self.assertEqual(c,[(1.5,2.25,'Hi')])
+        self.assertEqual(self.ss['ts'](3725.0049),'01:02:05,005')
+class DesignKit(unittest.TestCase):
+    """3.3.0: Latin capitals are wider than lowercase (all-caps labels used to overlap)"""
+    tw=staticmethod(runpy.run_path(str(S/'design_kit.py'))['text_w'])
+    def test_caps_wider_than_lowercase(self):
+        self.assertGreater(self.tw('GOAL',34),self.tw('goal',34)); self.assertAlmostEqual(self.tw('GOAL',100),264)
+    def test_cjk_and_space(self):
+        self.assertAlmostEqual(self.tw('左轉',50),100); self.assertAlmostEqual(self.tw('a b',100),130)
 class Check(unittest.TestCase):
     def test_target_outside_timeline(self):
         with tempfile.TemporaryDirectory() as td:
