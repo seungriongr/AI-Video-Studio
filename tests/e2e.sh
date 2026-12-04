@@ -42,4 +42,5 @@ OUT=$(zsh "$S/install_draft.sh" AVS_Demo_EN_demo_v1_20260101 2>&1); print -r -- 
 [[ "$(cat "$TMP/capcut/AVS_existing_user_project/draft_info.json")" == '{"keep":"me"}' ]] || { print "existing project modified!"; exit 1; }
 grep -q "$MEDIA" "$TMP/capcut/AVS_Demo_EN_demo_v1_20260101/draft_info.json" || { print "media not staged under ~/Movies"; exit 1; }
 print -P "%F{green}E2E OK%f  (storyboard: $TMP/scratch/qa/AVS_Demo_EN_demo_v1_20260101/storyboard.jpg — deleted on exit; set KEEP=1 to keep)"
-[[ -n "${KEEP:-}" ]] && { trap - EXIT; print "kept: $TMP"; }
+if [[ -n "${KEEP:-}" ]]; then trap - EXIT; print "kept: $TMP"; fi
+exit 0
