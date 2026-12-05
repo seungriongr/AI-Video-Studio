@@ -74,6 +74,23 @@ def parse_srt(p):
         a, b2 = tl.split("-->"); cues.append((f(a), f(b2), " ".join(ls[ls.index(tl) + 1:])))
     return cues
 
+def match_texts(spec_texts, rows):
+    """{text index: (first row, last row)} for spec texts whose words equal rows i..j joined.
+    Subtitles (layer 0) are matched first, so a label with the same words never takes a voice row."""
+    rowmap, used, N = {}, set(), len(rows)
+    for ti in sorted(range(len(spec_texts)), key=lambda ti: spec_texts[ti].get("layer", 1) != 0):
+        k = norm(spec_texts[ti].get("text", ""))
+        if not k: continue
+        for i in range(N):
+            acc = ""
+            for j in range(i, N):
+                acc += norm(rows[j])
+                if acc == k and not any(r in used for r in range(i, j + 1)):
+                    rowmap[ti] = (i, j); used.update(range(i, j + 1)); break
+                if not k.startswith(acc): break
+            if ti in rowmap: break
+    return rowmap
+
 def main():
     a = sys.argv[1:]
     if len(a) < 4: sys.exit(__doc__)
@@ -134,18 +151,7 @@ def main():
         prev = at[i] + v[i]
     # ---- 4 subtitles ----
     out = copy.deepcopy(spec)
-    rowmap, used = {}, set()
-    for ti, tx in enumerate(out["texts"]):
-        k = norm(tx.get("text", ""))
-        if not k: continue
-        for i in range(N):                                     # rows i..j joined == subtitle text
-            acc = ""
-            for j in range(i, N):
-                acc += norm(texts[j])
-                if acc == k and not any(r in used for r in range(i, j + 1)):
-                    rowmap[ti] = (i, j); used.update(range(i, j + 1)); break
-                if not k.startswith(acc): break
-            if ti in rowmap: break
+    rowmap = match_texts(out["texts"], texts); used = {r for i, j in rowmap.values() for r in range(i, j + 1)}
     # one subtitle per voice clip (the user's Vrew layout): a subtitle that covers several clips is split per clip
     for ti, (i, j) in list(rowmap.items()):
         if j > i:

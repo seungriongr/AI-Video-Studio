@@ -3,6 +3,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](http
 
 ## [Unreleased]
 
+## [3.3.1] — 2026-12-05 — voice alignment fixes from a second real project
+### Fixed
+- `srt_split.py`: one audio pause could be given to two rows (a zero-length row), and a boundary could snap to a pause
+  past the next row's position (a negative-length row). A boundary now lies after the previous one and before the next
+  row's character estimate. Unit tests that fail on 3.3.0.
+- `voice_fit.py`: script rows were matched to the first spec text with the same words, so a progress label equal to a
+  voice line ("Exit 3") became a subtitle and moved (QA overlap FAIL). Subtitles (layer 0) are matched first; the
+  matching is now the pure function `match_texts` with a unit test.
+### Changed
+- Vrew click path also verified on Vrew 5.0.1 (second real project, three languages).
+
 ## [3.3.0] — 2026-12-04 — Vrew voice via Computer use, real-voice three-language fitting
 ### Added
 - `docs/VREW_AUTOMATION.md`: macOS permissions, the Vrew 5.0.0 click path Claude runs with Computer use (new AI-voice
