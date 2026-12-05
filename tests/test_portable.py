@@ -117,4 +117,51 @@ class Check(unittest.TestCase):
     def test_target_outside_timeline(self):
         with tempfile.TemporaryDirectory() as td:
             p=pathlib.Path(td); draft={'id':'test','duration':1000000,'canvas_config':{'width':1080,'height':1920},'materials':{'stickers':[{'id':'m'}]},'tracks':[{'type':'sticker','segments':[{'material_id':'m','target_timerange':{'start':900000,'duration':200000}}]}]}; (p/'draft_info.json').write_text(json.dumps(draft)); (p/'draft_meta_info.json').write_text(json.dumps({'draft_fold_path':td})); r=subprocess.run([sys.executable,'-I',str(S/'check.py'),td],capture_output=True,text=True); self.assertNotEqual(r.returncode,0); self.assertIn('invalid target range',r.stdout)
+class Studio(unittest.TestCase):
+    """3.4.0: project state derived from files, latest versions, cleanup plan safety, cost totals"""
+    @classmethod
+    def setUpClass(cls):
+        import os
+        cls.td=tempfile.TemporaryDirectory(); r=pathlib.Path(cls.td.name); cls.r=r
+        cfg={'workspace':str(r/'ws'),'scratch':str(r/'scr'),'capcut_projects':str(r/'capcut'),'media_dir':str(r/'m'),
+             'draft_prefix':'AVS_','base_draft':'AVS_BASE','profile':str(REPO/'profiles'/'default')}
+        (r/'studio.json').write_text(json.dumps(cfg)); cls.old=os.environ.get('AVS_CONFIG'); os.environ['AVS_CONFIG']=str(r/'studio.json')
+        cls.m=runpy.run_path(str(S/'studio.py'))
+    @classmethod
+    def tearDownClass(cls):
+        import os
+        if cls.old is None: os.environ.pop('AVS_CONFIG',None)
+        else: os.environ['AVS_CONFIG']=cls.old
+        cls.td.cleanup()
+    def test_stems_and_latest(self):
+        st=self.m['stems_of'](['TW_map_v7_voice.json','TW_map_v7.json','TW_map_v6.json','JA_quiz_v1.json','TW_map_v7_final.json'])
+        self.assertEqual(st,['JA_quiz_v1','TW_map_v6','TW_map_v7','TW_map_v7_final'])
+        self.assertEqual(self.m['latest_only'](st),['JA_quiz_v1','TW_map_v7','TW_map_v7_final'])
+    def test_drafts_for(self):
+        names=['AVS_Hanok_TW_map_v2_20260101','AVS_Hanok_TW_map_v2_final_20260102','AVS_Hanok_TW_map_v20_20260101','OTHER_TW_map_v2_20260101']
+        self.assertEqual(self.m['drafts_for']('TW_map_v2',names,'AVS_'),names[:2])
+        self.assertEqual(self.m['drafts_for']('DEMO_v1',['AVS_Demo_EN_demo_v1_20260101'],'AVS_'),['AVS_Demo_EN_demo_v1_20260101'])
+    def test_stages_from_files_and_next(self):
+        P=self.r/'proj'; (P/'specs').mkdir(parents=True); (P/'voice').mkdir()
+        (P/'footage.sha1').write_text('x'); (P/'specs'/'TW_a_v1.json').write_text('{}')
+        st=self.m['stages'](str(P),'TW_a_v1',[],[],str(self.r/'qa'))
+        self.assertEqual(st['spec'],'specs/TW_a_v1.json'); self.assertIsNone(st['voice'])
+        self.assertEqual(self.m['next_step'](st),'analysis')
+        (P/'voice'/'TW_a_v1.vrew.wav').write_bytes(b''); (P/'voice'/'TW_a_v1_testvoice.aiff').write_bytes(b'')
+        self.assertEqual(self.m['stages'](str(P),'TW_a_v1',[],[],str(self.r/'qa'))['voice'],'voice/TW_a_v1.vrew.wav')
+    def test_qa_counts_only_for_newest_draft(self):
+        import os, time
+        P=self.r/'proj2'; P.mkdir(); D=self.r/'scr'/'drafts'; Q=self.r/'qa2'
+        for i,n in enumerate(['AVS_X_TW_a_v1_20260101','AVS_X_TW_a_v1_final_20260101']):
+            (D/n).mkdir(parents=True,exist_ok=True); os.utime(D/n,(1000+i,1000+i))
+        (Q/'AVS_X_TW_a_v1_20260101').mkdir(parents=True); (Q/'AVS_X_TW_a_v1_20260101'/'report.json').write_text(json.dumps({'counts':{'FAIL':0,'WARN':1}}))
+        st=self.m['stages'](str(P),'TW_a_v1',os.listdir(D),[],str(Q))
+        self.assertEqual(st['draft'],'AVS_X_TW_a_v1_final_20260101'); self.assertIsNone(st['qa']); self.assertIn('not QA',st['_notes']['qa'])
+    def test_cleanup_plan_refuses_base_and_foreign(self):
+        ch,ref=self.m['plan_cleanup'](['*'],['AVS_BASE','AVS_X_TW_a_v1_20260101','TEST_copy','_regress'],'AVS_BASE',{'AVS_X_TW_a_v1_20260101'})
+        self.assertEqual([c['name'] for c in ch],['AVS_X_TW_a_v1_20260101','_regress']); self.assertTrue(ch[0]['installed_copy_in_capcut'])
+        self.assertEqual(sorted(n for n,_ in ref),['AVS_BASE','TEST_copy'])
+    def test_cost_summary(self):
+        t=self.m['cost_summary']([{'kind':'rebuild','n':1},{'kind':'rebuild','n':2},{'kind':'tts_credits','n':4}])
+        self.assertEqual((t['rebuild'],t['tts_credits'],t['minutes']),(3,4,0))
 if __name__=='__main__': unittest.main(verbosity=2)

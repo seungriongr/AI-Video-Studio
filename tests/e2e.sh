@@ -53,6 +53,17 @@ OUT=$(zsh "$S/install_draft.sh" AVS_Demo_EN_demo_v1_20260101 2>&1); print -r -- 
 [[ "$OUT" == *EXISTING_UNCHANGED* ]] || { print "install did not prove existing drafts unchanged"; exit 1; }
 [[ "$(cat "$TMP/capcut/AVS_existing_user_project/draft_info.json")" == '{"keep":"me"}' ]] || { print "existing project modified!"; exit 1; }
 grep -q "$MEDIA" "$TMP/capcut/AVS_Demo_EN_demo_v1_20260101/draft_info.json" || { print "media not staged under ~/Movies"; exit 1; }
+step "studio.py: state, cost log, analysis cache, cleanup"
+ST=$(python3 -I "$S/studio.py" status "$P"); print -r -- "$ST"
+[[ "$ST" == *"installed  AVS_Demo_EN_demo_v1_20260101"* ]] || { print "status did not see the installed draft"; exit 1; }
+python3 -I "$S/studio.py" log "$P" rebuild 1 "space fill" >/dev/null; python3 -I "$S/studio.py" open "$P" "test question" >/dev/null
+RS=$(python3 -I "$S/studio.py" resume "$P"); [[ "$RS" == *"rebuild 1"* && "$RS" == *"test question"* ]] || { print "resume lost the cost log / open question"; exit 1; }
+A1=$(python3 -I "$S/studio.py" analyse "$P" "$TMP/demo.mp4"); A2=$(python3 -I "$S/studio.py" analyse "$TMP/ws" "$TMP/demo.mp4")
+[[ "$A1" == analysed* && "$A2" == "cache hit"* ]] || { print "analysis cache: $A1 / $A2"; exit 1; }
+PL=$(python3 -I "$S/studio.py" clean --plan "AVS_Demo_EN_demo_v1a_*" AVS_BASE); print -r -- "$PL"
+[[ "$PL" == *"refused AVS_BASE"* && -d "$D/AVS_Demo_EN_demo_v1a_20260101" ]] || { print "cleanup plan must refuse the base and move nothing"; exit 1; }
+python3 -I "$S/studio.py" clean --apply "$(print -r -- "$PL" | grep -o '/[^ ]*clean_plan_[0-9-]*\.json' | head -1)"
+[[ ! -d "$D/AVS_Demo_EN_demo_v1a_20260101" && -d "$D/AVS_BASE" && -d "$D/AVS_Demo_EN_demo_v1_20260101" ]] || { print "cleanup moved the wrong drafts"; exit 1; }
 print -P "%F{green}E2E OK%f  (storyboard: $TMP/scratch/qa/AVS_Demo_EN_demo_v1_20260101/storyboard.jpg — deleted on exit; set KEEP=1 to keep)"
 if [[ -n "${KEEP:-}" ]]; then trap - EXIT; print "kept: $TMP"; fi
 exit 0
