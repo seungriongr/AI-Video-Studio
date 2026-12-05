@@ -93,6 +93,19 @@ class SrtSplit(unittest.TestCase):
     def test_parse_bom_crlf_and_time_format(self):
         c=self.ss['parse_srt']('\ufeff1\r\n00:00:01,500 --> 00:00:02,250\r\nHi\r\n'); self.assertEqual(c,[(1.5,2.25,'Hi')])
         self.assertEqual(self.ss['ts'](3725.0049),'01:02:05,005')
+    def test_pause_never_used_twice_and_rows_keep_order(self):
+        # one cue, three rows, one pause (1.5 s) near both boundaries: only row 1 may take it
+        cut,_=self.ss['split']([(0.0,3.0,'aa bb cc')],['aa','bb','cc'],[[0.0,1.4],[1.6,3.0]])
+        self.assertTrue(all(b>a for a,b,_ in cut)); self.assertAlmostEqual(cut[0][1],1.5)
+        # a pause beyond the next row's position is not taken (a row would get zero or negative length)
+        cut,_=self.ss['split']([(0.0,4.0,'aa bb cc dd')],['aa','bb','cc','dd'],[[0.0,0.9],[1.1,2.6],[2.8,4.0]])
+        self.assertTrue(all(b>a for a,b,_ in cut))
+class VoiceFitMatch(unittest.TestCase):
+    """3.3.1: a label with the same words as a voice row must not become a subtitle"""
+    def test_subtitle_wins_over_label(self):
+        m=runpy.run_path(str(S/'voice_fit.py'))['match_texts']
+        texts=[{'text':'Exit 3','layer':3},{'text':'Hongik Station, Exit 3.','layer':0}]
+        self.assertEqual(m(texts,['Hongik Station,','Exit 3.']),{1:(0,1)})
 class DesignKit(unittest.TestCase):
     """3.3.0: Latin capitals are wider than lowercase (all-caps labels used to overlap)"""
     tw=staticmethod(runpy.run_path(str(S/'design_kit.py'))['text_w'])

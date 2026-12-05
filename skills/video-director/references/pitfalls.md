@@ -111,3 +111,11 @@
 - English all-caps label overlapped the next label: one flat Latin width factor (0.55) → capitals 0.66 / lowercase 0.5.
 - Opening group drifted into the IG right-button zone and auto_layout moved one member away from the others →
   right edge 945 px (905 px for English) + `layout: fixed` on every member.
+## 3.3.1 (second real Vrew project)
+- `srt_split` gave one pause to two rows (zero-length row) and snapped past the next row (negative row) → a boundary
+  must lie after the previous boundary and before the next row's character estimate.
+- `voice_fit` turned a progress label with the same words as a voice row into a subtitle → layer-0 subtitles are
+  matched first. Still avoid labels identical to a voice line.
+- `voice_script` splits a row at an abbreviation dot ("Univ."): write the abbreviation without the dot in the
+  narration; `srt_split` ignores punctuation, so the TTS text still matches.
+

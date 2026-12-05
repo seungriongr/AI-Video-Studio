@@ -1,6 +1,6 @@
 # Vrew voice generation with Claude Computer use (3.3.0)
 
-Status: **Tested on one real project** (macOS 26, Vrew 5.0.0, three languages zh-TW / ja / en, voice 애덤
+Status: **Tested on two real projects** (macOS 26, Vrew 5.0.0 and 5.0.1, three languages zh-TW / ja / en, voice 애덤
 "Adam", Eleven v4). The click path works with Claude's *background* Computer-use tools, which don't take over your
 screen. No automated test can drive Vrew, so treat every run as supervised. The manual path below always works.
 
@@ -64,6 +64,6 @@ Without Computer use, or when a step above keeps failing, Claude hands over `voi
 
 ## 6. What is still not verified
 - Setting the Vrew speed slider from the background.
-- Vrew versions other than 5.0.0, other voices, the Vrew web app.
+- Vrew versions other than 5.0.0 / 5.0.1, other voices, the Vrew web app.
 - Playback of the fitted voice track inside CapCut is reported by QA as UNVERIFIED (constructed audio template)
   until you open the draft once and hear it.

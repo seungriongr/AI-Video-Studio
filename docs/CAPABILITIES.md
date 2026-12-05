@@ -15,7 +15,7 @@ Status words: **Verified** = tested on a real Mac with CapCut 9.5 and real foota
 | Narration timeline + TTS clip sheet | Verified | `voice_script.py`, `vrew_sheet.py` |
 | Fitting the real voice to shots, subtitle retiming, mix levels | Verified | `voice_fit.py`, `audio_probe`; macOS test voices; real Vrew voices tested in 1 project (3 languages, 3.3.0) |
 | Re-cutting a TTS tool's SRT to one cue per script row (pause-snapped) | Tested (1 real project, 3 languages) | `srt_split.py`; unit + e2e |
-| Generating the voice in Vrew via Claude Computer use (new project, voice, export WAV + SRT) | Tested (1 real project, Vrew 5.0.0) | supervised; `docs/VREW_AUTOMATION.md`; no automated test can drive Vrew; speed slider not controllable |
+| Generating the voice in Vrew via Claude Computer use (new project, voice, export WAV + SRT) | Tested (2 real projects, Vrew 5.0.0 and 5.0.1) | supervised; `docs/VREW_AUTOMATION.md`; no automated test can drive Vrew; speed slider not controllable |
 | Building an editable CapCut draft: video, subtitles, titles, text effects, arrows, stickers, graphics, voice, music — each on its own track | Verified | `build.py`; CapCut 9.5 drafts opened and played |
 | Designed graphics (info card, progress bar, arrow badges, brand end card, route-trail motion) | Verified (looks confirmed in CapCut by the maintainer) | `design_kit.py` + `graphic` |
 | Multilingual layout: per-language text widths (CJK / Latin capitals / lowercase), right-edge groups clear of IG buttons, fixed groups | Tested (1 real 3-language project) | `design_kit.text_w`, `references/graphic-design.md` §4; unit tests |

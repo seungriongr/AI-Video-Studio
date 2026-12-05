@@ -40,13 +40,20 @@ def split(cues, rows, segments):
         raise ValueError(f"SRT text differs from the script at char {k}: SRT '…{S[max(0, k - 8):k + 12]}' "
                          f"vs script '…{R[max(0, k - 8):k + 12]}'")
     gaps = [(a[1] + b[0]) / 2 for a, b in zip(segments, segments[1:])]
-    bounds, pos, log = [], 0, []
+    ests, pos = [], 0                          # character-position estimate of every row boundary
     for r in rows[:-1]:
         pos += len(norm(r)); ca, _ = chars[pos - 1]; cb, fb = chars[pos]
-        if ca != cb: bounds.append((cues[ca][1], cues[cb][0])); continue
-        c0, c1, ct = cues[ca]; est = c0 + (c1 - c0) * (fb - 0.5 / len(norm(ct)))
-        near = [g for g in gaps if c0 < g < c1 and abs(g - est) < SNAP]
-        t = min(near, key=lambda g: abs(g - est)) if near else est
+        if ca != cb: ests.append((None, ca, cb)); continue
+        c0, c1, ct = cues[ca]; ests.append((c0 + (c1 - c0) * (fb - 0.5 / len(norm(ct))), ca, cb))
+    bounds, log = [], []
+    for i, (r, (est, ca, cb)) in enumerate(zip(rows, ests)):
+        if est is None: bounds.append((cues[ca][1], cues[cb][0])); continue
+        c0, c1, ct = cues[ca]
+        lo = max(c0, bounds[-1][1] if bounds else c0)                   # after the previous boundary: no pause used twice
+        nxt = ests[i + 1][0] if i + 1 < len(ests) and ests[i + 1][1] == ca else None
+        hi = c1 if nxt is None else nxt                                   # before the next row's estimate: rows keep their order
+        near = [g for g in gaps if lo < g < hi and abs(g - est) < SNAP]
+        t = min(near, key=lambda g: abs(g - est)) if near else min(max(est, lo), hi)
         log.append(f"split '{ct}' after '{r}' at {t:.2f}s ({'pause' if near else 'character estimate'}, est {est:.2f}s)")
         bounds.append((t, t))
     starts = [cues[0][0]] + [b[1] for b in bounds]; ends = [b[0] for b in bounds] + [cues[-1][1]]
