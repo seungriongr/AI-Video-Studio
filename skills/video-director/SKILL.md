@@ -19,6 +19,12 @@ tracks → the user reviews and exports ONE MP4 from CapCut.**
 draft prefix, brand profile). `S` = this skill folder. Never hard-code paths; scripts read the config themselves.
 If `doctor.sh` (repo root) reports problems, fix those first.
 
+## Project state (start and end of every session)
+`python3 -I $S/scripts/studio.py resume <P>` shows what is done (derived from files), the next step of every version,
+open questions and cost. Log cost as you go: `studio.py log <P> rebuild|tts_credits|intervention|minutes <n> [note]`;
+record a question for the user with `studio.py open <P> …`. Footage analysis goes through `studio.py analyse` (cached
+by footage hash). Scratch drafts: `studio.py drafts`; cleanup only as `clean --plan` → the user confirms → `clean --apply`.
+
 ## Autonomy
 Run the whole pipeline without asking. Stop and ask ONLY for:
 1. route / place facts not visible in the footage (turn direction, shop name, exit) — confirm a NEW route once;

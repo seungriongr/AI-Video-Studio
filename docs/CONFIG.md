@@ -23,5 +23,16 @@ Check the effective values: `python3 -I skills/video-director/scripts/studio_con
 | `feedback.md` | the review log and routing rules |
 Keep a private brand profile **outside the repo** (point `profile` at an absolute path) if it contains company data.
 
+## 3. Moving an existing studio onto these scripts
+If you already have a studio made with an older copy of the skill (paths and brand written into the scripts):
+1. Back up your skill folder and scratch folder.
+2. Write `studio.json` with your existing folders, prefix and base-draft name (names of old drafts keep working).
+3. Make a private profile folder outside the repo: `brand.json` (from `profiles/default`), and copy your old
+   `verified.json` and `feedback.md` into it; keep private notes (brand rules, reference analyses) there too.
+4. Copy the old `library.json` / `library_cache.json` to `<scratch>/library/` and your regression specs + golden file to
+   `<scratch>/regress/` (or set `AVS_REGRESS_SPECS`).
+5. Prove it: rebuild a few real specs with the old and the new `build.py` into `<scratch>/drafts/_cmp/` and compare
+   (only ids and timestamps may differ), then run `regress.py` — it must report 0 regressions.
+
 ## Other variables
 `AVS_CONFIG` (config file path) · `AVS_REGRESS_SPECS` (regression spec folder) · `KEEP=1` for `tests/e2e.sh`.

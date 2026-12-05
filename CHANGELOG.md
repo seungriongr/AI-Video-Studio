@@ -3,6 +3,24 @@ Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](http
 
 ## [Unreleased]
 
+## [3.4.0] — 2026-12-05 — production state (phase 1 of the roadmap)
+### Added
+- `studio.py`: project state **derived from files on disk** (specs, voice files, drafts, QA reports, installed drafts),
+  so it is always true and works for projects made before it existed. `status` (newest version per language+concept,
+  `--all` for every one), `next` (the next step of every unfinished version with its command), `resume` (status + next
+  + open questions + cost). QA counts only when the newest draft of a version was checked.
+- Cost log in `<project>/project.json`: `studio.py log <P> minutes|rebuild|tts_credits|intervention <n> [note]`, plus
+  open questions for the user (`open` / `close`).
+- Footage analysis cache keyed by the footage's SHA-1 (`studio.py analyse`): the same footage is analysed once, even
+  across projects; a project's own analysis files are never overwritten.
+- Draft cleanup in two steps: `studio.py clean --plan NAME|GLOB…` writes a plan (refuses the base draft and drafts
+  this tool did not make; nothing moves), `clean --apply <plan>` moves exactly those drafts to `<scratch>/trash/<stamp>/`.
+  Nothing is deleted and CapCut's own folder is never touched.
+- Unit tests (6) and an e2e step for all of the above.
+### Changed
+- Docs: a private brand profile can live outside the repo; migrating an existing studio onto the repo scripts is
+  described in `docs/CONFIG.md` (verified on the maintainer's studio: two real projects rebuild identically).
+
 ## [3.3.1] — 2026-12-05 — voice alignment fixes from a second real project
 ### Fixed
 - `srt_split.py`: one audio pause could be given to two rows (a zero-length row), and a boundary could snap to a pause

@@ -22,12 +22,16 @@ Status words: **Verified** = tested on a real Mac with CapCut 9.5 and real foota
 | Structure check | Verified | `check.py` |
 | Visual QA with storyboard: layout, faces, signs, attention, overlaps, IG UI zones, arrow vs camera pan, reading time, pacing, loop seam | Verified | `qa.py` + `qa_render` (Vision); approximate render, see "cannot" below |
 | Audio QA: completeness, edits in pauses, subtitle sync, levels, licence | Verified | `qa.py` section 6 |
-| Voice track playing inside CapCut (constructed audio template) | UNVERIFIED | open one voiced draft and listen; record it in `verified.json` |
+| Voice track playing inside CapCut (constructed audio template) | Verified on the maintainer's Mac (CapCut 9.5, 2026-12-01); per machine until you listen once | open one voiced draft and listen; record it in your profile's `verified.json` |
 | Composition auto-layout | Tested | `auto_layout.py` (always compare storyboards by eye) |
 | Negative-space analysis and informative space fill | Tested (one real project + e2e) | `space.py`, `space_fill.py` |
 | Safe install into CapCut (new folder, snapshot proves nothing else changed; media staged for the sandbox) | Verified | `install_draft.sh`, `stage_media.py` |
 | Feedback routing and rule tiers (L1/L2/L3) | Verified | profile `feedback.md`, `effects-palette.md` |
 | Regression of your own specs | Verified | `regress.py` (+ golden) |
+| Project state, next step, resume after a break (derived from files) | Tested (2 real projects + e2e) | `studio.py status / next / resume` |
+| Cost log (minutes, rebuilds, TTS credits, interventions) and open questions | Tested (unit + e2e) | `studio.py log / open`; entries are written by Claude or you, not measured |
+| Footage-analysis cache by footage hash | Tested (1 real footage: 8.2 s → 0.4 s, identical files) | `studio.py analyse` |
+| Draft cleanup (plan, then move to a trash folder; never deletes) | Tested (unit + e2e + 1 real scratch folder) | `studio.py clean` |
 
 ## Manual (a person does it)
 | Step | Why |
