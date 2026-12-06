@@ -7,8 +7,9 @@ Run it after QA passes, on the motion preview (`preview.py`) and on real frames,
 - Use a reviewer that did not plan the cut: a fresh agent, or a second pass in which the plan is not treated as evidence.
 - Give the reviewer the picture, the sound and the goal. Do not give it the plan's reasoning. A reviewer that has read why each choice was made will defend those choices instead of seeing them.
 - For old-vs-new comparisons use `bench.py`. The reviewer sees only X and Y, and finds out which one is new after giving a verdict.
-- **Give the reviewer the brand's approved taste rules** (`<profile>/feedback.md`). They outrank the generic heuristics below. Without them, a reviewer applies a general short-video formula: in the first real test, two AI reviewers preferred a "cold open on the gag" rebuild, while the owner preferred the original for its destination-first opening, its full navigation and its labelled replay.
-- The user's verdict decides. When the AI reviewer and the user disagree, ask the user why, record the answer as a taste rule (`learning.md`), and treat the AI critique as uncalibrated until it agrees with the user on a later comparison.
+- The reviewer judges **quality**, not agreement with anyone. Give it the goal and the audience. You may also pass the owner's known preferences (`<profile>/feedback.md`) as context: what this brand has liked before. These are experience, not criteria; the reviewer may argue against them when it has a reason that can be seen on screen.
+- The reviewer's verdict and the owner's verdict are two separate signals; neither one replaces the other. When they disagree, ask the owner why and record the answer as a preference (`learning.md`). Do not tune the reviewer until it agrees, and do not change a cut only to prove that an upgrade worked.
+- First real test (2026-12): two AI reviewers preferred a hook-first rebuild, while the owner preferred the original. The owner's reasons were a destination-first opening, full navigation, a labelled replay, and calm sound. Lesson: generic short-video formulas are hypotheses, and so are one owner's preferences. Compare openly.
 
 ## How to look
 Watch the preview once without stopping, like a viewer would. Write down where your attention dropped and where it came back. Only after that, step through it frame by frame.
@@ -55,4 +56,9 @@ A finding without a better solution is only a complaint. End the review with the
 Optional scores, 1–5 each, each with one sentence of reason: hook, rhythm, emotion, clarity, craft, distinctiveness. The scores support the verdict; they are not the verdict.
 
 ## Exploring alternatives
-For key moments (the opening, the peak and the ending), make 2–3 materially different versions as real renders: preview frames or short motion previews. Do not only describe alternatives in plan.md. Compare them side by side and keep the one that works on screen.
+For key moments (the opening, the peak and the ending), make materially different versions as real renders: a short "sampler" draft of only those moments, previewed with sound. Do not only describe alternatives in plan.md, and do not build many full versions blindly. Three useful directions:
+- **Refinement:** keep what works and raise the craft of the picture, motion and sound.
+- **Evolution:** keep the information value and brand recognition, and try new typography, motion, camera language or story.
+- **Exploration:** a free, completely different high-quality idea that still serves the business goal.
+
+Compare them side by side, then finish only the promising ones as full cuts.

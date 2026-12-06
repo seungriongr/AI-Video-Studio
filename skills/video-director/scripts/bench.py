@@ -23,8 +23,8 @@ Files: `X.mp4`, `Y.mp4` (motion previews), `X_strip.jpg`, `Y_strip.jpg` (one fra
 The previews are approximations: 花字 looks, CapCut animations, transitions and filters are not drawn.
 Judge what IS visible: story, rhythm, composition, typography, information design, motion of the drawn graphics and sound.
 
-Use the critique method in `references/critique.md`, and the brand's approved taste rules if they are given to you
-(they outrank generic short-video heuristics). For each cut:
+Use the critique method in `references/critique.md`. You judge quality, not anyone's agreement; known owner preferences,
+if given, are context you may argue against with visible reasons. For each cut:
 1. The first 3 seconds: would a scrolling viewer stop? Why?
 2. Rhythm, emotion, clarity of the route and the service, the ending.
 3. The weakest 3 moments, each with timestamp, what you see, and a better solution.
