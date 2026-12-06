@@ -7,6 +7,8 @@ Run it after QA passes, on the motion preview (`preview.py`) and on real frames,
 - Use a reviewer that did not plan the cut: a fresh agent, or a second pass in which the plan is not treated as evidence.
 - Give the reviewer the picture, the sound and the goal. Do not give it the plan's reasoning. A reviewer that has read why each choice was made will defend those choices instead of seeing them.
 - For old-vs-new comparisons use `bench.py`. The reviewer sees only X and Y, and finds out which one is new after giving a verdict.
+- **Give the reviewer the brand's approved taste rules** (`<profile>/feedback.md`). They outrank the generic heuristics below. Without them, a reviewer applies a general short-video formula: in the first real test, two AI reviewers preferred a "cold open on the gag" rebuild, while the owner preferred the original for its destination-first opening, its full navigation and its labelled replay.
+- The user's verdict decides. When the AI reviewer and the user disagree, ask the user why, record the answer as a taste rule (`learning.md`), and treat the AI critique as uncalibrated until it agrees with the user on a later comparison.
 
 ## How to look
 Watch the preview once without stopping, like a viewer would. Write down where your attention dropped and where it came back. Only after that, step through it frame by frame.
