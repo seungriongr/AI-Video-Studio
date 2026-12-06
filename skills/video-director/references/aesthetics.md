@@ -1,6 +1,6 @@
 # Visual direction and reference analysis
 
-These are defaults, not hard style limits. Goal and real footage take precedence.
+These are defaults, not hard style limits. Goal and real footage take precedence. Motion: `motion.md`. Judging a finished cut: `critique.md`.
 
 | Principle | Apply | Avoid |
 |---|---|---|

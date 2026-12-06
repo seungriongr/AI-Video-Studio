@@ -25,6 +25,13 @@ open questions and cost. Log cost as you go: `studio.py log <P> rebuild|tts_cred
 record a question for the user with `studio.py open <P> …`. Footage analysis goes through `studio.py analyse` (cached
 by footage hash). Scratch drafts: `studio.py drafts`; cleanup only as `clean --plan` → the user confirms → `clean --apply`.
 
+## Quality first
+The finished video's quality is the goal; QA passing means "correct", not "done". After technical QA, render a motion
+preview (`scripts/preview.py <draft> --strip …`) and run an independent critique (`references/critique.md`, fresh
+reviewer, picture + sound + goal, not the plan). Explore the opening, the peak and the ending as rendered alternatives.
+When the method itself is changed, prove it with `scripts/bench.py` (blind old vs new on the same footage) and the
+user's verdict. Motion: `references/motion.md`.
+
 ## Autonomy
 Run the whole pipeline without asking. Stop and ask ONLY for:
 1. route / place facts not visible in the footage (turn direction, shop name, exit) — confirm a NEW route once;

@@ -253,7 +253,8 @@ for t in j["tracks"]:
                     "a": sg["target_timerange"]["start"] / US, "d": sg["target_timerange"]["duration"] / US,
                     "s": sg["source_timerange"]["start"] / US})
 voice = [x for x in aud if x["track"] == "voice"]; music = [x for x in aud if x["track"] != "voice"]
-vvol = [s.get("volume", 0) for t in j["tracks"] if t["type"] == "video" for s in t["segments"]]
+vvol = [(s["target_timerange"]["start"] / US, (s["target_timerange"]["start"] + s["target_timerange"]["duration"]) / US, s.get("volume", 0))
+        for t in j["tracks"] if t["type"] == "video" for s in t["segments"]]
 if aud:
     vstat = (json.load(open(C["verified_file"])) if os.path.exists(C["verified_file"]) else {}).get("audio_template", {}).get("status", "unverified")
     if vstat != "verified": add("UNVERIFIED", "audio track accepted by CapCut", f"audio template status {vstat}: open the draft in CapCut once and play it")
@@ -288,8 +289,10 @@ if voice:
         f"peak {pk} dBFS (≤ -1), voiced RMS {lv} dBFS (-24…-10)")
     vv = min(x["vol"] for x in voice)
     add("PASS" if vv >= 0.8 else "WARN", "voice volume", f"{vv:.2f} (≥ 0.8)")
-    amb = max(vvol or [0])
-    add("PASS" if amb <= 0.15 else "FAIL" if amb > 0.5 else "WARN", "footage sound under voice", f"max clip volume {amb:.2f} (≤ 0.15)")
+    amb = max([vl for a0, a1, vl in vvol if any(x["a"] < a1 and x["a"] + x["d"] > a0 for x in voice)] or [0])
+    add("PASS" if amb <= 0.15 else "FAIL" if amb > 0.5 else "WARN", "footage sound under voice", f"max clip volume under the voice {amb:.2f} (≤ 0.15)")
+    solo = max([vl for a0, a1, vl in vvol] or [0])
+    if solo > amb: add("PASS" if solo <= 0.5 else "WARN", "footage sound without voice", f"max {solo:.2f} (≤ 0.5): ambience between lines, check by ear")
     if music:
         mv = max(x["vol"] for x in music)
         add("PASS" if mv <= 0.25 else "WARN" if mv <= 0.35 else "FAIL", "music under voice", f"music volume {mv:.2f} (≤ 0.25)")

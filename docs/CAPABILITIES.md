@@ -18,6 +18,8 @@ Status words: **Verified** = tested on a real Mac with CapCut 9.5 and real foota
 | Generating the voice in Vrew via Claude Computer use (new project, voice, export WAV + SRT) | Tested (2 real projects, Vrew 5.0.0 and 5.0.1) | supervised; `docs/VREW_AUTOMATION.md`; no automated test can drive Vrew; speed slider not controllable |
 | Building an editable CapCut draft: video, subtitles, titles, text effects, arrows, stickers, graphics, voice, music — each on its own track | Verified | `build.py`; CapCut 9.5 drafts opened and played |
 | Designed graphics (info card, progress bar, arrow badges, brand end card, route-trail motion) | Verified (looks confirmed in CapCut by the maintainer) | `design_kit.py` + `graphic` |
+| Motion preview MP4 of a draft (picture, graphic motion, texts, sound) for watching and comparing | Tested (1 real project, 4 versions) | `preview.py` + `preview_render`; approximation: 花字, CapCut animations and transitions not drawn |
+| Blind old-vs-new comparison + independent aesthetic critique | Tested (1 real project: critique → v2 → blind win → v3) | `bench.py`, `references/critique.md`; the user's verdict decides |
 | Multilingual layout: per-language text widths (CJK / Latin capitals / lowercase), right-edge groups clear of IG buttons, fixed groups | Tested (1 real 3-language project) | `design_kit.text_w`, `references/graphic-design.md` §4; unit tests |
 | Structure check | Verified | `check.py` |
 | Visual QA with storyboard: layout, faces, signs, attention, overlaps, IG UI zones, arrow vs camera pan, reading time, pacing, loop seam | Verified | `qa.py` + `qa_render` (Vision); approximate render, see "cannot" below |
