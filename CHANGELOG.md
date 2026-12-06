@@ -25,7 +25,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](http
 ### Verified
 - A real route project (rainy day, zh-TW): an independent critique of the installed v1 (hook 2, rhythm 2, emotion 2) led to
   v2; a blind reviewer preferred v2 clearly (hook/rhythm/emotion/distinctiveness 2 → 4, clarity 5 → 4); its
-  regressions were fixed in v3. The user's own blind verdict is pending. Regression 12 specs, 0 regressions; e2e OK.
+  regressions were fixed in v3. **The user's blind verdict preferred the original v1 over v3**, so the rebuilt cut is
+  not an improvement and the critique method is not yet calibrated to the user's taste. The tools work as intended (they
+  made that verdict possible); the critique's conclusions must not be promoted to rules. Regression 12 specs, 0
+  regressions; e2e OK.
 
 ## [3.4.0] — 2026-12-05 — production state (phase 1 of the roadmap)
 ### Added
