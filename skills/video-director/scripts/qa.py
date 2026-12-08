@@ -213,7 +213,8 @@ for o in arrows:
 # ---- 3 pacing ----
 lens = [s["dur"] for s in shots]
 mx = max(s["speed"] for s in shots)
-add("PASS" if total <= 35 else "FAIL", "duration", f"{total:.1f}s (cap 35)")
+CAP = json.load(open(SPEC)).get("max_sec", 35) if SPEC else 35
+add("PASS" if total <= CAP else "FAIL", "duration", f"{total:.1f}s (cap {CAP})")
 add("PASS" if mx <= 2.0 else "WARN", "max speed", f"{mx:.2f}× (≤2.0 looks natural; clean style ≤1.8)")
 add("PASS" if max(lens) <= 4.5 else "WARN", "shot lengths", f"avg {sum(lens)/len(lens):.1f}s, min {min(lens):.1f}, max {max(lens):.1f}")
 first_text = min((o["t0"] for o in over if o["kind"] == "text"), default=99)

@@ -1,6 +1,6 @@
 ---
 name: video-director
-description: AI Video Director for CapCut Desktop (macOS) — turns raw footage in your workspace Input/ into editable CapCut drafts: footage analysis, reference-video analysis, style choice, multi-language versions (default zh-TW, ja, en; ≤35 s), voice-first narration fitted to the timeline, designed graphic layers (cards, progress, arrows, end card), visual QA with storyboards, composition and negative-space intelligence, self-fixing, and feedback routing. Use when the user drops footage or a reference video, asks for a video / route video / new language / new style, or gives feedback on a cut ("make a video", "做视频", "剪一下", "参考这个", "换个风格", "太快了", "箭头反了"). Reuses the verified scripts; never edit CapCut JSON by hand.
+description: AI Video Director for CapCut Desktop (macOS) — turns raw footage in your workspace Input/ into editable CapCut drafts: footage analysis, reference-video analysis, style choice, multi-language versions (default zh-TW, ja, en; 35 s unless a format sets max_sec), voice-first narration fitted to the timeline, designed graphic layers (cards, progress, arrows, end card), visual QA with storyboards, composition and negative-space intelligence, self-fixing, and feedback routing. Use when the user drops footage or a reference video, asks for a video / route video / new language / new style, or gives feedback on a cut ("make a video", "做视频", "剪一下", "参考这个", "换个风格", "太快了", "箭头反了"). Reuses the verified scripts; never edit CapCut JSON by hand.
 ---
 
 # AI Video Director
@@ -33,6 +33,8 @@ When the method itself is changed, prove it with `scripts/bench.py` (blind old v
 user's verdict. Motion: `references/motion.md`. Narrative options (traveller's pain → service → relief, informative
 design such as a real walking clock): `references/narrative.md`. Shot-level work — intent per shot, time-coded notes,
 redoing one shot without touching the others, before/after — `scripts/shots.py` (`sheet`, `note`, `diff --only`).
+Several branches or a whole city: animated data maps (`geo.py` walking routes on OpenStreetMap, `map_scene.py` +
+`bin/map_render`), real storefront stills from owned footage (`store_visuals.py`, rights-aware): `references/area-guide.md`.
 
 ## Autonomy
 Run the whole pipeline without asking. Stop and ask ONLY for:

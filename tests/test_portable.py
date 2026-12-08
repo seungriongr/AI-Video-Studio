@@ -11,7 +11,8 @@ class Specs(unittest.TestCase):
         for p in paths:
             with self.subTest(p=p.name): self.assertEqual(validate(json.loads(p.read_text())),[])
     def test_cap_override(self):
-        s=copy.deepcopy(SAMPLE); s['max_sec']=60; self.assertTrue(validate(s))
+        s=copy.deepcopy(SAMPLE); s['max_sec']=60; self.assertEqual(validate(s),[])     # 3.7: longer formats may set their cap
+        s['max_sec']=200; self.assertTrue(validate(s))                                   # but never past 180 s
     def test_invalid_ranges(self):
         for k,v in [('dur',-1),('src',-1),('speed',0),('file',-1),('dur',float('nan')),('src',99999)]:
             with self.subTest(k=k,v=v):
@@ -188,4 +189,45 @@ class ShotLayer(unittest.TestCase):
         self.assertEqual(vals,sorted(vals)); self.assertEqual(vals[-1],16)          # monotonic, ends at src1-src0
         fwd=[{'src':47,'dur':1,'speed':1}]+sh                                            # a flash-forward opening must not set the clock
         r2=self.k['walk_clock'](fwd,32,48,only={1,2,3,4}); self.assertEqual(r2[0][2],0)
+class AreaMaps(unittest.TestCase):
+    """3.7: walking routes on a street network, honest walking area, store visuals (rights), ring assembly"""
+    def setUp(self):
+        sys.path.insert(0,str(S)); import geo, map_scene, store_visuals; self.g,self.m,self.v=geo,map_scene,store_visuals
+        # a 3x3 street grid ~100 m apart, plus one footway shortcut
+        el=[];nid=1;ids={}
+        for r in range(3):
+            for c in range(3):
+                ids[(r,c)]=nid; el.append({'type':'node','id':nid,'lat':37.55+r*0.0009,'lon':126.92+c*0.00113}); nid+=1
+        w=100
+        for r in range(3):
+            el.append({'type':'way','id':w,'nodes':[ids[(r,c)] for c in range(3)],'tags':{'highway':'residential'}}); w+=1
+        for c in range(3):
+            el.append({'type':'way','id':w,'nodes':[ids[(r,c)] for r in range(3)],'tags':{'highway':'residential'}}); w+=1
+        el.append({'type':'way','id':w,'nodes':[ids[(0,0)],ids[(1,1)]],'tags':{'highway':'motorway'}})  # never walked
+        self.osm={'elements':el}; self.ids=ids
+    def test_route_follows_streets_not_straight_line(self):
+        n=self.g.Net(self.osm); a=(37.55,126.92); b=(37.5509,126.92113)
+        r=n.route(a,b); straight=self.g.hav(a,b)
+        self.assertGreater(r['metres'],straight*1.3)     # the diagonal motorway is not walkable: around the block
+        self.assertEqual(self.g.minutes(r['metres']),self.g.minutes(r['metres'],1.2))
+    def test_walkshed_grows_with_time(self):
+        n=self.g.Net(self.osm); P=self.m.Proj(37.55,126.92)
+        near=self.m.walkshed(n,[(37.55,126.92)],P,60); far=self.m.walkshed(n,[(37.55,126.92)],P,400)
+        self.assertLess(len(near),len(far)); self.assertTrue(all(s[4]<=400 for s in far))
+    def test_rings_join_open_ways(self):
+        r=self.m._rings([[(0,0),(1,0)],[(1,1),(1,0)],[(1,1),(0,1),(0,0)]])
+        self.assertEqual(len(r),1); self.assertEqual(r[0][0],r[0][-1])
+    def test_sign_match_tolerates_ocr_confusions(self):
+        self.assertTrue(self.v.match('CAFE L0TUS',['CAFE LOTUS']))
+        self.assertTrue(self.v.match('GREEN MARKEI',['GREEN MARKET']))
+        self.assertFalse(self.v.match('PHARMACY',['CAFE LOTUS']))
+    def test_only_publishable_rights_are_picked(self):
+        with tempfile.TemporaryDirectory() as d:
+            f=pathlib.Path(d)/'a.jpg'; f.write_bytes(b'x'); idx=pathlib.Path(d)/'i.json'
+            idx.write_text(json.dumps({'assets':[{'branch':'b1','file':str(f),'rights':'reference-only','score':9},
+                                                 {'branch':'b2','file':str(f),'rights':'brand-site','score':1}]}))
+            self.assertIsNone(self.v.pick(str(idx),'b1'))
+            self.assertIsNone(self.v.pick(str(idx),'b2'))
+            self.assertIsNotNone(self.v.pick(str(idx),'b2',allow_unconfirmed=True))
+
 if __name__=='__main__': unittest.main(verbosity=2)

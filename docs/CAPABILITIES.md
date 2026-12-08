@@ -22,6 +22,8 @@ Status words: **Verified** = tested on a real Mac with CapCut 9.5 and real foota
 | Blind old-vs-new comparison + independent aesthetic critique | Tested (1 real project: AI reviewers preferred the rebuild, the user's blind verdict preferred the original — not yet calibrated) | `bench.py`, `references/critique.md`; the user's verdict decides |
 | Shot layer: per-shot intent, time-coded notes, shot-level diff + before/after for local redos | Tested (1 real project, 1 local redo) | `shots.py`, `references/narrative.md`; reserved JSON for a visual board, no UI |
 | Real-walking-time clock from a continuous take | Tested (1 real project) | `design_kit.walk_clock` / `timer_badge`; true only if the walk is one take |
+| Animated area / city maps from OpenStreetMap: walking routes, exits, walking area, branch cards, camera flights | Tested (1 district guide × 3 languages, 1 city overview × 3 languages) | `geo.py`, `map_scene.py`, `bin/map_render`; routes need one real-walk check per area |
+| Storefront stills from owned footage by sign OCR, with a rights-aware index | Tested (2 storefronts, 2 clips) | `store_visuals.py`; map-platform photos are reference only, never embedded |
 | Multilingual layout: per-language text widths (CJK / Latin capitals / lowercase), right-edge groups clear of IG buttons, fixed groups | Tested (1 real 3-language project) | `design_kit.text_w`, `references/graphic-design.md` §4; unit tests |
 | Structure check | Verified | `check.py` |
 | Visual QA with storyboard: layout, faces, signs, attention, overlaps, IG UI zones, arrow vs camera pan, reading time, pacing, loop seam | Verified | `qa.py` + `qa_render` (Vision); approximate render, see "cannot" below |

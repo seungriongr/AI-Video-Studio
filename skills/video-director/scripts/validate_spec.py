@@ -18,7 +18,7 @@ def validate(s, files=False):
     def path(v): return isinstance(v, str) and bool(v.strip()) and os.path.isabs(v)
     if not obj(s, 'spec'): return errors
     cap = s.get('max_sec', 35)
-    require(pos(cap) and cap <= 35, 'max_sec must be >0 and <=35')
+    require(pos(cap) and cap <= 180, 'max_sec must be >0 and <=180 (default 35; set it per spec when the format needs more)')
     sources, shots, texts = (s.get(k) for k in ('sources', 'shots', 'texts'))
     if not all(seq(v, k) for v,k in ((sources,'sources'),(shots,'shots'),(texts,'texts'))): return errors
     require(bool(sources), 'sources cannot be empty'); require(bool(shots), 'shots cannot be empty')
@@ -44,7 +44,7 @@ def validate(s, files=False):
         else: spans.append(None)
         if 'volume' in a: require(nonneg(a['volume']),p+'.volume must be nonnegative')
         if 'transition_sec' in a: require(pos(a['transition_sec']),p+'.transition_sec must be positive')
-    require(total>0 and total<=35e6,'timeline must be >0 and <=35s')
+    require(total>0 and total<=cap*1e6,f'timeline must be >0 and <={cap}s (max_sec)')
     if pos(cap): require(total<=cap*1e6,'timeline exceeds max_sec')
     def timing(a,p):
         modes=sum(k in a for k in ('shot','shots','at'))

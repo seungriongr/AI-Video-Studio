@@ -3,7 +3,7 @@
 ```jsonc
 {
   "sources": [{"path": "/abs/Input/x.mov", "durationUs": 214633333, "width": 1080, "height": 1906}], // from probe_media
-  "max_sec": 35,                         // hard cap, default 35
+  "max_sec": 35,                         // cap; default 35, a format that needs more sets it (at most 180)
   "font": "/Applications/CapCut.app/Contents/Resources/Font/SystemFont/zh-hant.ttf",
   "highlight": "#FFC700",                // keyword colour (brand yellow)
   "stroke": {"color": "#000000", "width": 0.08},  // text outline (verified readable on street footage)
@@ -49,7 +49,7 @@ Lines wrap at 82 % of the width. Instagram UI covers the bottom 20 % and a right
 Glyph arrows (text "←"/"→" + 花字) count as arrows in qa.py only when the text is just the glyph.
 
 ## V3 preflight
-Run `python3 -I scripts/validate_spec.py <spec.json> --files` (also called inside build.py). It validates required fields, finite positive time values, source bounds, shot references, overlay windows and max_sec ≤ 35. It is not an exhaustive JSON Schema nor a resource/render check. Without `--files` it can validate portable historical examples on another OS.
+Run `python3 -I scripts/validate_spec.py <spec.json> --files` (also called inside build.py). It validates required fields, finite positive time values, source bounds, shot references, overlay windows and max_sec ≤ 180 (default 35). It is not an exhaustive JSON Schema nor a resource/render check. Without `--files` it can validate portable historical examples on another OS.
 
 ## Voice and music (V3.0.1)
 `voice` is written by `scripts/voice_fit.py` — do not hand-type it:

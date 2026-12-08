@@ -4,12 +4,12 @@ Checks: total <= max seconds, Timelines mirror identical, every segment's materi
 no overlaps on any track, media files exist, source ranges inside media, effect/sticker/animation
 resource paths exist in the CapCut cache, no duplicate material ids, canvas 1080x1920,
 draft_meta paths point at the draft's own folder.
-usage: python3 -I check.py <draft_dir> [max_sec=35]
+usage: python3 -I check.py <draft_dir> [max_sec=35]   (pass the spec's max_sec for longer formats)
 """
 import collections, json, os, sys
 
 d = sys.argv[1]; MAX = float(sys.argv[2]) if len(sys.argv) > 2 else 35
-if not 0 < MAX <= 35: sys.exit("max_sec must be >0 and <=35")
+if not 0 < MAX <= 180: sys.exit("max_sec must be >0 and <=180")
 j = json.load(open(os.path.join(d, "draft_info.json")))
 meta = json.load(open(os.path.join(d, "draft_meta_info.json")))
 probs, notes = [], []

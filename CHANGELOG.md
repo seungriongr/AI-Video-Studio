@@ -3,6 +3,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](http
 
 ## [Unreleased]
 ### Added
+- Area guides and city overviews (`references/area-guide.md`): `geo.py` (OpenStreetMap download, walking network,
+  shortest real walks, exit × branch matrix), `map_scene.py` (styled street/city layers, subway lines in their own
+  colours, river multipolygons, honest walking-area glow), `bin/map_render` (Swift: scene JSON → H.264 MP4 or stills;
+  animated camera, route draw-on, pins, exit badges with nudges, cards, counters, photo cards that expand into a
+  match cut), `bin/frame_grab` (full-resolution stills).
+- Store Visual Intelligence (`store_visuals.py`): Vision OCR finds the frames where the branch's sign is readable in
+  owned footage, scores sign size × sharpness × steadiness, indexes stills with source, time, rights and verification;
+  only owned / partner-licensed assets are picked for publishing; no asset → map + info card.
 - Shot layer (`shots.py`): optional per-shot `id`, `beat`, `intent`, `design` fields; `sheet` (shot table + JSON for a
   future visual board), `note` (time-coded feedback mapped to the shot and its source time), `diff` (which shots a
   rebuild changed; `--only` fails if anything else moved; before/after contact sheets of the changed shots).
@@ -10,7 +18,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](http
   information that is also design, shot-level intent, local redo — options, not a template.
 - `design_kit.walk_clock` / `timer_badge`: a real-walking-time clock computed from one continuous source take (monotonic,
   pauses on replays, `only=` limits it to the route shots so a flash-forward cannot set it).
+### Changed
+- Duration cap: `max_sec` may be set per spec up to 180 s (default stays 35); `check.py` takes it as an argument and
+  `qa.py --spec` reads it.
 ### Verified
+- Area guide on a real district: the routes computed on the OSM network agree with the real footage (86 m in OSM,
+  61 s on the filmed walk); three languages built, check OK, QA 0 FAIL; independent review → v2 fixed hook, dead
+  camera moves, glow legibility, exit overlaps and the end card.
 - Local redo on a real project: a walking clock added to 7 route shots; `shots.py diff --only` confirmed the other 9
   shots are unchanged; check OK, QA 0 FAIL; before/after sheets reviewed by eye.
 

@@ -11,6 +11,8 @@ fonts, music, images, stickers, effects or CapCut/Vrew files.
 | CapCut fonts, text effects, stickers, animations | CapCut / their creators | referenced by path from your own CapCut cache; subject to CapCut's terms |
 | Vrew (optional TTS) | VoyagerX | your account; voice outputs subject to Vrew's terms |
 | macOS `say` voices | Apple | tests only (synthetic voice) |
+| OpenStreetMap data (via Overpass API) | © OpenStreetMap contributors, ODbL 1.0 | downloaded on demand by `geo.py`; every rendered map shows the credit |
+| Nominatim geocoding | OpenStreetMap Foundation (usage policy: ≤ 1 request/s, identify the app) | optional, for branch coordinates; results cached |
 Notes: `tests/fixtures/synthetic_base/` is a structural JSON skeleton (no media, text "Sample", ids/paths removed) used
 only by automated tests. Music: only files you place in `Brand/` are treated as licensed. Check CapCut's and Vrew's
 terms for commercial use of their resources and generated content.
