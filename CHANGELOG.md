@@ -3,11 +3,19 @@ Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](http
 
 ## [Unreleased]
 ### Fixed
+- `area_guide` source length was truncated (`int(32.19e6)` = 32189999 µs) so the last shot failed preflight.
+- `voice_timing` drops a subtitle that nearly repeats a fixed title shown at the same time ("and" vs "&").
 - `voice_fit`: a designed title (`layout: fixed`) with the same words as the first voice line was taken as the
   subtitle style, so every subtitle landed on the title position; fixed texts are now never matched to voice rows.
 - `qa` "subtitle leaves before the voice ends" now follows the chain of subtitles inside one voice clip.
 
 ### Added
+- `area_guide.py`: one data-driven Mode B generator for every area (area.json + a brand area pack), with an evidence
+  table, street-level ranges for inferred coordinates, per-step timing log, and a one-command chain from facts to
+  QA. Example config and pack in `references/examples/`. Validated on a second area with no new code.
+  Review-driven generic rules: cover title in ink on a brand plate with a "nearest spot" promise, named cover pins,
+  a halo on street-level positions, sentence subtitles with one balanced line break (clear of the IG buttons), no
+  subtitles over the end card, larger chooser, provenance rows for address/partner/price; QA step timed too.
 - Voice-driven timing for free-length formats (`voice_timing.py`, Mode B chain in `references/modes.md`):
   section lengths come from the real TTS take; measured rows become voice_fit's plan (short rows merged);
   `--place` lays the voice as one continuous clip per line at its true time and styles subtitles from the spec's

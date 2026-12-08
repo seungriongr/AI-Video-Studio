@@ -315,4 +315,47 @@ class VoiceTiming(unittest.TestCase):
         self.assertGreaterEqual(subs[0]['at']+subs[0]['dur'],4.1)                                    # pause bridged, no blink
         self.assertEqual(out['texts'][0]['y'],0.2)                                                   # fixed title untouched
 
+class AreaGuide(unittest.TestCase):
+    """generic Mode B engine: facts wording, never-guess rules (no map rendering here)"""
+    def setUp(self):
+        sys.path.insert(0,str(S)); import area_guide; self.a=area_guide
+    def test_hours_parse_or_fail(self):
+        h=self.a.parse_hours('매일 9:00-18:30'); self.assertEqual((h['open'],h['close'],h['daily']),('09:00','18:30',True))
+        self.assertFalse(self.a.parse_hours('10:00~20:00')['daily'])
+        with self.assertRaises(SystemExit): self.a.parse_hours('weekdays only')     # unknown wording is never guessed
+    def test_exit_ranges(self):
+        self.assertEqual(self.a.ranges(['1','2','3','5','7','8']),['1–3','5','7, 8'])
+    def test_spoken_times(self):
+        st=self.a.say_time
+        self.assertEqual(st('zh-TW','09:00','open'),'早上九點'); self.assertEqual(st('zh-TW','18:30','close'),'晚上六點半')
+        self.assertEqual(st('ja','20:00','close'),'夜8時'); self.assertEqual(st('en','18:30','close'),'six thirty')
+    def test_sections_follow_branch_count(self):
+        st,dur=self.a.sections({'branches':[{}]*3}); self.assertEqual(len(st),7); self.assertLessEqual(dur,35)
+        with self.assertRaises(SystemExit): self.a.sections({'branches':[{}]*2},{'starts':[0,1,2],'dur':9})
+    def test_subtitle_rows_are_sentences(self):
+        sr=self.a.split_rows
+        self.assertEqual(sr('Early drop-off? Go A. Late pick-up? Go B. Screenshot this!','en'),['Early drop-off? Go A. Late pick-up? Go B.','Screenshot this!'])
+        self.assertEqual(sr('A, Anguk Station: right by Exit 3, open nine to six thirty.','en'),['A, Anguk Station: right by Exit 3,','open nine to six thirty.'])
+        self.assertTrue(all(len(r)<=26 for r in sr('想來安國和仁寺洞寄行李嗎？BeeLiber在這裡有兩家分店，離地鐵出口都只要七分鐘以內，非常方便。','zh-TW')))
+
+    def test_long_subtitle_breaks_once_and_fits(self):
+        a=self.a
+        for L,t in [('ja','A、安国駅店。3番出口のすぐそば、朝9時から夜6時半まで。'),('zh-TW','早上寄選A，晚上取選B。截圖存起來吧！'),
+                    ('en','B, Insadong: six to seven minutes from Exit 4, open ten.')]:
+            r=a.wrap_balanced(t,L); ls=r.split('\n')
+            self.assertEqual(len(ls),2); self.assertTrue(all(a.K.text_w(x,a.SUB_PX)<=800 for x in ls)); self.assertGreater(min(len(x) for x in ls),3)
+        self.assertEqual(a.wrap_balanced('Go A.','en'),'Go A.')
+
+    def test_narration_ranges_and_single_choice(self):
+        hrs=lambda o,c:{'open':o,'close':c,'daily':True}
+        f={'date':'2026-01-01','max_min':7,'early':['A'],'late':['A'],'best':{'3':['A'],'4':['A']},
+           'branches':[{'g':'A','near_exit':'3','hours':hrs('09:00','20:00'),'walk':{'min':1,'min_hi':1,'metres':40,'max_m':40}},
+                       {'g':'B','near_exit':'4','hours':hrs('10:00','18:00'),'walk':{'min':6,'min_hi':7,'metres':450,'max_m':530}}]}
+        cfg={'area':{'EN':'Old Town'},'station':{'name':{'EN':'Old Town Stn'}},'branches':[{'name':{'EN':'Station'}},{'name':{'EN':'Market'}}]}
+        v=dict(hook='Bags in {area}?',area='{n} spots.',branch_near='{g}, {name}: by Exit {exit_say}.',branch='{g}: {min_phrase} from Exit {exit_say}.',
+               branch_range='{g}, {name}: {min_lo_say} to {min_hi_say} minutes from Exit {exit_say}.',chooser='Early {early}, late {late}.',chooser_one='Go {early}.',end='Book now.')
+        lines=self.a.narration(f,cfg,{'EN':{'voice':v,'exit_row':'{exits} → {to}'}},'EN')
+        self.assertEqual(lines,['Bags in Old Town?','two spots.','A, Station: by Exit 3.','B, Market: six to seven minutes from Exit 4.','Go A.','Book now.'])
+        self.assertEqual(self.a.words(f,cfg,{'EN':{'exit_row':'{exits} → {to}'}},'EN')['exit_rows'],[])   # one exit group: no table
+
 if __name__=='__main__': unittest.main(verbosity=2)

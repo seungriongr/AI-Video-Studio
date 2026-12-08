@@ -1,0 +1,58 @@
+{
+ "_comment": "Example Mode B area config for area_guide.py. Paths point to YOUR data; nothing here is shipped.",
+ "slug": "oldtown",
+ "date": "2026-01-15",
+ "db": "~/Studio/Data/branches.json",
+ "osm": "~/Studio/Data/osm/region_oldtown.json",
+ "visuals": "~/Studio/Data/visuals_index.json",
+ "brand": "~/Studio/Profiles/mybrand/brand.json",
+ "pack": "~/Studio/Profiles/mybrand/area_pack.json",
+ "draft_prefix": "MyBrand_OldTown",
+ "base": "AVS_BASE",
+ "output": "~/Studio/Output/2026-01-15_oldtown_discovery",
+ "langs": [
+  "TW",
+  "JA",
+  "EN"
+ ],
+ "station": {
+  "osm_node": 123456789,
+  "name": {
+   "TW": "舊城站",
+   "JA": "旧市街駅",
+   "EN": "Old Town Stn"
+  }
+ },
+ "area": {
+  "TW": "舊城",
+  "JA": "旧市街",
+  "EN": "Old Town"
+ },
+ "area_say": {
+  "TW": "舊城",
+  "JA": "旧市街",
+  "EN": "Old Town"
+ },
+ "kicker": "OLD TOWN GUIDE",
+ "branches": [
+  {
+   "id": "oldtown-station",
+   "name": {
+    "TW": "車站店",
+    "JA": "駅前店",
+    "EN": "Station"
+   },
+   "partner": ""
+  },
+  {
+   "id": "oldtown-market",
+   "name": {
+    "TW": "市場店",
+    "JA": "市場店",
+    "EN": "Market"
+   },
+   "partner": "",
+   "street": "Market Street"
+  }
+ ]
+}

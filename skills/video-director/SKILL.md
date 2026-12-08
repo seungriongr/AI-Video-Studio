@@ -37,7 +37,9 @@ Two independent modes (`references/modes.md`): **Mode A Route Guide** (one branc
 above) and **Mode B Area Discovery** (an area or a city as an editorial guide: data maps, branch profiles with
 owned photos, a data-derived "which one is for you", save + book). They share the facts, `geo.py`, `map_scene.py` +
 `bin/map_render`, `store_visuals.py` (rights-aware) and QA (`references/area-guide.md`), but not their structure or
-quality bar. Optional refinement after a video is finished: `scripts/review_studio.py` (`references/review-studio.md`).
+quality bar. A new area is data, not code: `scripts/area_guide.py run <area.json> <project> --tag T` (config +
+brand area pack, see `references/examples/`) runs facts → narration → [TTS] → timing → map → spec → build → QA and logs
+each step's time; never write a per-area generator. Optional refinement after a video is finished: `scripts/review_studio.py` (`references/review-studio.md`).
 
 ## Autonomy
 Run the whole pipeline without asking. Stop and ask ONLY for:

@@ -1,0 +1,37 @@
+{
+ "_comment": "Example brand area pack (wording templates). {placeholders} are filled from computed facts only; keep your real pack with your brand profile, not in this repo. Add TW and JA blocks with the same keys.",
+ "url": "example.com",
+ "exit_color": "#1F8F4E",
+ "EN": {
+  "date_label": "Jan 15, 2026",
+  "kicker_date": "JAN 2026",
+  "title": "Where to leave\nyour bags in {area}",
+  "sub": "Nearest spot: {best_min_digit} min from Exit {best_exit}",
+  "area_head": "{n_digit} spots, each within\n{max_min_digit} min of a station exit",
+  "cover_note": "Highlighted = 3-min walk from a spot",
+  "partner": "Partner: {p}",
+  "addr_l": "Address",
+  "closing_note": " (closing days: see website)",
+  "pick_t": "Which one is for you?",
+  "pick_early": "Early drop-off → {early_card} (opens {open})",
+  "pick_late": "Late pick-up → {late_card} (until {close})",
+  "exit_row": "Exits {exits} → {to}",
+  "save": "Save this for your {area} day",
+  "cta": "Book now",
+  "brand_tag": "Book online",
+  "shot": "Screenshot this",
+  "note": "Prices & hours: example.com (as of {date})",
+  "value": "Drop your bags. Explore {area} hands-free.",
+  "price": "",
+  "voice": {
+   "hook": "Where to leave your bags in {area_say}?",
+   "area": "There are {n} spots here, each within {max_min} minutes of an exit.",
+   "branch": "{g}, {name}: {min_phrase} from Exit {exit}, open {open_say} to {close_say}.",
+   "branch_near": "{g}, {name}: right by Exit {exit}, open {open_say} to {close_say}.",
+   "branch_range": "{g}, {name}: {min_lo_say} to {min_hi_say} minutes from Exit {exit}, open {open_say} to {close_say}.",
+   "chooser": "Early drop-off? Go {early}. Late pick-up? Go {late}. Screenshot this!",
+   "chooser_one": "{early} opens first and closes last. Screenshot this!",
+   "end": "Book on example.com."
+  }
+ }
+}

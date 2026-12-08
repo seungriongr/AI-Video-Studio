@@ -27,7 +27,7 @@ usage: python3 -I voice_timing.py <narration.json> <rows.srt> <out.json> [--lead
 Fails (exit 1) when the text differs, a section would be shorter than --min-section, or the video exceeds --max-sec.
 Writes only <out.json>; refuses to overwrite.
 """
-import json, os, re, sys
+import difflib, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -139,7 +139,8 @@ def tidy_subtitles(sp, t, bridge=0.8):
     fixed = [x for x in sp["texts"] if x.get("layout") == "fixed"]
     sub = lambda x: x.get("layout") != "fixed" and norm(x["text"]) in rows
     span = lambda x: (x.get("at", 0), x.get("at", 0) + x.get("dur", 0))
-    dup = [x for x in sp["texts"] if sub(x) and any(norm(f["text"]) == norm(x["text"]) and span(f)[0] < span(x)[1]
+    same = lambda a, b: a == b or (len(a) >= 8 and a in b) or difflib.SequenceMatcher(None, a, b).ratio() >= 0.8   # "and" vs "&"
+    dup = [x for x in sp["texts"] if sub(x) and any(same(norm(x["text"]), norm(f["text"])) and span(f)[0] < span(x)[1]
                                                      and span(x)[0] < span(f)[1] for f in fixed)]
     sp["texts"] = [x for x in sp["texts"] if not any(x is d for d in dup)]
     subs = sorted((x for x in sp["texts"] if sub(x)), key=lambda x: x["at"])

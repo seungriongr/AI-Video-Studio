@@ -51,7 +51,7 @@ Mode B quality bar (the independent review scores these):
 2. **Save/share value:** is there one frame worth screenshotting (map and chooser), and is it readable while paused?
 3. **Editorial quality:** does it feel like a city guide or magazine page (hierarchy, typography, rhythm), not a
    navigation video?
-4. **Brand:** does BeeLiber read as the convenient choice for the whole area, with a clear booking path?
+4. **Brand:** does the brand read as the convenient choice for the whole area, with a clear booking path?
 5. **Truth:** every fact is traceable (`area-guide.md`), every image is owned or licensed, and the date is on screen.
 
 Mode B anti-patterns:
@@ -80,6 +80,28 @@ fixed sections:
    (`by_time` windows: white + stroke on a photo, ink on a light map); a subtitle repeating a fixed title shown at the
    same time is dropped; pauses < 0.8 s are bridged; the last subtitle of a clip stays until the clip ends.
 8. Voice volume 0.8 for TTS that peaks above −1 dBFS → build → check → qa → storyboard by eye → full render.
+
+### One generic generator for every area (`area_guide.py`) — no per-area code
+An area is data, not a script: `area.json` (station OSM node, branch ids, names per language, `street` for an
+INFERRED coordinate) + a brand **area pack** (wording templates with `{placeholders}`, kept with the brand profile;
+see `examples/area.example.json`, `examples/area_pack.example.json`). Everything shown or spoken is computed:
+exits from OSM, walks on the street network, hours from the branch database (unknown wording fails, never guessed),
+photos only from the owned-visuals index (no photo → info card; no owned photo at all → map cover).
+- `area_guide.py run <area.json> <project> --tag T [--voice VT] [--lang L] [--preview]` runs the whole chain above
+  (facts → texts → [TTS by the user's tool] → srt_split → voice_timing → scene → voice_fit → place → build → check →
+  qa); every step is timed into `<project>/area/metrics.jsonl`; `--voice` reuses an earlier take; specs are never
+  overwritten (new tag per rebuild).
+- Evidence: `area/facts.md` lists every coordinate, exit and walk with its source; an INFERRED branch is measured to
+  every node of its named street and shown as a range ("6–7 min", "452–535 m") when the street gives different values.
+- Generic layout rules learned on real areas: titles shrink to fit 740 px (clear of the IG right buttons), the
+  station label takes the side farthest from exit badges and pins, a subtitle that nearly repeats the cover title
+  (≥ 80 % similar) is dropped, the exit table is hidden when every exit leads to the same branch.
+- From the first independent review of a generated area (6.5/10; all fixes generic): the cover title sits in ink on a
+  brand-colour plate (a dark veil alone read thin and grey) with a concrete promise ("Nearest spot: 1 min from Exit 3",
+  `{best_*}` placeholders); cover pins carry names; a street-level position gets a slow halo ("around here", not a
+  door); subtitles are whole sentences (commas split only past two lines, very short sentences join a neighbour); no
+  subtitles over the end card; chooser rows 46/42 px; every on-screen fact (address, partner, price) has a row in
+  `facts.md`. Voice-derived files of a reused take carry the build tag (`<L>_<voice>.<tag>.timing.json`).
 
 Layout grid used on 1080×1920 Mode B pages (Instagram bottom UI = bottom 20 %, from 1536 px):
 caption band centred at ~1465 px; branch cards end by ~1400 px; the chooser card sits above the band;
