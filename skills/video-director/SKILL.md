@@ -30,7 +30,9 @@ The finished video's quality is the goal; QA passing means "correct", not "done"
 preview (`scripts/preview.py <draft> --strip …`) and run an independent critique (`references/critique.md`, fresh
 reviewer, picture + sound + goal, not the plan). Explore the opening, the peak and the ending as rendered alternatives.
 When the method itself is changed, prove it with `scripts/bench.py` (blind old vs new on the same footage) and the
-user's verdict. Motion: `references/motion.md`.
+user's verdict. Motion: `references/motion.md`. Narrative options (traveller's pain → service → relief, informative
+design such as a real walking clock): `references/narrative.md`. Shot-level work — intent per shot, time-coded notes,
+redoing one shot without touching the others, before/after — `scripts/shots.py` (`sheet`, `note`, `diff --only`).
 
 ## Autonomy
 Run the whole pipeline without asking. Stop and ask ONLY for:

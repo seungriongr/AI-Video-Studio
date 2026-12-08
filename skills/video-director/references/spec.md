@@ -39,6 +39,10 @@
   JA `ja.ttf`, KO `ko.ttf`. Symbols like → ✓ ① are not in en.ttf but CapCut falls back to a system font
   (→ verified visible); emoji untested — avoid in key info.
 
+## Shot-level fields (optional, read by `shots.py`)
+`shots[].id` stable name for notes and diffs; `beat` (e.g. pain / route / arrival / service / relief); `intent` what the
+shot must do for the viewer; `design` why it looks the way it does. They never change the build; `diff` ignores them.
+
 ## Text sizing on the canvas (calibrated)
 CJK glyph ≈ 15 × 6.3 × scale px wide on 1080 (scale 0.56 → 53 px, 1.1 → 104 px). Latin ≈ 0.6 of that per letter.
 Lines wrap at 82 % of the width. Instagram UI covers the bottom 20 % and a right column (lower half): keep text y > −0.6.

@@ -2,6 +2,17 @@
 Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- Shot layer (`shots.py`): optional per-shot `id`, `beat`, `intent`, `design` fields; `sheet` (shot table + JSON for a
+  future visual board), `note` (time-coded feedback mapped to the shot and its source time), `diff` (which shots a
+  rebuild changed; `--only` fails if anything else moved; before/after contact sheets of the changed shots).
+- `references/narrative.md`: the traveller's arc (pain, promise, route, arrival, service, relief), opening types,
+  information that is also design, shot-level intent, local redo — options, not a template.
+- `design_kit.walk_clock` / `timer_badge`: a real-walking-time clock computed from one continuous source take (monotonic,
+  pauses on replays, `only=` limits it to the route shots so a flash-forward cannot set it).
+### Verified
+- Local redo on a real project: a walking clock added to 7 route shots; `shots.py diff --only` confirmed the other 9
+  shots are unchanged; check OK, QA 0 FAIL; before/after sheets reviewed by eye.
 
 ## [3.5.0] — 2026-12-06 — quality first: motion previews, blind comparison, aesthetic critique (phase A1)
 ### Added
