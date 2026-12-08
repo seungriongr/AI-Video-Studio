@@ -1,0 +1,67 @@
+# Two production modes
+
+These are two independent products. They share one foundation, but each has its own creative logic and its own
+quality bar. Never merge them into one video, and never force one mode's structure onto the other.
+
+| | Mode A — Route Guide | Mode B — Area Discovery |
+|---|---|---|
+| Purpose | help someone who already chose a branch get there | help someone who hasn't chosen see the whole area and pick |
+| Unit | one branch | one area (Hongdae, Anguk, Myeongdong, Dongdaemun, Gangnam…) or a whole city |
+| Core material | real walking footage | verified data, map, owned storefront photos, short real clips |
+| Viewer's question | "How do I get there?" | "What is there, and which one is for me?" |
+| Form | series, standardised, recognisable | editorial: city guide, travel magazine, info graphics |
+| Goal | serve customers | reach new people, brand, saves and shares, bookings |
+| Length | as long as the route needs | as long as the area's content deserves |
+
+## Shared foundation (build once, use in both)
+- Branch database and evidence rules: `area-guide.md` "Facts first". Only verifiable facts reach the screen.
+- Geo intelligence: `geo.py` (OSM walking network, routes, nearest branch per exit).
+- Store Visual Intelligence: `store_visuals.py`. Only owned or licensed images go into a video.
+- Brand assets, the three-language system, `map_scene.py` + `bin/map_render`, the CapCut builder, `qa.py`.
+- Precision Review Studio (`review-studio.md`). It is optional and works for both modes.
+
+## Mode A — Route Guide
+The existing production flow: footage analysis, cut, route arrows, landmarks, subtitles, voice, brand cover and end
+card. It is kept as it is. A map can appear as a short orientation shot, but the real walk is the story.
+
+Mode A quality bar:
+- the route is correct and unambiguous;
+- every turn is backed by footage;
+- arrows match the real direction;
+- the series looks consistent.
+
+## Mode B — Area Discovery
+An editorial page that moves. It is not a sequence of walk-throughs. The director chooses the structure from the
+area's character, the number of branches, the visuals available, the audience and the platform.
+
+Possible building blocks (choose; none is required, the order is free):
+- **Cover:** a real storefront or street photo with an editorial title. Say what the page is and why to save it.
+- **Area at a glance:** every valid branch as a pin, with the station and its exits and the walking coverage.
+- **Branch profiles:** for each branch, a real photo (or an info card if there is no licensed photo), the name,
+  partner, Korean address (for searching in map apps), hours with an "as of" date, the nearest exit with the real
+  walking distance, and the services. Show a short static line from the exit, not the walk.
+- **Chooser:** "Which one is for you?", derived from data (opening hours, nearest exit, itinerary). The script
+  recomputes every claim and stops the build if the data disagrees (a `check_facts()` step in the generator).
+- **Comparison or info graphics:** hours bars, distance rings, exit table.
+- **Real clips:** short owned clips for atmosphere or recognition, never a full route.
+- **End:** a save/share prompt, the brand, one real value line (price with its date), and the booking CTA.
+
+Mode B quality bar (the independent review scores these):
+1. **Information value:** after one view, can a tourist name the branches, where they are and which one suits them?
+2. **Save/share value:** is there one frame worth screenshotting (map and chooser), and is it readable while paused?
+3. **Editorial quality:** does it feel like a city guide or magazine page (hierarchy, typography, rhythm), not a
+   navigation video?
+4. **Brand:** does BeeLiber read as the convenient choice for the whole area, with a clear booking path?
+5. **Truth:** every fact is traceable (`area-guide.md`), every image is owned or licensed, and the date is on screen.
+
+Mode B anti-patterns:
+- playing each branch's full route one after another;
+- empty camera moves;
+- a card without a source;
+- stock or AI storefronts;
+- hiding a branch because it has no photo (show the info card instead).
+
+## Choosing the mode
+- The user gives footage of one walk → Mode A.
+- The user names an area or city, or asks "which branches / which one" → Mode B.
+- Both requested → two separate videos that may link to each other. One video never does both jobs.

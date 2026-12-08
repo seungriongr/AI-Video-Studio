@@ -33,8 +33,11 @@ When the method itself is changed, prove it with `scripts/bench.py` (blind old v
 user's verdict. Motion: `references/motion.md`. Narrative options (traveller's pain → service → relief, informative
 design such as a real walking clock): `references/narrative.md`. Shot-level work — intent per shot, time-coded notes,
 redoing one shot without touching the others, before/after — `scripts/shots.py` (`sheet`, `note`, `diff --only`).
-Several branches or a whole city: animated data maps (`geo.py` walking routes on OpenStreetMap, `map_scene.py` +
-`bin/map_render`), real storefront stills from owned footage (`store_visuals.py`, rights-aware): `references/area-guide.md`.
+Two independent modes (`references/modes.md`): **Mode A Route Guide** (one branch, real walking footage, the flow
+above) and **Mode B Area Discovery** (an area or a city as an editorial guide: data maps, branch profiles with
+owned photos, a data-derived "which one is for you", save + book). They share the facts, `geo.py`, `map_scene.py` +
+`bin/map_render`, `store_visuals.py` (rights-aware) and QA (`references/area-guide.md`), but not their structure or
+quality bar. Optional refinement after a video is finished: `scripts/review_studio.py` (`references/review-studio.md`).
 
 ## Autonomy
 Run the whole pipeline without asking. Stop and ask ONLY for:

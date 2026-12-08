@@ -1,12 +1,8 @@
-# Area guides and city overviews — animated data maps
+# Area data, maps and store visuals: the shared foundation of both modes
 
-Three production modes share one engine:
-- **Single branch** — the existing real-footage route video.
-- **Area guide** — several branches around one station or district: which one from which exit, how far on foot.
-- **City overview** — every branch of the city on one map, region by region.
-
-None of them is a template. The storyboard of each video is chosen from its data, its footage and the goal. The tools
-below make the facts and the pictures; the director decides the story.
+This is what Mode A (Route Guide) and Mode B (Area Discovery) share: verified branch facts, walking geometry, the
+map engine and rights-aware storefront visuals. How each mode tells its story is in `modes.md`. The tools make the
+facts and the pictures; the director decides the story.
 
 ## Facts first (L1, never overridden)
 | What | Source | Evidence level |
@@ -63,18 +59,12 @@ below make the facts and the pictures; the director decides the story.
    the footage at that exact source time, so the map flows into the real street. Never generate or retouch a
    storefront, a sign or a street.
 
-## Story options (pick per video, see narrative.md)
-- Hook:
-  - the viewer's situation on real footage (a suitcase at the exit) with the real number ("86 m");
-  - the count ("9 exits");
-  - the answer first (the summary card, "screenshot this").
-- Middle:
-  - the walking area appears;
-  - one leg per branch: the route draws as the camera moves (no empty camera moves), with a card for metres, minutes
-    and hours, a storefront photo, then the match cut;
-  - a branch without visuals gets a shorter leg.
-- Payoff: the exit → branch table, held long enough to screenshot.
-- End: brand, one real value line (price from the booking page with its date) and the CTA.
+## Story options
+- Mode B (Area Discovery): see `modes.md` for cover, area at a glance, branch profiles, the chooser and the end.
+- Mode A (Route Guide) with a map: a short orientation shot (exit → branch, real metres), then the real walk. The
+  match cut from the photo card into the footage at the storefront works well here.
+- City overview (Mode B at city scale): the count, then region by region, each region's branches as pins with their
+  names, then the end. Keep pins whose coordinates are only street-level off close-ups.
 
 ## QA
 - `qa.py --spec` honours `max_sec` (default 35, at most 180) and the `design_overrides` reasons. For map shots,

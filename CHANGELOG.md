@@ -3,6 +3,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](http
 
 ## [Unreleased]
 ### Added
+- Two independent production modes (`references/modes.md`): Mode A Route Guide (one branch, real footage, the existing
+  flow) and Mode B Area Discovery (an area or a city as an editorial guide: cover, area at a glance, branch profiles,
+  a data-derived "which one is for you", save + book), sharing facts, geo, maps, store visuals and QA, each with its
+  own quality bar. `area-guide.md` is now the shared foundation.
+- Precision Review Studio (`review_studio.py`, `references/review-studio.md`), optional after a video is finished:
+  - a local page with ~2 s looping review segments that snap to real cuts;
+  - a range player with 0.1 s steps, boxes drawn on the frame with tags, notes per range (local or global, with an
+    optional rule suggestion), submit all, versions and synced before/after;
+  - `resolve` maps each note to shots, the texts under the boxes, live graphics and the map-render time;
+  - `promote` writes candidate rules only.
 - Area guides and city overviews (`references/area-guide.md`): `geo.py` (OpenStreetMap download, walking network,
   shortest real walks, exit × branch matrix), `map_scene.py` (styled street/city layers, subway lines in their own
   colours, river multipolygons, honest walking-area glow), `bin/map_render` (Swift: scene JSON → H.264 MP4 or stills;

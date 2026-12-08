@@ -230,4 +230,36 @@ class AreaMaps(unittest.TestCase):
             self.assertIsNone(self.v.pick(str(idx),'b2'))
             self.assertIsNotNone(self.v.pick(str(idx),'b2',allow_unconfirmed=True))
 
+class ReviewStudio(unittest.TestCase):
+    """3.8: review segments never change the cut; notes resolve to shots, texts and map time; candidate rules only"""
+    def setUp(self):
+        sys.path.insert(0,str(S)); import review_studio; self.r=review_studio
+    def spec(self, d):
+        m=pathlib.Path(d)/'area_map.mp4'; m.write_bytes(b'')
+        return {'sources':[{'path':str(m),'durationUs':20000000,'width':1080,'height':1920}],
+                'shots':[{'id':'hook','src':0,'dur':2.8,'file':0},{'id':'map','src':2.8,'dur':7.2,'file':0}],
+                'texts':[{'text':'Exit 3','x':0,'y':0.7,'scale':0.8,'at':0,'dur':2.6},{'text':'far away','x':0,'y':-0.8,'scale':0.6,'at':0,'dur':2.6}]}
+    def test_segments_snap_to_cuts_and_cover_video(self):
+        sg=self.r.segments(10.0,[2.8],2.0)
+        self.assertEqual(sg[0]['t0'],0.0); self.assertEqual(sg[-1]['t1'],10.0)
+        self.assertIn(2.8,[x['t1'] for x in sg])                       # the boundary moved onto the real cut
+        self.assertTrue(all(0.8<=x['t1']-x['t0']<=2.9 for x in sg))
+    def test_resolve_hits_shot_text_and_map_time(self):
+        with tempfile.TemporaryDirectory() as d:
+            sp=pathlib.Path(d)/'s.json'; sp.write_text(json.dumps(self.spec(d)))
+            n=pathlib.Path(d)/'notes.json'
+            n.write_text(json.dumps({'version':'v1','notes':[
+                {'id':'a','t0':0.5,'t1':1.5,'text':'title bigger','scope':'local','boxes':[{'x':0.3,'y':0.1,'w':0.4,'h':0.1,'tag':'title'}]},
+                {'id':'b','t0':4.0,'t1':5.0,'text':'route slower','scope':'local','boxes':[]}]}))
+            out,md=self.r.resolve(str(n),str(sp))
+            self.assertEqual([s['id'] for s in out[0]['shots']],['hook'])
+            self.assertEqual([t['text'] for t in out[0]['texts']],['Exit 3'])   # the box hits the top text only
+            self.assertEqual(out[1]['map'][0]['map_t'],[4.0,5.0])
+            self.assertEqual(out[1]['only'],['map']); self.assertIn('--only map',md)
+    def test_promote_writes_candidate_not_rule(self):
+        with tempfile.TemporaryDirectory() as d:
+            n=pathlib.Path(d)/'n.json'; n.write_text(json.dumps({'notes':[{'id':'a','text':'logo smaller'}]}))
+            fb=pathlib.Path(d)/'feedback.md'; fb.write_text('# feedback\n')
+            self.r.promote(str(n),'a',str(fb)); self.assertIn('CANDIDATE',fb.read_text()); self.assertIn('NOT a rule',fb.read_text())
+
 if __name__=='__main__': unittest.main(verbosity=2)
