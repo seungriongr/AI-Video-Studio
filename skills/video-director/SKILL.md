@@ -99,7 +99,9 @@ LANG = TW / JA / EN (or your profile's codes).
 6b. **Voice** (`video-voiceover` skill): TTS audio from `<stem>.txt` (Vrew via Computer use: docs/VREW_AUTOMATION.md, or
    the user) → `srt_split.py` (tool SRT → one cue per row) → `voice_fit.py <spec> <stem>.json <audio>
    $P/work/<stem>.voice.json [--srt <stem>.vrew.rows.srt]` (measures the real voice; never speeds it up; retimes
-   subtitles; sets the mix).
+   subtitles; sets the mix). **Voice-driven (Mode B / motion graphics)**: the picture follows the voice instead —
+   `voice_timing.py` turns the measured voice into section starts + subtitle rows, then `--place` puts one continuous
+   clip per line on the timeline (chain in `references/modes.md`).
 7. **Build**: `python3 -I scripts/build.py <base> <scratch>/drafts/<Name> <spec>` (base = config `base`).
 8. **Check**: `python3 -I scripts/check.py <draft>` → OK.
 9. **Visual QA**: `python3 -I scripts/qa.py <draft> [lang] [--no-loop] --spec <spec>` → storyboard + report

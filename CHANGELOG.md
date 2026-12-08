@@ -2,7 +2,16 @@
 Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Fixed
+- `voice_fit`: a designed title (`layout: fixed`) with the same words as the first voice line was taken as the
+  subtitle style, so every subtitle landed on the title position; fixed texts are now never matched to voice rows.
+- `qa` "subtitle leaves before the voice ends" now follows the chain of subtitles inside one voice clip.
+
 ### Added
+- Voice-driven timing for free-length formats (`voice_timing.py`, Mode B chain in `references/modes.md`):
+  section lengths come from the real TTS take; measured rows become voice_fit's plan (short rows merged);
+  `--place` lays the voice as one continuous clip per line at its true time and styles subtitles from the spec's
+  `subtitle_style` (per-time-window colours), drops a subtitle that repeats a fixed title, bridges short pauses.
 - Two independent production modes (`references/modes.md`): Mode A Route Guide (one branch, real footage, the existing
   flow) and Mode B Area Discovery (an area or a city as an editorial guide: cover, area at a glance, branch profiles,
   a data-derived "which one is for you", save + book), sharing facts, geo, maps, store visuals and QA, each with its

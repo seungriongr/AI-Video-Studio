@@ -262,4 +262,57 @@ class ReviewStudio(unittest.TestCase):
             fb=pathlib.Path(d)/'feedback.md'; fb.write_text('# feedback\n')
             self.r.promote(str(n),'a',str(fb)); self.assertIn('CANDIDATE',fb.read_text()); self.assertIn('NOT a rule',fb.read_text())
 
+class VoiceTiming(unittest.TestCase):
+    """3.9: free-length formats take their section lengths from the real voice (never a sped-up voice)"""
+    def setUp(self):
+        sys.path.insert(0,str(S)); import voice_timing; self.v=voice_timing
+        self.lines=[{'shots':[0,0],'text':'Where to go?'},{'shots':[1,1],'text':'Three spots, all near.'},{'shots':[2,2],'text':'A, Yeonnam: Exit 3.'}]
+        self.cues=[(0.0,1.6,'Where to go?'),(1.8,3.9,'Three spots, all near.'),(4.2,4.5,'A,'),(4.6,6.0,'Yeonnam: Exit 3.')]
+    def test_sections_follow_the_voice(self):
+        t=self.v.timing(self.lines,self.cues,lead=0.15,first_min=2.4,tail=0.9)
+        self.assertEqual(t['starts'],[0.0,2.4,4.05])            # cover held to 2.4 s; section 2 starts 0.15 s before its line
+        self.assertEqual(t['dur'],6.9)
+    def test_too_long_or_mismatched_fails(self):
+        with self.assertRaises(ValueError): self.v.timing(self.lines,self.cues,max_sec=5)
+        bad=self.cues[:-1]+[(4.6,6.0,'Yeonnam: Exit 4.')]
+        with self.assertRaises(ValueError): self.v.timing(self.lines,bad)
+    def test_short_rows_merge_and_plan_to_section_end(self):
+        t=self.v.timing(self.lines,self.cues,first_min=2.4)
+        rows=self.v.plan_rows(self.lines,self.cues,t)
+        self.assertEqual([r[3] for r in rows],['Where to go?','Three spots, all near.','A, Yeonnam: Exit 3.'])  # 'A,' never flashes alone
+        self.assertEqual(rows[1][2],4.05); self.assertEqual(rows[2][2],t['dur'])
+    def test_hold_adds_a_pause_without_stretching(self):
+        t=self.v.timing(self.lines,self.cues,first_min=2.4,hold={2:0.6})
+        self.assertEqual(t['starts'],[0.0,2.4,4.65]); self.assertEqual(t['dur'],7.5)
+        sp={'shots':[{'dur':t['dur']}],'voice':{'durationUs':6200000,'segments':[]},'texts':[]}
+        seg=self.v.place(sp,t)['voice']['segments']
+        self.assertEqual([(s['at'],s['src']) for s in seg],[(0.0,0.0),(1.8,1.8),(4.8,4.2)])   # later, same source
+        self.assertEqual(round(seg[1]['dur'],3),2.4)                                          # clip length unchanged
+    def test_sentence_end_row_joins_the_question(self):
+        lines=[{'shots':[0,0],'text':'Early drop-off? Go A. Late pick-up? A or C.'}]
+        cues=[(0,1.2,'Early drop-off?'),(1.3,1.8,'Go A.'),(1.9,3.0,'Late pick-up?'),(3.1,3.6,'A or C.')]
+        t=self.v.timing(lines,cues,first_min=0,min_section=0)
+        self.assertEqual([r[3] for r in self.v.plan_rows(lines,cues,t)],['Early drop-off? Go A.','Late pick-up? A or C.'])
+    def test_fixed_title_is_never_the_subtitle(self):
+        mt=runpy.run_path(str(S/'voice_fit.py'))['match_texts']
+        texts=[{'text':'Where to leave\nyour bags','layout':'fixed','layer':2},{'text':'Where to leave your bags','layer':0}]
+        self.assertEqual(mt(texts,['Where to leave your bags?']),{1:(0,0)})
+        self.assertEqual(mt(texts[:1],['Where to leave your bags?']),{})
+    def test_place_is_continuous_and_styles_subtitles(self):
+        t=self.v.timing(self.lines,self.cues,first_min=2.4); t['rows']=[{'text':r[3]} for r in self.v.plan_rows(self.lines,self.cues,t)]
+        sp={'shots':[{'dur':t['dur']}],'voice':{'durationUs':6200000,'segments':[]},
+            'subtitle_style':{'y':-0.5,'color':'#141414','by_time':[{'from':0,'to':2.4,'set':{'color':'#FFFFFF'}}]},
+            'texts':[{'text':'Where to go?','at':0,'dur':3,'layout':'fixed','y':0.2},
+                     {'text':'Where to go?','at':0.0,'dur':1.6,'y':0.5},
+                     {'text':'Three spots, all near.','at':1.75,'dur':1.9,'y':0.5},
+                     {'text':'A, Yeonnam: Exit 3.','at':4.15,'dur':1.0,'y':0.5}]}
+        out=self.v.place(sp,t); seg=out['voice']['segments']
+        self.assertEqual([(s['at'],s['src']) for s in seg],[(0.0,0.0),(1.8,1.8),(4.2,4.2)])       # true time, contiguous
+        self.assertTrue(all(abs(a['at']+a['dur']-b['at'])<1e-6 for a,b in zip(seg,seg[1:])))
+        subs=[x for x in out['texts'] if x.get('layout')!='fixed']
+        self.assertEqual([x['text'] for x in subs],['Three spots, all near.','A, Yeonnam: Exit 3.'])   # title repeat dropped
+        self.assertEqual(subs[0]['color'],'#FFFFFF'); self.assertEqual(subs[1]['color'],'#141414'); self.assertEqual(subs[1]['y'],-0.5)
+        self.assertGreaterEqual(subs[0]['at']+subs[0]['dur'],4.1)                                    # pause bridged, no blink
+        self.assertEqual(out['texts'][0]['y'],0.2)                                                   # fixed title untouched
+
 if __name__=='__main__': unittest.main(verbosity=2)

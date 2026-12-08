@@ -77,9 +77,11 @@ def parse_srt(p):
 
 def match_texts(spec_texts, rows):
     """{text index: (first row, last row)} for spec texts whose words equal rows i..j joined.
-    Subtitles (layer 0) are matched first, so a label with the same words never takes a voice row."""
+    Subtitles (layer 0) are matched first, so a label with the same words never takes a voice row.
+    Texts with "layout": "fixed" are designed titles: never used as subtitles, even when the voice says the same words."""
     rowmap, used, N = {}, set(), len(rows)
     for ti in sorted(range(len(spec_texts)), key=lambda ti: spec_texts[ti].get("layer", 1) != 0):
+        if spec_texts[ti].get("layout") == "fixed": continue
         k = norm(spec_texts[ti].get("text", ""))
         if not k: continue
         for i in range(N):

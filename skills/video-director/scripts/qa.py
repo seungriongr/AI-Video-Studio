@@ -281,7 +281,12 @@ if voice:
     subtr = max(ttracks, key=hit) if ttracks else None
     subs = [o for o in over if o["kind"] == "text" and o["track"] == subtr]
     nosub = [x for x in voice if not any(abs(o["t0"] - x["a"]) <= 0.3 for o in subs)]
-    early = [x for x in voice for o in subs if abs(o["t0"] - x["a"]) <= 0.3 and o["t1"] < x["a"] + x["d"] - 0.1]
+    def shown_until(x):        # follow the chain of subtitles from the clip start (one clip may carry several subtitles)
+        t = x["a"]
+        for o in sorted(subs, key=lambda o: o["t0"]):
+            if o["t0"] <= t + 0.3 and o["t1"] > t: t = o["t1"]
+        return t
+    early = [x for x in voice if any(abs(o["t0"] - x["a"]) <= 0.3 for o in subs) and shown_until(x) < x["a"] + x["d"] - 0.1]
     add("WARN" if nosub else "PASS", "subtitle starts with each voice line",
         (f"no subtitle within ±0.3 s of voice at " + ", ".join(f"{x['a']:.2f}s" for x in nosub[:5])) if nosub else f"{len(voice)}/{len(voice)} lines")
     if early: add("WARN", "subtitle leaves before the voice ends", ", ".join(f"{x['a']:.2f}s" for x in early[:5]))

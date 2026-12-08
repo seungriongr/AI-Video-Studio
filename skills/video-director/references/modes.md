@@ -61,6 +61,30 @@ Mode B anti-patterns:
 - stock or AI storefronts;
 - hiding a branch because it has no photo (show the info card instead).
 
+### Mode B production chain (voice-driven, verified on a three-language area page)
+Mode B has no fixed length, so the real voice sets the rhythm — never a sped-up voice, never a voice squeezed into
+fixed sections:
+1. **Facts + design first** — the area generator (map scene + spec) with a `check_facts()` step; sections are named
+   blocks (cover, overview, one per branch, chooser, end), so their start times are parameters, not constants.
+2. **Narration** — one line per section (`narration.json`, `shots: [k, k]`), the words the viewer also reads.
+3. **Voice** — TTS (e.g. Vrew) of the whole narration as one take; export WAV + SRT. `srt_split.py` → one cue per row.
+4. **`voice_timing.py`** — section starts = first line of each section − `lead` (0.15 s); the cover lasts at least
+   `--first-min` (2.4 s: the title must be readable, the voice may carry over); end = last word + `--tail` (0.9 s);
+   fails above `--max-sec`. `--rows-out` writes the measured rows as voice_fit's plan (each row's window ends with its
+   section) and merges rows shorter than 0.9 s / 3 characters ("B、", "A,") into a neighbour of the same line.
+5. **Re-render the map/scene with those section times**, write the spec (add `"subtitle_style"`, see below).
+6. **`voice_fit.py --srt <rows>.srt`** → subtitles timed on the voice (texts with `"layout": "fixed"` are titles and
+   are never used as subtitles, even when the voice says the same words).
+7. **`voice_timing.py --place`** → one continuous voice clip per narration line at its true time (sections were cut
+   from the same clock: natural pauses kept, no cut inside a word); subtitles take the spec's `subtitle_style`
+   (`by_time` windows: white + stroke on a photo, ink on a light map); a subtitle repeating a fixed title shown at the
+   same time is dropped; pauses < 0.8 s are bridged; the last subtitle of a clip stays until the clip ends.
+8. Voice volume 0.8 for TTS that peaks above −1 dBFS → build → check → qa → storyboard by eye → full render.
+
+Layout grid used on 1080×1920 Mode B pages (Instagram bottom UI = bottom 20 %, from 1536 px):
+caption band centred at ~1465 px; branch cards end by ~1400 px; the chooser card sits above the band;
+legends and notes stay out of the band. Subtitles are information here — keep them out of cards and the map focus.
+
 ## Choosing the mode
 - The user gives footage of one walk → Mode A.
 - The user names an area or city, or asks "which branches / which one" → Mode B.

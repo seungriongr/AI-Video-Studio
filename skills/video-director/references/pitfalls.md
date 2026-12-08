@@ -118,4 +118,10 @@
   matched first. Still avoid labels identical to a voice line.
 - `voice_script` splits a row at an abbreviation dot ("Univ."): write the abbreviation without the dot in the
   narration; `srt_split` ignores punctuation, so the TTS text still matches.
-
+- Placing each subtitle row's audio at its SRT cue start but cutting the source at the row's first phrase shifted the
+  voice early and cut inside words ("C, Main St: | Exit 9"). When sections come from the voice, use
+  `voice_timing.py --place` (continuous clip per line, true time).
+- With no subtitle in the spec, voice_fit fell back to a centre-screen default (y 0.5 ≈ 25 % from the top): captions
+  sat on cards and the route. Give free-length specs a `subtitle_style` (caption band above the IG bottom zone).
+- White subtitles on a light map / yellow end card were weak; use ink there and white + stroke only on photos
+  (`subtitle_style.by_time`).
