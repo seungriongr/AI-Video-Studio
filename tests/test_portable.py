@@ -164,4 +164,28 @@ class Studio(unittest.TestCase):
     def test_cost_summary(self):
         t=self.m['cost_summary']([{'kind':'rebuild','n':1},{'kind':'rebuild','n':2},{'kind':'tts_credits','n':4}])
         self.assertEqual((t['rebuild'],t['tts_credits'],t['minutes']),(3,4,0))
+class ShotLayer(unittest.TestCase):
+    """3.6: shot-level diff (local redo guard), time-coded notes, real walking clock"""
+    def setUp(self):
+        self.m=runpy.run_path(str(S/'shots.py')); self.k=runpy.run_path(str(S/'design_kit.py'))
+    def test_local_redo_changes_only_that_shot(self):
+        a=copy.deepcopy(SAMPLE); b=copy.deepcopy(SAMPLE)
+        b['texts'].append({'text':'new','shot':2,'x':0,'y':0,'scale':0.5})
+        ch,rm,_,_=self.m['diff'](a,b); self.assertEqual(ch,['#2']); self.assertEqual(rm,[])
+    def test_timing_shift_is_not_a_change(self):
+        a=copy.deepcopy(SAMPLE); b=copy.deepcopy(SAMPLE); b['shots'][0]['dur']+=0.5
+        ch,_,_,_=self.m['diff'](a,b); self.assertIn('#0',ch)
+        self.assertTrue(all(c=='#0' or any(o.get('at') is not None for o in b['texts']) for c in ch))
+    def test_intent_fields_are_not_a_change(self):
+        a=copy.deepcopy(SAMPLE); b=copy.deepcopy(SAMPLE); b['shots'][1].update(intent='x',design='y',beat='route')
+        self.assertEqual(self.m['diff'](a,b)[0],[])
+    def test_note_maps_time_to_shot_and_source(self):
+        x=self.m['shot_at'](SAMPLE,SAMPLE['shots'][0]['dur']+0.1); self.assertEqual(x['i'],1)
+    def test_walk_clock_is_real_time_and_never_runs_back(self):
+        sh=[{'src':30,'dur':2,'speed':2},{'src':40,'dur':1,'speed':1},{'src':38,'dur':1,'speed':0.5},{'src':45,'dur':2,'speed':3}]
+        r=self.k['walk_clock'](sh,32,48); vals=[v for _,_,v in r]
+        self.assertEqual(r[0][2],0); self.assertAlmostEqual(r[0][0],1.0,2)          # hidden until the walk starts
+        self.assertEqual(vals,sorted(vals)); self.assertEqual(vals[-1],16)          # monotonic, ends at src1-src0
+        fwd=[{'src':47,'dur':1,'speed':1}]+sh                                            # a flash-forward opening must not set the clock
+        r2=self.k['walk_clock'](fwd,32,48,only={1,2,3,4}); self.assertEqual(r2[0][2],0)
 if __name__=='__main__': unittest.main(verbosity=2)

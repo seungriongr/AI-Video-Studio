@@ -118,3 +118,40 @@ def next_chip(X, Y, w, h=72):
     """dark translucent pill with a brand dot: holds an editable 'next landmark' label"""
     return [{"t": "rect", "x": X, "y": Y - h / 2, "w": w, "h": h, "r": h / 2, "fill": INK + "B8"},
             {"t": "circle", "cx": X + 36, "cy": Y, "r": 10, "fill": BRAND}]
+
+# ---------- real walking time (information, not decoration) ----------
+def walk_clock(shots, src0, src1=None, step=1 / 30, only=None):
+    """Real elapsed time on screen while the footage may be sped up, slowed or cut.
+    shots = spec shots [{src, dur, speed}] of ONE continuous take; src0 = source second where the walk starts
+    (e.g. stepping out of the exit), src1 = where it ends (the shop door). Returns [(at, dur, seconds)] segments:
+    the clock shows the real seconds since src0, never runs backwards (a replay or a repeated shot pauses it),
+    is hidden before the start and holds the final value after src1. Use it only for a continuous take:
+    a jump cut inside the walk would make the number untrue. `only` = indices of the shots that show the clock (an
+    opening flash-forward or an end card must not set it); other shots get no value."""
+    segs, t, best = [], 0.0, None
+    for i, s in enumerate(shots):
+        n = max(1, round(s["dur"] / step))
+        for k in range(n):
+            src = s["src"] + (k * step) * s.get("speed", 1)
+            if only is not None and i not in only: val = None
+            elif src < src0 and best is None: val = None
+            else:
+                e = min(src, src1) - src0 if src1 is not None else src - src0
+                best = e if best is None else max(best, e)
+                val = int(best)
+            at = t + k * step
+            if segs and segs[-1][2] == val: segs[-1][1] = round(at + step - segs[-1][0], 4)
+            else: segs.append([round(at, 4), round(step, 4), val])
+        t += s["dur"]
+    return [tuple(x) for x in segs if x[2] is not None]
+
+def timer_badge(seconds, label, X=820, Y=300, font=None):
+    """dark pill: small label + big m:ss (the value is generated per second, so it lives in the PNG)"""
+    v = f"{seconds // 60}:{seconds % 60:02d}"
+    it = [{"t": "rect", "x": X - 150, "y": Y - 95, "w": 300, "h": 190, "r": 36, "fill": INK + "D9"},
+          {"t": "circle", "cx": X - 112, "cy": Y - 52, "r": 9, "fill": BRAND},
+          {"t": "text", "x": X - 92, "y": Y - 52, "s": label, "size": 30, "color": PAPER, "align": "left", "font": font},
+          {"t": "text", "x": X, "y": Y + 28, "s": v, "size": 96, "color": PAPER, "weight": "bold", "font": font}]
+    for x in it:
+        if x.get("font") is None: x.pop("font", None)
+    return it

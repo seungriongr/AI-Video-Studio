@@ -2,6 +2,44 @@
 Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- Shot layer (`shots.py`): optional per-shot `id`, `beat`, `intent`, `design` fields; `sheet` (shot table + JSON for a
+  future visual board), `note` (time-coded feedback mapped to the shot and its source time), `diff` (which shots a
+  rebuild changed; `--only` fails if anything else moved; before/after contact sheets of the changed shots).
+- `references/narrative.md`: the traveller's arc (pain, promise, route, arrival, service, relief), opening types,
+  information that is also design, shot-level intent, local redo — options, not a template.
+- `design_kit.walk_clock` / `timer_badge`: a real-walking-time clock computed from one continuous source take (monotonic,
+  pauses on replays, `only=` limits it to the route shots so a flash-forward cannot set it).
+### Verified
+- Local redo on a real project: a walking clock added to 7 route shots; `shots.py diff --only` confirmed the other 9
+  shots are unchanged; check OK, QA 0 FAIL; before/after sheets reviewed by eye.
+
+## [3.5.0] — 2026-12-06 — quality first: motion previews, blind comparison, aesthetic critique (phase A1)
+### Added
+- `preview.py` + `bin/preview_render`: a motion preview MP4 of a built draft (footage with speed, designed graphic
+  layers incl. frame-by-frame motion, texts with the real font and the calibrated size model, every audio track at its
+  volume). An approximation, labelled on every frame; 花字 looks, CapCut animations and transitions are not drawn.
+  `--strip` writes one frame per second.
+- `bench.py`: blind old-vs-new comparison of two drafts of the same footage (X/Y shuffled, key sealed, reviewer brief
+  with no names or versions). An aesthetic upgrade counts only when the blind review and the user prefer the new cut.
+- `references/critique.md`: the aesthetic and creative review after technical QA (six named failures: bland,
+  monotonous, cheap, templated, over-decorated, emotionless; signs of machine-made video; every finding needs a better
+  solution; three changes that raise the cut most). `references/motion.md`: motion language (timing, easing, reading
+  time, rhythm, layering, self-check questions). Both are principles, not FAIL rules.
+- review.md: an aesthetic/creative gate; director.md: key moments explored as rendered alternatives; learning.md:
+  taste rules keep id + principle + the user's words + a self-check question.
+### Changed
+- `voice_fit.py --keep-ambience`: footage sound is capped at 0.15 only in shots the voice plays over, and at 0.5
+  elsewhere (rain, steps, a real thud carry mood). Before, every shot was capped at 0.15.
+- `qa.py`: "footage sound under voice" measures only clips under the voice; a new check reports footage sound
+  between lines (≤ 0.5).
+### Verified
+- A real route project (rainy day, zh-TW): an independent critique of the installed v1 (hook 2, rhythm 2, emotion 2) led to
+  v2; a blind reviewer preferred v2 clearly (hook/rhythm/emotion/distinctiveness 2 → 4, clarity 5 → 4); its
+  regressions were fixed in v3. **The user's blind verdict preferred the original v1 over v3**, so the rebuilt cut is
+  not an improvement and the critique method is not yet calibrated to the user's taste. The tools work as intended (they
+  made that verdict possible); the critique's conclusions must not be promoted to rules. Regression 12 specs, 0
+  regressions; e2e OK.
 
 ## [3.4.0] — 2026-12-05 — production state (phase 1 of the roadmap)
 ### Added

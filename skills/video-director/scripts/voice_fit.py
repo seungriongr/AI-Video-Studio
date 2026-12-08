@@ -15,7 +15,8 @@ What it does (read-only on every input; writes only <out_spec>.json and <out_spe
     early only if the end would overflow); blocks keep their real length - the voice is never sped up or stretched;
  4. retimes the spec's subtitles to the real voice (subtitle text = script row text, matched after removing
     spaces/punctuation; rows split by voice_script are joined back), adds missing ones in the style of the others;
- 5. audio mix: shots muted (or <=0.15 with --keep-ambience), music <=0.25 under voice, voice 1.0.
+ 5. audio mix: shots muted; with --keep-ambience a shot keeps its own volume, capped at 0.15 where the voice plays
+    over it and at 0.5 elsewhere (rain, steps, a real thud carry mood); music <=0.25 under voice, voice 1.0.
 Exit 1 with a clear reason when the voice cannot fit (too long for the video, a line starts after its shot is gone,
 phrase count mismatch). Fix by shortening that line in the narration and regenerating it in Vrew - never by speeding up.
 """
@@ -177,8 +178,12 @@ def main():
         for k in ("shot", "shots"): tx.pop(k, None)
         tx["at"], tx["dur"] = round(max(0.0, s0 - 0.05), 3), round(end - max(0.0, s0 - 0.05), 3)
     # ---- 5 mix ----
+    t0 = 0.0
     for s in out["shots"]:
-        s["volume"] = min(s.get("volume", 0.0), 0.15) if "--keep-ambience" in a else 0.0
+        t1 = t0 + s["dur"]
+        under = any(at[i] < t1 and at[i] + v[i] > t0 for i in range(N))      # the voice plays over this shot
+        s["volume"] = min(s.get("volume", 0.0), 0.15 if under else 0.5) if "--keep-ambience" in a else 0.0
+        t0 = t1
     if out.get("music"):
         if out["music"].get("volume", 0.6) > 0.25: log.append(f"music {out['music'].get('volume', 0.6)} -> 0.25 under voice")
         out["music"]["volume"] = min(out["music"].get("volume", 0.6), 0.25)

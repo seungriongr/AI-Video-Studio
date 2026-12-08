@@ -14,3 +14,12 @@ fonts, music, images, stickers, effects or CapCut/Vrew files.
 Notes: `tests/fixtures/synthetic_base/` is a structural JSON skeleton (no media, text "Sample", ids/paths removed) used
 only by automated tests. Music: only files you place in `Brand/` are treated as licensed. Check CapCut's and Vrew's
 terms for commercial use of their resources and generated content.
+
+## Ideas and knowledge (no code or text copied)
+`references/critique.md` and `references/motion.md` are written in our own words. They draw on ideas from public
+skill collections that were reviewed in December 2026 and are credited here:
+vidmoat/skills (Apache-2.0 code, CC-BY-4.0 text: motion, caption and sound numbers),
+echris6/motion-video-kit (MIT: independent review loop), anthropics/skills (Apache-2.0: blind comparison),
+Vincentwei1021/video-shotcraft (Apache-2.0: feedback rules kept with the user's own words), motionmaxxing
+(Apache-2.0: signs of machine-made motion), AmeerBashaK/claude-skills reel-craft (MIT: measured Reels pacing).
+None of them is installed or run by this project.

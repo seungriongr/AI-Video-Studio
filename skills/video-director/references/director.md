@@ -15,3 +15,6 @@ Unified: shared master cut; text, narration, reading duration adapt by language.
 
 ## 4. Plan contract
 `Projects/<project>/plan.md`: brief; fact ledger (claim, source/timecode or user confirmation, CONFIRMED/INFERRED/UNKNOWN); shot table; candidates + rationale; style/mode; per-language hook; beat durations; text/arrow placement; sound and license status; loop yes/no rationale; risks and unverified resources. Archive each revision and maintain traceability to the spec; don't automatically promote every reference to a rule.
+
+## 5. Key moments are explored on screen
+For the opening, the peak moment and the ending, build 2–3 materially different versions and compare them as rendered frames or motion previews (`preview.py`), not only as text in plan.md. Choose by what works on screen; record what was tried and why it lost. Motion follows `motion.md`; review follows `critique.md`.

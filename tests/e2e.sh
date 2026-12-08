@@ -16,7 +16,7 @@ cat > "$TMP/studio.json" <<EOF
 EOF
 export AVS_CONFIG="$TMP/studio.json"
 step() { print -P "%F{cyan}== $1%f"; }
-[[ -x "$S/bin/qa_render" && -x "$S/bin/make_test_media" ]] || { step bootstrap; bash "$S/bootstrap.sh"; }
+[[ -x "$S/bin/qa_render" && -x "$S/bin/preview_render" && -x "$S/bin/make_test_media" ]] || { step bootstrap; bash "$S/bootstrap.sh"; }
 step "synthetic footage";  "$S/bin/make_test_media" "$TMP/demo.mp4" 24
 step "base (synthetic)";   python3 -I "$S/make_base.py" --synthetic
 P="$TMP/ws/Projects/2026-01-01_demo"
@@ -53,6 +53,12 @@ OUT=$(zsh "$S/install_draft.sh" AVS_Demo_EN_demo_v1_20260101 2>&1); print -r -- 
 [[ "$OUT" == *EXISTING_UNCHANGED* ]] || { print "install did not prove existing drafts unchanged"; exit 1; }
 [[ "$(cat "$TMP/capcut/AVS_existing_user_project/draft_info.json")" == '{"keep":"me"}' ]] || { print "existing project modified!"; exit 1; }
 grep -q "$MEDIA" "$TMP/capcut/AVS_Demo_EN_demo_v1_20260101/draft_info.json" || { print "media not staged under ~/Movies"; exit 1; }
+step "preview + blind bench (old vs new)"
+BO="$TMP/scratch/bench/demo"
+python3 -I "$S/bench.py" "$D/AVS_Demo_EN_demo_v1a_20260101" "$D/AVS_Demo_EN_demo_v1_20260101" "$BO"
+for f in X.mp4 Y.mp4 X_strip.jpg Y_strip.jpg brief.md .key.json; do [[ -s "$BO/$f" ]] || { print "bench missing $f"; exit 1; }; done
+grep -q "AVS_" "$BO/brief.md" && { print "brief leaks a draft name"; exit 1; }
+python3 -I "$S/bench.py" "$D/AVS_Demo_EN_demo_v1a_20260101" "$D/AVS_Demo_EN_demo_v1_20260101" "$BO" >/dev/null 2>&1 && { print "bench must refuse a non-empty folder"; exit 1; }
 step "studio.py: state, cost log, analysis cache, cleanup"
 ST=$(python3 -I "$S/studio.py" status "$P"); print -r -- "$ST"
 [[ "$ST" == *"installed  AVS_Demo_EN_demo_v1_20260101"* ]] || { print "status did not see the installed draft"; exit 1; }
