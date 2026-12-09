@@ -76,6 +76,15 @@ def validate(s, files=False):
     if obj(a,'arrow'):
         require(a.get('native','up') in ('up','left','right'),'arrow.native invalid')
         if 'scale' in a: require(pos(a['scale']),'arrow.scale must be positive')
+    if s.get('sfx') is not None:
+        a=s['sfx']
+        if obj(a,'sfx'):
+            require(path(a.get('path')),'sfx.path must be absolute')
+            if files and path(a.get('path')): require(os.path.isfile(a['path']),'sfx.path missing')
+            require(integer(a.get('durationUs')) and a['durationUs']>0,'sfx.durationUs invalid')
+            require(nonneg(a.get('volume',0.35)) and a.get('volume',0.35)<=1,'sfx.volume invalid')
+            for h in a.get('hits',[]):
+                require(nonneg(h.get('at')) and nonneg(h.get('src')) and pos(h.get('dur')) and round((h['src']+h['dur'])*1e6)<=a['durationUs'],'sfx hit outside the sheet')
     if s.get('music') is not None:
         a=s['music']
         if obj(a,'music'):

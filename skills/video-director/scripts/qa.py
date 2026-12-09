@@ -16,7 +16,7 @@ What is checked
 Calibration (2026-11-30, a real CapCut 9.5 export vs its draft): CJK glyph width on the 1080 canvas
 = font size 15 × K 6.3 × clip scale; centre = ((1+x)/2·W, (1−y)/2·H). Position error measured < 2 %.
 Text effects are drawn as plain text inside a dashed pink box (shape not simulated)."""
-import hashlib, json, os, re, runpy, subprocess, sys
+import math, hashlib, json, os, re, runpy, subprocess, sys
 C = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "studio_config.py"))["load"]()
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -253,7 +253,8 @@ for t in j["tracks"]:
         aud.append({"track": t.get("name") or "", "path": m.get("path"), "vol": sg.get("volume", 1.0),
                     "a": sg["target_timerange"]["start"] / US, "d": sg["target_timerange"]["duration"] / US,
                     "s": sg["source_timerange"]["start"] / US})
-voice = [x for x in aud if x["track"] == "voice"]; music = [x for x in aud if x["track"] != "voice"]
+voice = [x for x in aud if x["track"] == "voice"]; sfx = [x for x in aud if x["track"] == "sfx"]
+music = [x for x in aud if x["track"] not in ("voice", "sfx")]
 vvol = [(s["target_timerange"]["start"] / US, (s["target_timerange"]["start"] + s["target_timerange"]["duration"]) / US, s.get("volume", 0))
         for t in j["tracks"] if t["type"] == "video" for s in t["segments"]]
 if aud:
@@ -291,10 +292,10 @@ if voice:
         (f"no subtitle within ±0.3 s of voice at " + ", ".join(f"{x['a']:.2f}s" for x in nosub[:5])) if nosub else f"{len(voice)}/{len(voice)} lines")
     if early: add("WARN", "subtitle leaves before the voice ends", ", ".join(f"{x['a']:.2f}s" for x in early[:5]))
     pk, lv = pr.get("peak_db", 0), pr.get("voiced_rms_db", -99)
-    add("PASS" if pk <= -1.0 and -24 <= lv <= -10 else "WARN", "voice level",
-        f"peak {pk} dBFS (≤ -1), voiced RMS {lv} dBFS (-24…-10)")
-    vv = min(x["vol"] for x in voice)
-    add("PASS" if vv >= 0.8 else "WARN", "voice volume", f"{vv:.2f} (≥ 0.8)")
+    vv = min(x["vol"] for x in voice)                 # judged on the MIX (file level + track gain), no fixed volume floor
+    gdb = 20 * math.log10(max(vv, 1e-4)); mpk, mlv = round(pk + gdb, 2), round(lv + gdb, 2)
+    add("PASS" if mpk <= -1.0 and -24 <= mlv <= -10 else "FAIL" if mpk > 0.5 or mlv < -30 else "WARN", "voice level (mixed)",
+        f"peak {mpk} dBFS (≤ -1), voiced RMS {mlv} dBFS (-24…-10) · file {pk}/{lv} dBFS × volume {vv:.2f}")
     amb = max([vl for a0, a1, vl in vvol if any(x["a"] < a1 and x["a"] + x["d"] > a0 for x in voice)] or [0])
     add("PASS" if amb <= 0.15 else "FAIL" if amb > 0.5 else "WARN", "footage sound under voice", f"max clip volume under the voice {amb:.2f} (≤ 0.15)")
     solo = max([vl for a0, a1, vl in vvol] or [0])
@@ -302,6 +303,13 @@ if voice:
     if music:
         mv = max(x["vol"] for x in music)
         add("PASS" if mv <= 0.25 else "WARN" if mv <= 0.35 else "FAIL", "music under voice", f"music volume {mv:.2f} (≤ 0.25)")
+if sfx:
+    sv = max(x["vol"] for x in sfx)
+    add("PASS" if sv <= 0.4 else "WARN" if sv <= 0.6 else "FAIL", "sound effects under voice", f"{len(sfx)} hits, volume ≤ {sv:.2f} (≤ 0.4); taste by ear")
+    for pth in sorted({x["path"] for x in sfx}):
+        man = os.path.splitext(pth or "")[0] + ".json"
+        lic = json.load(open(man)).get("licence") if os.path.exists(man) else None
+        add("PASS" if lic and lic != "UNVERIFIED" else "UNVERIFIED", "sfx licence", f"{os.path.basename(pth)}: {lic or 'no manifest - confirm the licence'}")
 for x in music:
     lic = os.path.realpath(x["path"] or "").startswith(os.path.realpath(C["brand_dir"]))
     add("PASS" if lic else "UNVERIFIED", "music licence", (os.path.basename(x["path"]) + (" (in Brand/, licensed)" if lic else " - not in Brand/: confirm the licence")))

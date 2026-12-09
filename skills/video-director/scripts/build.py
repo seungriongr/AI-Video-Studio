@@ -8,7 +8,7 @@ already downloaded on this Mac are used.
 
 spec keys (see ../references/spec.md):
   sources[{path,durationUs,width,height}] (from probe_media), shots[{src,dur,speed,file,transition}],
-  texts[...], arrows[...], stickers[...], arrow{name,native,anim,scale}, music{path,durationUs,start,volume},
+  texts[...], arrows[...], stickers[...], arrow{name,native,anim,scale}, music{path,durationUs,start,volume}, sfx{path,durationUs,volume,hits[{at,src,dur,name}]},
   voice{path,durationUs,volume,segments[{at,src,dur,text}]} (written by voice_fit.py),
   font, highlight, stroke, keywords, max_sec (default 35), library_dir
 usage: python3 -I build.py <base_dir> <out_dir> <spec.json>
@@ -298,6 +298,11 @@ if spec.get("music"):
     mu = spec["music"]
     use = min(total, mu["durationUs"] - round(mu.get("start", 0) * US)) / US
     atracks.append(audio_track(mu["path"], mu["durationUs"], [(0, mu.get("start", 0), use)], mu.get("volume", 0.6), "music"))
+if spec.get("sfx"):     # sound effects: one sheet file, every hit an editable segment on its own track
+    fx = spec["sfx"]
+    if not os.path.isfile(fx["path"]): sys.exit(f"sfx missing: {fx['path']}")
+    hs = [(h["at"], h["src"], h["dur"]) for h in fx["hits"] if h["at"] >= 0 and round((h["at"] + h["dur"]) * US) <= total]
+    if hs: atracks.append(audio_track(fx["path"], fx["durationUs"], hs, fx.get("volume", 0.35), "sfx"))
 atrack = atracks[0] if atracks else None
 
 # ---- assemble: every element on its own editable track ----

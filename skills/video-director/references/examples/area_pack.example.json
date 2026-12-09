@@ -33,5 +33,13 @@
    "chooser_one": "{early} opens first and closes last. Screenshot this!",
    "end": "Book on example.com."
   }
+ },
+ "banned": {
+  "all": [
+   "24/7"
+  ],
+  "EN": [
+   "cheapest"
+  ]
  }
 }

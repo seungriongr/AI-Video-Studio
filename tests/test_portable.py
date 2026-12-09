@@ -315,6 +315,33 @@ class VoiceTiming(unittest.TestCase):
         self.assertGreaterEqual(subs[0]['at']+subs[0]['dur'],4.1)                                    # pause bridged, no blink
         self.assertEqual(out['texts'][0]['y'],0.2)                                                   # fixed title untouched
 
+class AssetsAndSound(unittest.TestCase):
+    """asset library + store-visual picking + synthesized SFX (no image_scan binary, no audio files needed)"""
+    def setUp(self): sys.path.insert(0,str(S))
+    def test_pick_skips_faces_dups_and_unlicensed(self):
+        import store_visuals as SV
+        with tempfile.TemporaryDirectory() as d:
+            f=lambda n:((pathlib.Path(d)/n).write_bytes(b'x'),str(pathlib.Path(d)/n))[1]
+            A=lambda n,**k:{'branch':'b','file':f(n),'rights':'owned','uses':['photo_card'],'score':0.5,**k}
+            idx={'assets':[A('faces.jpg',score=0.9,privacy='faces'),A('dup.jpg',score=0.8,dup_of='x'),
+                           A('site.jpg',score=0.95,rights='brand-site'),A('ok.jpg')]}
+            ix=pathlib.Path(d)/'i.json'; ix.write_text(json.dumps(idx))
+            self.assertTrue(SV.pick(str(ix),'b')['file'].endswith('ok.jpg'))
+            self.assertTrue(SV.pick(str(ix),'b',allow_unconfirmed=True)['file'].endswith('site.jpg'))
+    def test_library_add_dedupes_by_content(self):
+        import asset_library as AL
+        with tempfile.TemporaryDirectory() as d:
+            a=pathlib.Path(d)/'a.jpg'; a.write_bytes(b'same'); b=pathlib.Path(d)/'b.jpg'; b.write_bytes(b'same')
+            lib=pathlib.Path(d)/'lib'
+            self.assertEqual(AL.add(str(lib),[str(a),str(b)],'br','test','owned',area='x'),1)
+            self.assertEqual(AL.add(str(lib),[str(a)],'br','test','owned',area='x'),0)      # incremental: known file skipped
+            with self.assertRaises(SystemExit): AL.add(str(lib),[str(a)],'br','test','whatever')
+    def test_sfx_whoosh_ends_on_cut(self):
+        import sfx
+        man={'file':'s.wav','durationUs':1,'licence':'original','sounds':[{'name':'whoosh','src':1.0,'dur':0.5},{'name':'pop','src':0,'dur':0.1}]}
+        h=sfx.hits(man,[('whoosh',3.0),('pop',1.0),('whoosh',0.2),('nope',1)],0.3)['hits']
+        self.assertEqual([(x['name'],x['at']) for x in h],[('pop',1.0),('whoosh',2.5)])        # too-early whoosh dropped
+
 class AreaGuide(unittest.TestCase):
     """generic Mode B engine: facts wording, never-guess rules (no map rendering here)"""
     def setUp(self):
@@ -328,7 +355,7 @@ class AreaGuide(unittest.TestCase):
     def test_spoken_times(self):
         st=self.a.say_time
         self.assertEqual(st('zh-TW','09:00','open'),'早上九點'); self.assertEqual(st('zh-TW','18:30','close'),'晚上六點半')
-        self.assertEqual(st('ja','20:00','close'),'夜8時'); self.assertEqual(st('en','18:30','close'),'six thirty')
+        self.assertEqual(st('ja','20:00','close'),'夜8時'); self.assertEqual(st('en','18:30','close'),'6:30 p.m.'); self.assertEqual(st('en','09:00','open'),'9 a.m.')
     def test_sections_follow_branch_count(self):
         st,dur=self.a.sections({'branches':[{}]*3}); self.assertEqual(len(st),7); self.assertLessEqual(dur,35)
         with self.assertRaises(SystemExit): self.a.sections({'branches':[{}]*2},{'starts':[0,1,2],'dur':9})
@@ -345,6 +372,24 @@ class AreaGuide(unittest.TestCase):
             r=a.wrap_balanced(t,L); ls=r.split('\n')
             self.assertEqual(len(ls),2); self.assertTrue(all(a.K.text_w(x,a.SUB_PX)<=800 for x in ls)); self.assertGreater(min(len(x) for x in ls),3)
         self.assertEqual(a.wrap_balanced('Go A.','en'),'Go A.')
+
+    def test_adaptive_iteration_decision(self):
+        d=self.a.decide
+        self.assertEqual(d([6.5],1,100,1)[0],'continue')
+        self.assertEqual(d([6.5,7.0,7.5],3,300,3)[0],'continue')
+        self.assertEqual(d([7.5,7.6,7.7],3,300,3)[0],'stop')                       # plateau
+        self.assertEqual(d([7.5,7.6,7.7],3,300,3,defect_removed=True)[0],'continue')
+        self.assertEqual(d([6,7],8,300,2)[0],'stop')                                # budget
+    def test_banned_words_and_copy_hash(self):
+        pk={'banned':{'all':['24/7'],'EN':['cheap']}}
+        self.assertEqual(self.a.banned_hits(pk,'EN',['Cheap bags','open 24/7']),['24/7','cheap'])
+        self.assertEqual(self.a.banned_hits(pk,'JA',['安心']),[])
+        self.assertNotEqual(self.a.copy_hash(['a'],['b']),self.a.copy_hash(['a'],['c']))   # any screen edit needs a new review
+    def test_voice_auto_gain(self):
+        sys.path.insert(0,str(S)); import voice_fit
+        v,pk,r=voice_fit.auto_gain(1.6,-14.4); self.assertLessEqual(pk,-1.5); self.assertLess(v,0.8)       # hot TTS: turned down
+        v,pk,r=voice_fit.auto_gain(-8,-22); self.assertEqual(v,1.0); self.assertEqual(r,-22)               # never boosted above 1.0
+        v,pk,r=voice_fit.auto_gain(-3,-12); self.assertAlmostEqual(r,-16,1)                                 # loud but clean: to -16
 
     def test_narration_ranges_and_single_choice(self):
         hrs=lambda o,c:{'open':o,'close':c,'daily':True}

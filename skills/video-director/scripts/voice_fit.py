@@ -94,6 +94,19 @@ def match_texts(spec_texts, rows):
             if ti in rowmap: break
     return rowmap
 
+VOICE_TARGET_RMS, VOICE_CEILING, VOICE_MAX_VOL = -16.0, -1.5, 1.0
+
+
+def auto_gain(peak_db, rms_db, target=VOICE_TARGET_RMS, ceiling=VOICE_CEILING, max_vol=VOICE_MAX_VOL):
+    """voice track volume from the measured take (owner decision 2026-12-08: no fixed 0.8 floor): bring the voiced
+    RMS toward `target` but never let the mixed sample peak exceed `ceiling`; no boost above max_vol (CapCut's >1
+    gain is unverified). Returns (volume, mixed_peak_db, mixed_rms_db)."""
+    g = min(ceiling - peak_db, target - rms_db)
+    vol = min(max_vol, 10 ** (g / 20))
+    gdb = 20 * math.log10(vol)
+    return round(vol, 3), round(peak_db + gdb, 2), round(rms_db + gdb, 2)
+
+
 def main():
     a = sys.argv[1:]
     if len(a) < 4: sys.exit(__doc__)
@@ -190,12 +203,14 @@ def main():
         if out["music"].get("volume", 0.6) > 0.25: log.append(f"music {out['music'].get('volume', 0.6)} -> 0.25 under voice")
         out["music"]["volume"] = min(out["music"].get("volume", 0.6), 0.25)
     vo = voice
-    out["voice"] = {"path": vo, "durationUs": round(pr["duration"] * 1e6), "volume": 1.0,
+    vol, mpk, mrms = auto_gain(pr["peak_db"], pr["voiced_rms_db"])
+    out["voice"] = {"path": vo, "durationUs": round(pr["duration"] * 1e6), "volume": vol,
                     "segments": [{"at": round(at[i], 3), "src": round(blocks[i][0], 3), "dur": round(v[i], 3), "text": texts[i]} for i in range(N)],
                     "fit": {"source": src, "peak_db": pr["peak_db"], "voiced_rms_db": pr["voiced_rms_db"], "lang": lang,
-                            "plan": [{"start": P[i], "end": W[i]} for i in range(N)]}}
-    if pr["peak_db"] > -1.0: warn.append(f"voice peak {pr['peak_db']} dBFS (clipping risk)")
-    if not -24 <= pr["voiced_rms_db"] <= -10: warn.append(f"voice loudness {pr['voiced_rms_db']} dBFS outside -24..-10 (too quiet/loud)")
+                            "plan": [{"start": P[i], "end": W[i]} for i in range(N)],
+                            "gain": {"volume": vol, "mixed_peak_db": mpk, "mixed_rms_db": mrms, "rule": "auto_gain: RMS -> -16, peak <= -1.5"}}}
+    if mpk > -1.0: warn.append(f"voice peak after gain {mpk} dBFS (clipping risk)")
+    if not -24 <= mrms <= -10: warn.append(f"voice loudness after gain {mrms} dBFS outside -24..-10 (too quiet: needs a louder take)")
     md = [f"# Voice fit — {os.path.basename(out_p)}", f"- voice: {vo} ({pr['duration']:.2f}s, peak {pr['peak_db']} dBFS, voiced RMS {pr['voiced_rms_db']} dBFS)",
           f"- alignment: {src} · video {total:.2f}s · lang {lang}", "",
           "| # | line | plan | voice at | drift | len | status |", "|---|---|---|---|---|---|---|"]

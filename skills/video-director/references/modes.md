@@ -79,7 +79,7 @@ fixed sections:
    from the same clock: natural pauses kept, no cut inside a word); subtitles take the spec's `subtitle_style`
    (`by_time` windows: white + stroke on a photo, ink on a light map); a subtitle repeating a fixed title shown at the
    same time is dropped; pauses < 0.8 s are bridged; the last subtitle of a clip stays until the clip ends.
-8. Voice volume 0.8 for TTS that peaks above −1 dBFS → build → check → qa → storyboard by eye → full render.
+8. Voice volume comes from the measured take (`voice_fit.auto_gain`: voiced RMS → −16 dBFS, mixed peak ≤ −1.5 dBFS) → build → check → qa (judges the mixed level) → storyboard by eye → full render.
 
 ### One generic generator for every area (`area_guide.py`) — no per-area code
 An area is data, not a script: `area.json` (station OSM node, branch ids, names per language, `street` for an

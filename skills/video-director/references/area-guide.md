@@ -59,6 +59,25 @@ facts and the pictures; the director decides the story.
    the footage at that exact source time, so the map flows into the real street. Never generate or retouch a
    storefront, a sign or a street.
 
+## Store Asset Library (`asset_library.py`) — every branch, persistent, incremental
+One local library per brand (kept with the brand's private data, never in this repo). Each record keeps: content
+hash, source file or URL, page URL, fetch time, rights, image size, sharpness, OCR, Vision labels, face count,
+types (exterior / sign / entrance / interior / service), quality, privacy and near-duplicate link (dHash ≤ 5).
+- `add <lib> <files|dirs> --branch B --origin O --rights R [--source-url U]` copies new files only (hash = identity).
+- `manifest <lib> <manifest.json>` bulk-adds files with their source URLs (e.g. a brand-site harvest).
+- `footage <lib> <video> <branch> --names-file names.json` extracts sign-verified keyframes from owned footage.
+- `scan <lib>` (incremental; `--force` redoes all) runs `bin/image_scan` and classifies, dedupes, files by type.
+- `report <lib> --db branches.json [--areas areas.json]` → `overview.html` (all branches, grouped by area) and
+  `missing.md` (per branch: publishable count per type, brand-site photos still to confirm, gaps).
+- `pick <lib> <branch> [--type sign]` ranks candidates. The index is a superset of the store_visuals index, so
+  `area.json "visuals"` may point at the library directly; picking never returns duplicates, frames with faces,
+  or anything not `owned` / `partner-licensed`.
+How the picture is used is a design decision, not a slot: full-bleed photo, slow push-in, photo inside the map,
+split map/photo, magazine layout, match cut into footage — choose what the story and the asset quality support
+(a < 1080 px photo should not go full frame).
+Third-party platform photos (map apps, review sites) are for location checks only and never enter the library as
+publishable.
+
 ## Story options
 - Mode B (Area Discovery): see `modes.md` for cover, area at a glance, branch profiles, the chooser and the end.
 - Mode A (Route Guide) with a map: a short orientation shot (exit → branch, real metres), then the real walk. The

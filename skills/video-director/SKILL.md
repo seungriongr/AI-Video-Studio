@@ -71,7 +71,7 @@ Everything else (style, cut, wording, effects, fixes after QA) you decide and ex
 - Precedence: facts and hard rules > confirmed brand/language rules > the brief > chosen style > defaults.
 - Make up to three materially different concepts internally; choose one by evidence and viewer value; record in plan.md.
 - Evidence levels CONFIRMED / INFERRED / UNKNOWN; only CONFIRMED claims in public copy. Camera pan ≠ route truth.
-- Separate review pass from planning; max 3 corrective rebuilds per version; unresolved FAIL blocks installation.
+- Separate review pass from planning; iterate adaptively (`references/review.md` → Adaptive iteration: continue while a round gains ≥ 0.3 or removes a defect, stop on plateau or budget); unresolved FAIL blocks installation.
 
 ## Paths and naming
 Workspace (config `workspace`): `Input/` (read-only footage), `Brand/` (licensed music, logo), `Reference/<date>_<slug>/`,

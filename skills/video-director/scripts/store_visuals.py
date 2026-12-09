@@ -106,8 +106,10 @@ def scan(video, branch, index, names, rights="owned", lib=None, top=3, step=0.5,
 def pick(index, branch, use="photo_card", allow_unconfirmed=False):
     idx = json.load(open(index)) if os.path.exists(index) else {"assets": []}
     ok = PUBLISHABLE | ({"brand-site"} if allow_unconfirmed else set())
+    # works on a store_visuals index and on an asset_library index (a superset): duplicates and frames with
+    # recognisable faces (privacy == "faces") are never picked for publishing
     c = [a for a in idx["assets"] if a["branch"] == branch and a["rights"] in ok and use in a.get("uses", [use])
-         and os.path.exists(a["file"])]
+         and not a.get("dup_of") and a.get("privacy") != "faces" and os.path.exists(a["file"])]
     return max(c, key=lambda a: a.get("score", 0)) if c else None
 
 

@@ -17,7 +17,9 @@
   "arrow": {"name": "Emphasis EN Upward Arrow", "native": "up|left", "anim": "anim:sticker_animation:loop", "scale": 1.0},
   "arrows": [{"shot": 6, "dir": "up|left|right", "x": 0, "y": -0.25}],
   "stickers": [{"name": "…", "shot": 12, "x": 0, "y": 0.55, "scale": 0.8, "rotation": 0, "anim": "…"}],
-  "music": {"path": "/abs/Brand/bgm.mp3", "durationUs": 123000000, "start": 0, "volume": 0.6}
+  "music": {"path": "/abs/Brand/bgm.mp3", "durationUs": 123000000, "start": 0, "volume": 0.6},
+  "sfx": {"path": "/abs/sfx/ui_sheet.wav", "durationUs": 3000000, "volume": 0.3, "licence": "original",
+          "hits": [{"at": 4.2, "src": 0.0, "dur": 0.12, "name": "pop"}]}
 }
 ```
 

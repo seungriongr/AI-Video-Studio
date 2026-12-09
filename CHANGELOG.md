@@ -10,6 +10,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](http
 - `qa` "subtitle leaves before the voice ends" now follows the chain of subtitles inside one voice clip.
 
 ### Added
+- Store Asset Library (`asset_library.py` + `bin/image_scan`): a persistent, incremental, rights-aware image library
+  for every branch — size, sharpness, Vision OCR and labels, face count, type classes, quality, dHash duplicates,
+  source URL and fetch time per file, keyframes from owned footage, an all-branch `overview.html` and a `missing.md`
+  gap list. `store_visuals.pick` reads it directly and never picks duplicates or frames with faces.
+- Sound effects: `sfx.py` (original synthesized UI sheet + licence manifest), spec `sfx` → its own audio track,
+  QA level + licence checks; Mode B places pops/ticks/whoosh/chime from the timeline (`area.json "sound"`).
+- Mode B: dark map themes (light text with stroke/shadow on dark styles), branded name plate over arrival footage,
+  "all close at the same time" chooser wording, English exit labels and sentence splitting.
 - `area_guide.py`: one data-driven Mode B generator for every area (area.json + a brand area pack), with an evidence
   table, street-level ranges for inferred coordinates, per-step timing log, and a one-command chain from facts to
   QA. Example config and pack in `references/examples/`. Validated on a second area with no new code.
