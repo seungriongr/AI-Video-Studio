@@ -49,7 +49,19 @@ step "rebuild + QA";       python3 -I "$S/build.py" "$D/AVS_BASE" "$D/AVS_Demo_E
 python3 -I "$S/check.py" "$D/AVS_Demo_EN_demo_v1_20260101"
 python3 -I "$S/qa.py" "$D/AVS_Demo_EN_demo_v1_20260101" en --no-loop --spec specs/DEMO_v1.json
 step "install into FAKE CapCut folder"
-OUT=$(zsh "$S/install_draft.sh" AVS_Demo_EN_demo_v1_20260101 2>&1); print -r -- "$OUT"
+mkdir -p "$TMP/fakebin"
+cat > "$TMP/fakebin/pgrep" <<'MOCK'
+#!/bin/sh
+exit "${AVS_TEST_PROCESS_STATUS:-1}"
+MOCK
+chmod +x "$TMP/fakebin/pgrep"
+for ST in 0 2; do
+  if PATH="$TMP/fakebin:$PATH" AVS_TEST_PROCESS_STATUS=$ST zsh "$S/install_draft.sh" AVS_Demo_EN_demo_v1_20260101 > "$TMP/install-guard.log" 2>&1; then
+    print "installer accepted running/unknown process status"; exit 1
+  fi
+  [[ ! -e "$TMP/capcut/AVS_Demo_EN_demo_v1_20260101" ]] || { print "guard wrote a draft"; exit 1; }
+done
+OUT=$(PATH="$TMP/fakebin:$PATH" AVS_TEST_PROCESS_STATUS=1 zsh "$S/install_draft.sh" AVS_Demo_EN_demo_v1_20260101 2>&1); print -r -- "$OUT"
 [[ "$OUT" == *EXISTING_UNCHANGED* ]] || { print "install did not prove existing drafts unchanged"; exit 1; }
 [[ "$(cat "$TMP/capcut/AVS_existing_user_project/draft_info.json")" == '{"keep":"me"}' ]] || { print "existing project modified!"; exit 1; }
 grep -q "$MEDIA" "$TMP/capcut/AVS_Demo_EN_demo_v1_20260101/draft_info.json" || { print "media not staged under ~/Movies"; exit 1; }

@@ -4,7 +4,21 @@ Status words: **Verified** = tested on a real Mac with CapCut 9.5 and real foota
 **Tested** = covered by automated tests (unit / synthetic end-to-end) but not yet confirmed in many real projects ·
 **Manual** = a person must do it · **Planned** = not built yet.
 
-## Automated by Claude + the scripts
+## Regional evidence and Codex upgrade (unreleased)
+
+| Capability | Status | Limit |
+|---|---|---|
+| Codex soft-link install (`--codex`) without replacing Claude links or unrelated destinations | Tested | Requires the host's existing native-app access for UI work |
+| Official/Naver evidence gate, service-mode checks, explicit shop-hours scope, authorized photo hashes | Tested (portable synthetic regressions; private three-language regional pilots) | The agent supplies truthful live observations; the gate is not a crawler or license adjudicator |
+| Multi-station comparisons and full-storefront photo cards | Tested (private two-station pilot) | Equal-number exits across stations stop; photos do not prove a real walk |
+| Per-language measured narration, reading holds, optional semantic caption deduplication | Tested (real Vrew5.0.1 pilot, three languages; portable checks) | Subjective listening, actual CapCut playback and final export remain separate |
+| CapCut final MP4 export for this new regional workflow | Manual / unverified in the pilot | A studio preview is not a CapCut export |
+
+The public changes contain code and anonymous tests only; private sources/media/voices are not shipped.
+See [regional-evidence.md](../skills/video-director/references/regional-evidence.md). Current-source research and TTS
+are agent-orchestrated, not unattended background APIs. The remainder of this table describes earlier capabilities.
+
+## Automated by Claude / Codex + the scripts
 | Step | Status | Notes |
 |---|---|---|
 | Probe footage (duration, size, fps, audio) | Verified | `probe_media` (AVFoundation) |

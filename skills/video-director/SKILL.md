@@ -1,6 +1,6 @@
 ---
 name: video-director
-description: AI Video Director for CapCut Desktop (macOS) — turns raw footage in your workspace Input/ into editable CapCut drafts: footage analysis, reference-video analysis, style choice, multi-language versions (default zh-TW, ja, en; 35 s unless a format sets max_sec), voice-first narration fitted to the timeline, designed graphic layers (cards, progress, arrows, end card), visual QA with storyboards, composition and negative-space intelligence, self-fixing, and feedback routing. Use when the user drops footage or a reference video, asks for a video / route video / new language / new style, or gives feedback on a cut ("make a video", "做视频", "剪一下", "参考这个", "换个风格", "太快了", "箭头反了"). Reuses the verified scripts; never edit CapCut JSON by hand.
+description: "AI Video Director for CapCut Desktop (macOS) — turns raw footage in your workspace Input/ into editable CapCut drafts: footage analysis, reference-video analysis, style choice, multi-language versions (default zh-TW, ja, en; 35 s unless a format sets max_sec), voice-first narration fitted to the timeline, designed graphic layers (cards, progress, arrows, end card), visual QA with storyboards, composition and negative-space intelligence, self-fixing, and feedback routing. Use when the user drops footage or a reference video, asks for a video / route video / new language / new style, or gives feedback on a cut (\"make a video\", \"做视频\", \"剪一下\", \"参考这个\", \"换个风格\", \"太快了\", \"箭头反了\"). Reuses the verified scripts; never edit CapCut JSON by hand."
 ---
 
 # AI Video Director
@@ -13,6 +13,13 @@ in `references/pitfalls.md`.
 Default production (voice-first): **script → the user's TTS tool (e.g. Vrew) makes the voice audio only → voice_fit
 places it on the CapCut timeline → one CapCut draft with voice, subtitles, BGM, text effects, graphics on separate
 tracks → the user reviews and exports ONE MP4 from CapCut.**
+
+## Agent runtime and regional evidence
+Use the current host's tools (Claude Code or Codex); historical computer-use API names are not interchangeable.
+Use the existing session's authorization and never silently change macOS permissions. For official website/Naver
+research, service-aware regional comparisons, authorized storefront photos, multiple stations or measured three-language
+narration, read [regional-evidence.md](references/regional-evidence.md). Use `area_pipeline.py` around the existing
+Mode B engine; keep source research, approximate previews and actual CapCut export as separate verification levels.
 
 ## Setup facts (read once per session)
 `python3 -I $S/scripts/studio_config.py` prints the machine config (workspace, scratch, CapCut folder, media dir,

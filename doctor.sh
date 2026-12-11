@@ -43,12 +43,18 @@ if [[ -f "${AVS_BASE:-/nonexistent}/draft_info.json" ]]; then
   [[ "$src" == synthetic* ]] && warn "base draft is SYNTHETIC (tests only) → make_base.py --from \"<your CapCut draft>\" --replace" || ok "base draft: $src"
 else warn "no base draft yet → python3 -I $S/make_base.py --from \"<CapCut draft with 2 clips, 2 texts, 1 sticker>\""; fi
 [[ -d /Applications/Vrew.app ]] && ok "Vrew installed (optional TTS)" || warn "Vrew not installed (optional: any TTS that exports audio works)"
-command -v claude >/dev/null && ok "Claude Code CLI found" || warn "Claude Code CLI not on PATH (the desktop app works too)"
+if command -v claude >/dev/null || command -v codex >/dev/null; then ok "Claude Code or Codex CLI found"
+else warn "agent CLI not on PATH (a supported desktop host works too)"; fi
 for sk in video-director video-voiceover; do
-  [[ -e "$HOME/.claude/skills/$sk" ]] && ok "skill available: ~/.claude/skills/$sk" || warn "skill $sk not in ~/.claude/skills (fine if you used --project)"
+  if [[ -n "${AVS_SKILLS_TARGET:-}" ]]; then
+    [[ -e "$AVS_SKILLS_TARGET/$sk" ]] && ok "skill available: $AVS_SKILLS_TARGET/$sk" || warn "skill $sk not in requested destination"
+  elif [[ -e "$HOME/.claude/skills/$sk" || -e "$HOME/.agents/skills/$sk" ]]; then
+    ok "skill available for Claude Code or Codex: $sk"
+  else warn "skill $sk not in global agent folders (fine if you used --project)"; fi
 done
 if [[ "$1" != --fast ]]; then
   python3 -I "$REPO/tests/test_portable.py" >/dev/null 2>&1 && ok "unit tests" || fail "unit tests failed → python3 -I tests/test_portable.py"
+  python3 -I "$REPO/tests/test_area_pipeline.py" >/dev/null 2>&1 && ok "regional evidence tests" || fail "regional evidence tests failed → python3 -I tests/test_area_pipeline.py"
 fi
 print ""; print "doctor: $fails FAIL, $warns WARN"
 (( fails == 0 ))

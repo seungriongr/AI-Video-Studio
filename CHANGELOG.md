@@ -2,6 +2,13 @@
 Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Regional evidence / Codex upgrade
+- Optional `install.sh --codex` soft links; keep existing skill folders and unrelated links, including Claude installations.
+- `area_pipeline.py` / `area_context.py`: current official/Naver evidence, delivery-versus-storage checks, explicit shop business hours distinct from delivery deadlines, project-scoped official-photo provenance and file hashes.
+- Multi-station context, honest estimate reporting, full-storefront photo placement, measured per-language narration, audio preflight and optional reviewed caption deduplication/word-preserving line breaks.
+- Native app export remains separate; installer refuses unknown as well as running CapCut state and never quits the app.
+- Portable synthetic evidence/photo/voice/link regressions; fake-folder e2e also verifies the running/unknown process guards. No private pilot data or media shipped.
+
 ### Fixed
 - `area_guide` source length was truncated (`int(32.19e6)` = 32189999 µs) so the last shot failed preflight.
 - `voice_timing` drops a subtitle that nearly repeats a fixed title shown at the same time ("and" vs "&").

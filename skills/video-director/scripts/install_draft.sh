@@ -9,7 +9,13 @@ eval "$(python3 -I "$HERE/studio_config.py" --shell)"
 TEST="$AVS_DRAFTS"
 D="$AVS_CAPCUT_PROJECTS"
 [[ -d "$D" ]] || { echo "CapCut draft folder not found: $D (open CapCut once, or fix capcut_projects in $AVS_CONFIG_FILE)"; exit 1; }
-if pgrep -x CapCut >/dev/null; then echo "CAPCUT_RUNNING: ask the user before quitting it (osascript -e 'quit app \"CapCut\"')"; exit 2; fi
+CAPCUT_STATUS=0
+pgrep -x CapCut >/dev/null 2>&1 || CAPCUT_STATUS=$?
+case "$CAPCUT_STATUS" in
+  0) echo "CAPCUT_RUNNING: save work and obtain authorization before a normal quit; installer will not quit it"; exit 2 ;;
+  1) ;; # definitely not running
+  *) echo "CAPCUT_STATE_UNKNOWN: process inspection failed; do not install"; exit 2 ;;
+esac
 [[ $# -gt 0 ]] || { echo "supply draft names"; exit 1; }
 typeset -A SEEN
 for n in "$@"; do
