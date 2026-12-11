@@ -25,9 +25,9 @@ the TTS tool), `.json` (planned windows), `.srt`. Speaking-rate defaults: zh 6.5
 `python3 -I scripts/vrew_sheet.py $P/voice/<stem> "<voice>"` → `.vrew_sheet.md` (clip list).
 
 ## Step 2 — TTS: voice audio only (Vrew + Computer use: tested on one real project; manual path always works)
-With Claude **Computer use** (Accessibility + Screen Recording granted, Vrew approved): follow the verified click path
+With the current host's **Computer use** (existing app access available, Vrew approved): follow the verified click path
 in `docs/VREW_AUTOMATION.md` (new project "AI 목소리로 시작하기" → AI 목소리 panel → voice → whole narration as one
-line → 목소리 사용 → export WAV + SRT). Supervised: screenshot before every click, stop on sign-in/credit prompts.
+line → 목소리 사용 → export WAV + SRT). Supervised: inspect the current UI after actions; stop on sign-in, purchase or new-permission prompts. Use existing free quota only when authorized. Never call historical Claude-only APIs from Codex.
 Without it: hand over `.txt` + `.vrew_sheet.md`; the user exports audio (wav/mp3; if only MP4, export MP4 —
 voice_fit extracts the audio) + SRT → `$P/voice/<stem>.vrew.wav` (+ `.vrew.srt`).
 Then re-cut the tool's SRT to one cue per row (tools join/split clips):
@@ -38,7 +38,7 @@ Then re-cut the tool's SRT to one cue per row (tools join/split clips):
 measures the audio (`bin/audio_probe`), matches phrases to lines (text length + pauses, or SRT), places each line at its
 shot, retimes subtitles (one per clip), sets the mix (footage muted, music ≤ 0.25, voice 1.0) and writes `.fit.md`.
 FAIL = too long for the video / a line after its shot / phrase-count mismatch → shorten lines or pass --srt (the
-re-cut `.rows.srt`). TTS exports that peak above -1 dBFS (Vrew ≈ +1): set `voice.volume` 0.8 in the fitted spec.
+re-cut `.rows.srt`). `voice_fit.auto_gain` measures the take: target voiced RMS −16dBFS, peak ceiling −1.5dBFS, no gain above1.0. Do not replace it with a fixed volume floor. For Mode B, use [measured regional timing](../video-director/references/regional-evidence.md) so each language's map follows its actual voice.
 
 ## Step 4 — Build, check, review (video-director steps 7–11)
 QA checks every spoken phrase is on the timeline, edits fall in pauses, subtitles start with each line (±0.3 s) and stay

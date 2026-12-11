@@ -6,7 +6,16 @@ screen. No automated test can drive Vrew, so treat every run as supervised. The 
 
 Vrew only makes the **voice audio** (+ its SRT). CapCut stays the only editing and export tool.
 
-## 1. One-time setup (macOS permissions)
+## Codex and current host tools
+The workflow also ran through Codex native computer use on Vrew5.0.1 for a three-language regional-guide pilot.
+This is a supervised, version-specific observation, not an unattended guarantee. Inspect the host's current API,
+app state, quota and price before generation; existing permissions/account do not authorize new permissions or a purchase.
+Use the user's already selected voice unless changing it is authorized. Keep all voice projects and exports newly named.
+A source-SRT match verifies words, not subjective pronunciation or final mix quality. See
+[regional-evidence.md](../skills/video-director/references/regional-evidence.md) for measured maps, caption space and export boundaries.
+
+## 1. One-time setup (manual, only when the user requests it)
+Do not change these macOS permissions automatically; if current access is unavailable, prepare the script and use the manual audio handoff.
 1. Claude desktop app → Settings → **Computer use** → on (background control is enough).
 2. macOS System Settings → Privacy & Security → grant the **Claude** app **Accessibility** and **Screen Recording**
    (Computer use cannot see or click any app without both; restart Claude after granting).
@@ -36,8 +45,9 @@ profile asks for a faster voice, set the slider yourself before step 4.
   It stops if the words differ, because the TTS tool must not reword facts.
 - `python3 -I $S/scripts/voice_fit.py <spec> <stem>.json <stem>.vrew.wav <out.json> --srt <stem>.vrew.rows.srt`
   places each line at its shot with its **real length**; the voice is never sped up.
-- Vrew WAV exports peaked at about **+1 dBFS**. Set `voice.volume` to 0.8 (about -2 dB) in the fitted spec. QA's
-  voice-volume floor is 0.8; its "voice level" WARN still reports the file's own peak.
+- Vrew float WAV exports can measure above0dBFS in the native probe. `voice_fit.auto_gain` measures the take and sets gain toward −16dBFS voiced RMS with a −1.5dBFS peak ceiling, never boosting above1.0. QA judges the mixed level; there is no fixed0.8 floor.
+- If a native decoder reports −120dB/no segments despite a valid WAV, stop and independently decode the file; inspect execution context instead of accepting a silent take or changing OS permissions.
+- If an SRT cue spans two branch descriptions, inspect any character-estimated boundary against a real pause or exported word timing before using it as a scene cut.
 - QA "voice cut point inside a word" can be a sub-0.1 s pause or an exact Vrew clip boundary. Check with
   `bin/audio_probe <wav> --min-gap 0.03 --thr -30` before regenerating anything.
 

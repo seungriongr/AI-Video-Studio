@@ -3,7 +3,8 @@
 #   ./install.sh                 install: config, workspace, Swift tools, Claude Code skills (user level), doctor
 #   ./install.sh --project DIR   link the skills into DIR/.claude/skills instead of ~/.claude/skills
 #   ./install.sh --update        git pull --ff-only, recompile, migrate config, doctor
-#   ./install.sh --no-skills     do not touch any .claude/skills folder
+#   ./install.sh --codex         link skills into ~/.agents/skills (or DIR/.agents/skills with --project)
+#   ./install.sh --no-skills     do not link any skills
 # Never: installs apps, changes CapCut/Vrew, overwrites your config or existing skill folders, uses sudo.
 set -euo pipefail
 REPO="${0:A:h}"; S="$REPO/skills/video-director/scripts"
@@ -11,16 +12,19 @@ CFG_DIR="$HOME/.config/ai-video-studio"; CFG="${AVS_CONFIG:-$CFG_DIR/studio.json
 say_ok()   { print -P "%F{green}✓%f $1"; }
 say_warn() { print -P "%F{yellow}!%f $1"; }
 die()      { print -P "%F{red}✗%f $1"; exit 1; }
-MODE=install; TARGET="$HOME/.claude/skills"; LINK=1
+MODE=install; AGENT=claude; PROJECT=""; LINK=1
 while (( $# )); do
   case "$1" in
     --update) MODE=update ;;
-    --project) shift; TARGET="${1:?--project needs a folder}/.claude/skills" ;;
+    --project) shift; PROJECT="${1:?--project needs a folder}" ;;
+    --codex) AGENT=codex ;;
     --no-skills) LINK=0 ;;
-    -h|--help) sed -n '2,8p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,9p' "$0"; exit 0 ;;
     *) die "unknown option $1" ;;
   esac; shift
 done
+TARGET="${PROJECT:-$HOME}/.claude/skills"
+[[ "$AGENT" == codex ]] && TARGET="${PROJECT:-$HOME}/.agents/skills"
 
 [[ "$(uname -s)" == Darwin ]] || die "macOS only (CapCut Desktop + AVFoundation/Vision)."
 command -v python3 >/dev/null || die "python3 missing: install Xcode Command Line Tools (xcode-select --install)."
@@ -28,7 +32,7 @@ xcrun --find swiftc >/dev/null 2>&1 || die "Swift compiler missing: install Xcod
 python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' || die "python3 >= 3.9 required."
 
 if [[ $MODE == update ]]; then
-  if [[ -d "$REPO/.git" ]]; then
+  if git -C "$REPO" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     [[ -z "$(git -C "$REPO" status --porcelain)" ]] || die "local changes in $REPO — commit/stash them first (update never discards work)."
     OLD=$(cat "$REPO/VERSION"); git -C "$REPO" pull --ff-only; say_ok "updated $OLD -> $(cat "$REPO/VERSION")"
   else
@@ -58,19 +62,13 @@ mkdir -p "$AVS_MEDIA_DIR"; say_ok "workspace: $AVS_WORKSPACE"
 bash "$S/bootstrap.sh" >/dev/null 2>&1 || { bash "$S/bootstrap.sh"; die "Swift build failed (see above)"; }
 say_ok "Swift tools compiled ($(ls "$S/bin" | wc -l | tr -d ' ') binaries)"
 
-# 4 Claude Code skills (symlinks -> updates apply with git pull)
+# 4 Skills: updates reuse the repository through links; collisions are preserved.
 if (( LINK )); then
-  mkdir -p "$TARGET"
-  for sk in video-director video-voiceover; do
-    if [[ -L "$TARGET/$sk" ]]; then ln -sfn "$REPO/skills/$sk" "$TARGET/$sk"
-    elif [[ -e "$TARGET/$sk" ]]; then say_warn "$TARGET/$sk exists and is not our link — left untouched"; continue
-    else ln -s "$REPO/skills/$sk" "$TARGET/$sk"; fi
-    say_ok "skill linked: $TARGET/$sk"
-  done
+  python3 -I "$S/link_skills.py" "$REPO" "$TARGET"
 fi
 
 cat "$REPO/VERSION" > "$CFG_DIR/installed_version" 2>/dev/null || true
-print ""; AVS_CONFIG="$CFG" zsh "$REPO/doctor.sh" || true
+print ""; AVS_SKILLS_TARGET="$TARGET" AVS_CONFIG="$CFG" zsh "$REPO/doctor.sh" || true
 print ""
 print "Next: make your base draft once (see README → 'First run'):"
 print "  python3 -I $S/make_base.py --from \"<name of a CapCut draft with 2 clips, 2 texts, 1 sticker>\""

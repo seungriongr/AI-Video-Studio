@@ -208,7 +208,11 @@ for c in job["compare"] as? [[String: Any]] ?? [] {
   let a = c["a"] as! [String: Any], b = c["b"] as! [String: Any]
   if let ia = await frame(a["src"] as! String, a["srcTime"] as! Double, 128), let ib = await frame(b["src"] as! String, b["srcTime"] as! Double, 128) {
     let ga = gray(ia), gb = gray(ib)
-    let d = zip(ga, gb).map { abs($0 - $1) }.reduce(0, +) / Double(ga.count)
+    var totalDifference: Double = 0
+    for (left, right) in zip(ga, gb) {
+      totalDifference += abs(left - right)
+    }
+    let d = totalDifference / Double(ga.count)
     var arr = report["compare"] as! [[String: Any]]; arr.append(["name": c["name"] ?? "", "meanAbsDiff": d]); report["compare"] = arr
   }
 }

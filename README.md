@@ -1,8 +1,8 @@
 # AI Video Studio
 
-**Claude Code skills + scripts that turn raw footage into editable CapCut drafts** — cuts, multi-language subtitles,
+**Claude Code / Codex skills + scripts that turn raw footage into editable CapCut drafts** — cuts, multi-language subtitles,
 designed graphics, text effects, arrows, a fitted voice-over and music, each on its own track — with automatic visual,
-audio, composition and negative-space QA. macOS · CapCut Desktop · Claude Code.
+audio, composition and negative-space QA. macOS · CapCut Desktop · Claude Code / Codex.
 
 [中文](README_CN.md) · [한국어](README_KR.md) · Version `VERSION` · MIT License
 
@@ -33,7 +33,11 @@ git clone https://github.com/seungriongr/AI-Video-Studio.git ~/AI-Video-Studio &
 ./install.sh            # config, workspace, Swift tools, links the skills into ~/.claude/skills, runs doctor
 ./doctor.sh             # anytime: OK / WARN / FAIL with the fix
 ```
-`install.sh --project <dir>` links the skills into one project instead; `install.sh --update` updates safely.
+`install.sh --project <dir>` links skills into one project; `install.sh --update` updates safely.
+For Codex, use `./install.sh --codex` to link into `~/.agents/skills` (or add `--project <dir>` for project-local `.agents/skills`).
+Existing folders and unrelated skill links are preserved. Claude remains the default; no OS permission is changed.
+
+Mode B can additionally use [current-source evidence, delivery-aware comparisons and measured narration](skills/video-director/references/regional-evidence.md) through `area_pipeline.py`. Website/Naver research and TTS are agent-orchestrated, not an unattended crawler or a CapCut export API.
 
 ### First run (once)
 1. In CapCut, create a project with **2 video clips, 2 text boxes and 1 sticker** (anything), close CapCut.
