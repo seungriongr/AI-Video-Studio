@@ -137,3 +137,5 @@ shadows/background plates, the final mix by ear. Compare the real export when th
 ## References
 director · review · learning · aesthetics · graphic-design · negative-space · effects-palette · localization ·
 sound-design · spec · capcut-format · pitfalls · styles/ (clean-guide, map-guide, viral-story, cinematic-brand, legacy)
+
+Regional discovery: for verified secondary hotel/mall labels, provider-specific route policy, official service-hour comparison and source-anchored Vrew alignment, follow [regional-evidence.md](references/regional-evidence.md). Preserve prior versions and honor deferred homepage installation.

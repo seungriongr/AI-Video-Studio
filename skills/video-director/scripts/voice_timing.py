@@ -72,7 +72,7 @@ def timing(lines, cues, lead=0.15, first_min=1.8, tail=0.9, min_section=1.2, max
             if bounds[i + 1] - bounds[i] < min_section - 1e-6]
     if dur > max_sec: errs.append(f"video would be {dur:.2f}s (> {max_sec}s): shorten the narration")
     if errs: raise ValueError("; ".join(errs))
-    return {"starts": [round(x, 3) for x in starts], "dur": dur, "lead": lead, "hold": {str(k): v for k, v in hold.items()},
+    return {"starts": [round(x, 3) for x in starts], "dur": dur, "lead": lead, "parameters": {"first_min":first_min,"tail":tail,"min_section":min_section,"max_sec":max_sec}, "hold": {str(k): v for k, v in hold.items()},
             "lines": [{"start": round(a, 3), "end": round(b, 3), "src": round(r[0], 3), "src_end": round(r[1], 3),
                        "section": ln["shots"][0], "text": ln["text"]} for ln, (a, b), r in zip(lines, lt, raw)]}
 

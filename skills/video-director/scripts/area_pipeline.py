@@ -19,6 +19,7 @@ import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from area_context import business_hours_text, facts_report, contextual_facts, apply_context, service_errors
+import regional_features
 
 
 def load(path):
@@ -45,7 +46,7 @@ def gate(cfg, evidence, today=None):
         try:
             if sha(s['artifact']) != s['sha256']:
                 errors.append('source changed: ' + s['id'])
-            if s['kind'] in ('official_live', 'naver_live'):
+            if s['kind'] in ('official_live', 'naver_live', 'landmark_live'):
                 checked = dt.datetime.fromisoformat(s['checked_at'])
                 acquired = dt.datetime.fromisoformat(s['acquired_at'])
                 if checked.tzinfo is None or acquired.tzinfo is None:
@@ -60,6 +61,7 @@ def gate(cfg, evidence, today=None):
     db = {b['id']: b for b in load(cfg['db'])['branches']}
     records = {b['id']: b for b in evidence.get('branches', [])}
     errors.extend(service_errors(cfg, db, records))
+    errors.extend(regional_features.evidence_errors(cfg,evidence))
     for asset in load(cfg['visuals'])['assets']:
         if asset.get('rights') in ('owned','partner-licensed') and not Path(asset.get('file','')).expanduser().is_file():
             errors.append('authorized visual file missing: ' + asset.get('branch','?'))
@@ -98,6 +100,12 @@ def gate(cfg, evidence, today=None):
                         errors.append('invalid voice plan window: '+L)
             except (OSError,KeyError,ValueError,TypeError):
                 errors.append('missing/invalid measured voice plan or SRT: '+L)
+            if cfg.get('require_voice_alignment') or files.get('alignment'):
+                try:
+                    from vrew_align import verify_audit
+                    verify_audit(files,timing)
+                except (OSError,KeyError,ValueError,TypeError):
+                    errors.append('missing/invalid source-anchored voice alignment: '+L)
     for b in cfg['branches']:
         r = records.get(b['id'], {}); stored = db.get(b['id'], {})
         if r.get('identity') != 'matched_name_and_address':
@@ -153,7 +161,7 @@ def resolve_config_paths(cfg, base):
     for key in ('db','osm','visuals','brand','pack','evidence','drafts','output'):
         if cfg.get(key): cfg[key] = resolve(cfg[key])
     for voice in cfg.get('voice_inputs',{}).values():
-        for key in ('audio','timing','plan','srt'):
+        for key in ('audio','timing','plan','srt','alignment'):
             if voice.get(key): voice[key] = resolve(voice[key])
     return cfg
 
@@ -252,6 +260,9 @@ def main():
             raise SystemExit('voice probe tag exists; choose a new tag')
         target.write_text(json.dumps(measured,ensure_ascii=False,indent=2))
     f = contextual_facts(A, cfg); pack = load(cfg['pack']); brand = load(cfg['brand'])
+    discrepancy = regional_features.route_discrepancies(f,evidence)
+    if discrepancy and cfg.get('map_route_policy','osm') == 'osm':
+        raise SystemExit('material OSM/Naver route difference: '+', '.join(discrepancy)+'; verify coordinates/network, or select observed_labels_no_geometry with complete navigation evidence')
     asof = max(dt.datetime.fromisoformat(x['checked_at']).date() for x in evidence['sources'] if x['kind'] == 'official_live')
     for L in cfg['langs']:
         pack[L]['date_label'] = asof.strftime('%b %d, %Y') if L == 'EN' else asof.strftime('%Y/%m/%d')
@@ -263,7 +274,9 @@ def main():
         r = by[b['id']]['naver_walk']
         comparisons.append({'id': b['id'], 'osm_exit': b['near_exit'], 'osm_metres': b['walk']['metres'],
                             'naver_exit': r['exit'], 'naver_metres': r['metres'],
-                            'geometry': 'OSM walking network; approximate until exact filmed correspondence is established'})
+                            'display_policy':cfg.get('map_route_policy','osm'),
+                            'material_discrepancy':b['id'] in discrepancy,
+                            'geometry': 'not drawn; provider numbers separate from OSM base map' if cfg.get('map_route_policy')=='observed_labels_no_geometry' else 'OSM walking network; approximate until exact filmed correspondence is established'})
         if str(b['near_exit']) != str(r['exit']):
             raise SystemExit('nearest exit disagreement; review before rendering: ' + b['id'])
     (P / 'area' / ('facts_' + args.tag + '.json')).write_text(json.dumps(f, ensure_ascii=False, indent=2))
@@ -283,7 +296,7 @@ def main():
     receipt = {'config': str(args.config.resolve()), 'evidence_sha256': sha(cfg['evidence']), 'tag': args.tag,
                'inputs_sha256': {k: sha(cfg[k]) for k in ('db', 'pack', 'visuals', 'osm', 'brand', 'evidence')},
                'source_visuals':source_visuals, 'mode': 'area-discovery', 'timing': 'measured Vrew voice' if cfg.get('voice_inputs') else 'picture review; no new narration generated',
-               'voice_inputs_sha256': {L:{k:sha(v) for k,v in files.items() if k in ('audio','timing','plan','srt')} for L,files in cfg.get('voice_inputs',{}).items()}, 'versions': []}
+               'voice_inputs_sha256': {L:{k:sha(v) for k,v in files.items() if k in ('audio','timing','plan','srt','alignment')} for L,files in cfg.get('voice_inputs',{}).items()}, 'versions': []}
     for L, name in zip(cfg['langs'], names):
         voice_input = cfg.get('voice_inputs', {}).get(L)
         if voice_input:
