@@ -76,6 +76,42 @@ class RegionalFeatures(unittest.TestCase):
         R.storage_chooser(A,scene,C.contextual_facts(A,self.cfg),self.cfg,{'EN':{'pick_t':'Choose','shot':'Screenshot'}},'EN',[0,2,4,8,12,16])
         self.assertEqual(scene,old)
 
+    def test_comparison_reframes_all_station_exits_above_card(self):
+        facts=C.contextual_facts(A,self.cfg)
+        scene={'camera':[dict(t=0,x=0,y=0,mpp=1),dict(t=13,x=0,y=0,mpp=1),dict(t=17,x=0,y=0,mpp=1)],
+               'layers':[dict(type='card',sx=60,sy=747,w=960,h=575,rows=[dict(text='Choose by station',size=58)]),
+                         dict(type='label',text='Save',sx=990,sy=710)]}
+        before=copy.deepcopy(scene['camera'][0])
+        R.comparison_layout(A,scene,facts,self.cfg,{'EN':{'pick_t':'Choose by station','shot':'Save'}},'EN',[0,2,4,8,12,16])
+        self.assertEqual(scene['camera'][0],before)
+        proj=A.M.Proj(facts['station']['lat'],facts['station']['lon'])
+        for camera in scene['camera'][1:]:
+            for point in facts['branches']+list(facts['exits'].values()):
+                x,y=proj(point['lat'],point['lon'])
+                sx=540+(x-camera['x'])/camera['mpp'];sy=960-(y-camera['y'])/camera['mpp']
+                self.assertGreaterEqual(sx,170);self.assertLessEqual(sx,910)
+                self.assertGreaterEqual(sy,159);self.assertLessEqual(sy,608)
+        prompt=scene['layers'][1]
+        self.assertGreater(prompt['sy'],747)
+        self.assertLess(prompt['sx'],1020)
+
+    def test_single_station_without_context_does_not_change_layout(self):
+        facts=C.contextual_facts(A,self.cfg);cfg=copy.deepcopy(self.cfg);cfg.pop('station_contexts')
+        scene={'camera':[dict(t=13,x=0,y=0,mpp=1)],'layers':[]};old=copy.deepcopy(scene)
+        R.comparison_layout(A,scene,facts,cfg,{'EN':{}},'EN',[0,2,4,8,12,16])
+        self.assertEqual(scene,old)
+
+    def test_reviewed_access_warning_survives_provider_geometry_removal(self):
+        self.observed();facts=C.contextual_facts(A,self.cfg)
+        self.cfg['route_access_note']={'EN':'Route includes stairs; check before rolling bags.'}
+        scene={'layers':[dict(type='route')],'camera':[]}
+        R.route_labels(A,scene,facts,self.cfg,{'EN':{'cover_note':'coverage'}},'EN')
+        R.access_note(A,scene,self.cfg,'EN',[0,2,5,9,13,17])
+        self.assertEqual(len(scene['layers']),1)
+        self.assertIn('stairs',scene['layers'][0]['text'])
+        self.assertGreater(scene['layers'][0]['in'],2)
+        self.assertLess(scene['layers'][0]['out'],5)
+
     def landmark(self):
         osm=P.load(self.cfg['osm']);next(e for e in osm['elements'] if e['id']==3)['tags']={'name':'Test Hotel'};self.f.save('osm.json',osm)
         self.cfg['landmarks']=[dict(id='hotel',kind='hotel',osm_type='node',osm_id=3,name={L:'Hotel · Test' for L in self.cfg['langs']})]
