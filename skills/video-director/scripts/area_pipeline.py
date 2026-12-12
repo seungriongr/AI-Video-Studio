@@ -376,7 +376,7 @@ def main():
             texts = public_copy(scene,out)
         # Publish-copy packet includes map-baked words too, so semantic review cannot miss them.
         (P / 'review' / f'{L}_{args.tag}_public_copy.json').write_text(json.dumps(texts, ensure_ascii=False, indent=2))
-        row = {'lang': L, 'name': name, 'spec': str(sp), 'duration':dur, 'measured_voice':bool(voice_input), 'steps': []}; receipt['versions'].append(row)
+        row = {'lang': L, 'name': name, 'spec': str(sp), 'duration':dur, 'measured_voice':bool(voice_input), 'layout_review':scene.get('comparison_review',[]), 'steps': []}; receipt['versions'].append(row)
         for script, argv in [('build.py', [str(root / cfg['base']), str(root / name), str(sp)]),
                              ('check.py', [str(root / name)]),
                              ('qa.py', [str(root / name), A.CODE[L], '--no-loop', '--spec', str(sp)])]:

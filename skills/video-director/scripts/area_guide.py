@@ -258,7 +258,7 @@ def words(f, cfg, pack, lang):
     for x, gs in f["best"].items(): groups.setdefault((A["or_"] if lang == "EN" else A["or_"].strip()).join(gs) if len(gs) > 1 else gs[0], []).append(x)
     def xlab(rs):                                  # "Exit 9" / "Exits 6–8" / "Exits 1, 3" (a range counts as plural)
         return ("Exits " if len(rs) > 1 or "–" in rs[0] else "Exit ") + ", ".join(rs) if lang == "EN" else A["exits"](rs)
-    w["exit_rows"] = [] if len(groups) < 2 else [P["exit_row"].format(exits=", ".join(ranges(xs)), exits_lab=xlab(ranges(xs)), to=to)
+    w["exit_rows"] = [] if cfg.get("station_contexts") or len(groups) < 2 else [P["exit_row"].format(exits=", ".join(ranges(xs)), exits_lab=xlab(ranges(xs)), to=to)
                                                  for to, xs in sorted(groups.items(), key=lambda kv: min(int(x) for x in kv[1]))]
     w["every"] = {"TW": "都", "JA": "どちらも" if len(f["branches"]) == 2 else "どこも", "EN": "both" if len(f["branches"]) == 2 else "all"}[lang]
     w["every_cap"] = w["every"][:1].upper() + w["every"][1:]
@@ -384,7 +384,7 @@ def scene(f, cfg, pack, lang, starts, dur, brand):
                     off[a][0] += ux * push; off[a][1] += uy * push
     for k, x in enumerate(sorted(xpts, key=lambda s: int(s.split("-")[0]))):
         nud = {"dx": round(off[x][0], 1), "dy": round(-off[x][1], 1)} if abs(off[x][0]) + abs(off[x][1]) > 2 else {}
-        add({"type": "badge", "x": xpts[x][0], "y": xpts[x][1], "text": x, "in": T_AREA + 0.5 + 0.06 * k, "out": T_END, "fill": GREEN,
+        add({"type": "badge", "x": xpts[x][0], "y": xpts[x][1], "text": f["exits"][x].get("display_number", x), "in": T_AREA + 0.5 + 0.06 * k, "out": T_END, "fill": GREEN,
              "font": "HelveticaNeue-Bold", "size": 34, **nud})
     sx, sy = P(st["lat"], st["lon"])
     # station label on the side farthest from the exit badges and pins (screen px, y down, relative to the station)
@@ -445,7 +445,7 @@ def scene(f, cfg, pack, lang, starts, dur, brand):
         add({"type": "label", "sx": 90, "sy": top - 34, "anchor": "l", "text": Y["brand_tag"], "size": 28, "font": F, "color": INK, "bg": BRAND,
              "in": t0 + 0.3, "out": t_lab})
         # camera: exit + branch (+ the walk) in the free map area above the card
-        pts = line + [bpts[k], xpts[b["near_exit"]]]
+        pts = line + [bpts[k], xpts[b.get("exit_key", b["near_exit"])]]
         free_h = (top - 140) * 0.8
         mpp = fit_mpp(pts, 820, free_h, 0.35, 1.2)
         cx = (min(p[0] for p in pts) + max(p[0] for p in pts)) / 2; cy = (min(p[1] for p in pts) + max(p[1] for p in pts)) / 2

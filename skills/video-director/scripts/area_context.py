@@ -10,7 +10,6 @@ def contextual_facts(A, cfg):
         return A.facts(cfg)
     merged = None
     output = []
-    exit_owners = {}
     for group in groups:
         sub = copy.deepcopy(cfg)
         sub['station'] = group['station']
@@ -34,14 +33,10 @@ def contextual_facts(A, cfg):
                 branch['walk'] = {'metres':route['metres'], 'max_m':route['metres'], 'min':A.geo.minutes(route['metres']),
                                   'min_hi':A.geo.minutes(route['metres']), 'line':route['line']}
             branch['access_selection'] = 'Naver-checked access exit; not a global shortest-route claim'
-            # The current upstream engine keys exits by number. Do not merge two
-            # different stations' equal-number exits into one false map point.
-            owner = exit_owners.get(exit_id)
-            node = group['station']['osm_node']
-            if owner is not None and owner != node:
-                raise ValueError('same-number exits at different stations need separate regional chapters')
-            exit_owners[exit_id] = node
-            merged['exits'][exit_id] = facts['exits'][exit_id]
+            # Map identity includes its station; printed/provider exit stays numeric.
+            key = exit_id + '-' + str(group['station']['osm_node'])
+            branch['exit_key'] = key
+            merged['exits'][key] = dict(facts['exits'][exit_id], display_number=exit_id)
             output.append(branch)
     by = {b['id']: b for b in output}
     if len(by) != len(output):
@@ -51,7 +46,7 @@ def contextual_facts(A, cfg):
     for i, bc in enumerate(cfg['branches']):
         b = by[bc['id']]; b['g'] = A.GLYPH[i]
         merged['branches'].append(b)
-        merged['best'].setdefault(b['near_exit'], []).append(b['g'])
+        merged['best'].setdefault(b['exit_key'], []).append(b['g'])
     merged['station_contexts'] = groups
     merged['early'] = [b['g'] for b in merged['branches'] if b['hours']['open'] == min(x['hours']['open'] for x in merged['branches'])]
     merged['late'] = [b['g'] for b in merged['branches'] if b['hours']['close'] == max(x['hours']['close'] for x in merged['branches'])]

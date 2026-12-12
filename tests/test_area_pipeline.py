@@ -183,10 +183,16 @@ class AreaFixture(unittest.TestCase):
         facts=C.contextual_facts(A,self.cfg)
         self.assertEqual(facts['branches'][0]['near_exit'],'7')
         self.assertIn('not a global shortest',facts['branches'][0]['access_selection'])
-    def test_same_number_at_different_stations_stops(self):
+    def test_same_number_at_different_stations_has_distinct_map_identity(self):
         d=P.load(self.cfg['osm']);next(n for n in d['elements'] if n['id']==11)['tags']['ref']='9';self.save('osm.json',d)
         self.cfg['station_contexts'][1]['verified_access_exit']='9'
-        with self.assertRaisesRegex(ValueError,'same-number'):C.contextual_facts(A,self.cfg)
+        facts=C.contextual_facts(A,self.cfg)
+        self.assertEqual([b['near_exit'] for b in facts['branches']],['9','9'])
+        self.assertEqual(len(facts['exits']),2)
+        self.assertNotEqual(facts['branches'][0]['exit_key'],facts['branches'][1]['exit_key'])
+        self.assertEqual(list(facts['best'].values()),[['A'],['B']])
+        self.assertEqual({e['display_number'] for e in facts['exits'].values()},{'9'})
+        self.assertNotEqual(*[e['lat'] for e in facts['exits'].values()])
     def test_duplicate_branch_station_membership_stops(self):
         self.cfg['station_contexts'].append(copy.deepcopy(self.cfg['station_contexts'][0]))
         with self.assertRaisesRegex(ValueError,'multiple station'):C.contextual_facts(A,self.cfg)

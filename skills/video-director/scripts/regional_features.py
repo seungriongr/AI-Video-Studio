@@ -212,7 +212,56 @@ def landmarks(A, scene, facts, cfg, lang, starts):
             scene['landmark_review'].append(dict(id=item['id'],window=window,status='shown',label_box=list(box)))
 
 
+def comparison_layout(A, scene, facts, cfg, pack, lang, starts):
+    """Keep the regional chooser map and save prompt clear of its growing card."""
+    if not cfg.get('station_contexts') or not scene.get('camera'):
+        return
+    cards=[x for x in scene['layers'] if x.get('type')=='card' and
+           x.get('rows',[{}])[0].get('text')==pack[lang]['pick_t']]
+    if not cards:
+        return
+    card=cards[0]
+    top, bottom = 160, card['sy']-140
+    if bottom<=top:
+        raise ValueError('comparison map has no safe space above the chooser')
+    proj=A.M.Proj(facts['station']['lat'],facts['station']['lon'])
+    points=[proj(b['lat'],b['lon']) for b in facts['branches']]
+    points += [proj(e['lat'],e['lon']) for e in facts['exits'].values()]
+    xs,ys=zip(*points)
+    mpp=max((max(xs)-min(xs))/740,(max(ys)-min(ys))/(bottom-top),.55)
+    cx,cy=(min(xs)+max(xs))/2,(min(ys)+max(ys))/2
+    scene['comparison_review'] = []
+    branches=facts['branches']
+    for i,b in enumerate(branches):
+        for other in branches[i+1:]:
+            x,y=proj(b['lat'],b['lon']);ox,oy=proj(other['lat'],other['lon'])
+            distance=math.hypot(x-ox,y-oy)/mpp
+            if distance<100:
+                scene['comparison_review'].append(dict(status='crowded_primary_points',
+                    branches=[b['g'],other['g']],distance_px=round(distance,1),
+                    action='Review labels/pins; enlarge or split the comparison before finished approval.'))
+    for camera in scene['camera']:
+        if camera['t']>=starts[-2]+.5:
+            camera.update(x=cx,y=cy-(960-(top+bottom)/2)*mpp,mpp=mpp)
+    # Reserve a separate header column for the prompt, inside the white card.
+    card['rows'][0]['size']=A.fit_px(card['rows'][0]['text'],card['rows'][0].get('size',58),640)
+    for layer in scene['layers']:
+        if layer.get('type')=='label' and layer.get('text')==pack[lang]['shot']:
+            layer.update(sx=card.get('sx',60)+card['w']-46,sy=card['sy']+48,anchor='r',size=26)
+
+
+def access_note(A, scene, cfg, lang, starts):
+    """Optional localized warning, supplied only after current navigation review."""
+    text=cfg.get('route_access_note',{}).get(lang)
+    if text:
+        scene['layers'].append(dict(type='label',sx=540,sy=450,text=text,size=28,
+            font=A.LANG[lang]['reg'],color='#6B6B6B',bg='#FFFFFFE6',
+            **{'in':starts[1]+.7,'out':starts[2]-.1,'fade':.2}))
+
+
 def apply(A,scene,spec,facts,cfg,pack,lang,starts):
     route_labels(A,scene,facts,cfg,pack,lang)
     storage_chooser(A,scene,facts,cfg,pack,lang,starts)
+    comparison_layout(A,scene,facts,cfg,pack,lang,starts)
+    access_note(A,scene,cfg,lang,starts)
     landmarks(A,scene,facts,cfg,lang,starts)

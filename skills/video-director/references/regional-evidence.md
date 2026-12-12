@@ -18,7 +18,7 @@ For delivery, each language pack adds `handover_note` and `service_note`: a book
 
 ## Multiple stations
 
-Optional `station_contexts` entries contain `{station:{osm_node,name:{TW,JA,EN}},branch_ids:[...],verified_access_exit:"..."}`. Cover each configured branch exactly once. Each keeps its own station and Naver-checked access exit; overview zoom expands to include the points. A selected access exit is not a global-shortest-route claim. The shared engine keys exits by number: equal-number exits at different stations currently stop and require separate chapters, never a merged false point.
+Optional `station_contexts` entries contain `{station:{osm_node,name:{TW,JA,EN}},branch_ids:[...],verified_access_exit:"..."}`. Cover each configured branch exactly once. Each keeps its own station and Naver-checked access exit; overview zoom expands to include the points. A selected access exit is not a global-shortest-route claim. Station-context maps key each exit by number plus station identity; equal-number exits remain separate points with their own branch/card station names. Printed exit numbers remain unchanged.
 
 ## Storefront photos
 
@@ -91,3 +91,22 @@ Optional `landmarks` entries: `{id,kind:hotel|mall|attraction,osm_type:node|way,
 For merged exported cues, prefer `vrew_align.py project.vrew raw.srt rows.json audio.wav NEW.rows.srt`. It requires exact normalized text across the script, raw SRT and exported word timeline; boundaries within merged cues require a nearby real decoded pause. It refuses inside-word guesses, missing pauses, silent audio and existing outputs. Tool word clocks plus audio pauses are evidence, not independent ASR or subjective pronunciation review. Preserve raw cue boundaries when already exact. Unsupported timelines/playback edits require manual review.
 
 Feed the new rows through `voice_timing.py --rows-out` and normal `voice_fit.py` / placement. Use `require_voice_alignment:true` and add each language's `voice_inputs.alignment` pointing to the new `.alignment.json` receipt. The gate checks original project/audio/script/SRT hashes, aligned output and measured source spans after reading holds. Preserve raw exports and old versions. Listen to each finished voice preview before claiming pronunciation quality; do not stretch speech or spend new TTS quota to repair visual timing.
+
+
+## Regional comparison field lessons
+
+Mode B remains an editorial area guide. Keep Mode A's filmed-walk builder, frame/arrows, templates and data independent; a regional layout correction does not migrate or modify Mode A. Use distinct additive tags and preserve the chosen reference grammar.
+
+Station plus exit is the map identity. `station_contexts` uses separate `exit_key` values even when two stations both have Exit3; `near_exit` and published/provider numbers remain3. Never merge their coordinates or group them as one shared exit. Branch cards must name their station; inspect overview, branch close-ups and chooser screenshots as well as facts JSON.
+
+Compare like with like: Naver Place proximity is not walking navigation, and a partner's promotional walking time is not the current selected route. Record the actual selected origin, destination, mode, distance, time and obstacles after the route has calculated. Use the selected walking result on cards. For example, a vendor's3minutes and navigation's5minutes can share290m; retain the discrepancy instead of rounding down. No fixed branch facts or old coordinates should be reused on a new run. Match exact name, full address and point, with phone where available; street-only inferred positions need uncertainty treatment.
+
+Record stairs/underpasses/crossings in the source observation. A route with stairs is not a step-free suitcase route. Optional `route_access_note:{TW:"…",JA:"…",EN:"…"}` adds a reviewed localized overview warning; supply only requested languages and facts supported by the current navigation record. This warning is not an accessibility certification.
+
+The multi-station chooser reframes its branch/exit anchors into the map area above the actual card and reserves a header column inside the card for the save prompt. Review moving frames: label footprints, nudges and landmarks can still collide even when anchors fit. Move secondary labels or omit them rather than hiding a store/exit or shrinking everything. The live three-store test caught a save badge on top of an exit and a white card covering a branch despite QA0FAIL; such overlaps block a finished label.
+
+Hours compare official storage-service windows; tied earliest opening stays tied, latest collection is separate. Keep this meaningful comparison visible while narrating it. Do not infer delivery cutoffs from these hours. A new test may use only TW; never generate other languages or spend quota merely because three are supported.
+
+Keep small official photos complete in their cards, with original/hash/authorization; their detail is not suitable for invented close-ups. Shorten repeated region names in endings (for example a compact save-map line plus booking CTA) instead of squeezing type. Follow measured voice with reading holds, preserve raw WAV/SRT/project and exact word/pause alignment, and do not regenerate speech solely to repair a visual hold. Report approximate preview, actual listening and native CapCut export separately. No-homepage tests do not require quitting CapCut. Do not upload source photos, voice, private paths or the approved reference video to the Skill repository.
+
+Dense primary branch pairs closer than100 screen pixels are recorded in `scene.comparison_review` and the build receipt `layout_review`. This is a review warning, not an automatic collision solver; distant stations plus nearby branches may need a larger view or a split comparison. Preserve every branch and resolve visible overlaps before claiming finished approval.
