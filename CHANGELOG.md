@@ -2,6 +2,11 @@
 Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Approved reference and finish quality
+- Preserve the Anguk visual family and explicitly user-approved DDM.tw.mov reference through portable text-only style notes.
+- Add evidence-based composition, multilingual typography, rhythm, sound and action acceptance; concrete craft defects can block approval despite technical QA.
+- Follow useful content and natural narration instead of padding to twenty seconds; keep promotion measurement distinct from proven sales outcomes.
+- Reference media, contact sheets, private project paths and account data remain local.
 ### Dongdaemun regional regression fixes
 - Separate observed Naver labels from OSM geometry; reject material disagreements before rendering.
 - Preserve official storage-hour comparisons across stations and reserve subtitle space.

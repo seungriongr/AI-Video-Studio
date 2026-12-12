@@ -139,3 +139,5 @@ director · review · learning · aesthetics · graphic-design · negative-space
 sound-design · spec · capcut-format · pitfalls · styles/ (clean-guide, map-guide, viral-story, cinematic-brand, legacy)
 
 Regional discovery: for verified secondary hotel/mall labels, provider-specific route policy, official service-hour comparison and source-anchored Vrew alignment, follow [regional-evidence.md](references/regional-evidence.md). Preserve prior versions and honor deferred homepage installation.
+
+For BeeLiber regional style upgrades, follow [finish quality](references/finish-quality.md) and the [user-approved DDM reference](references/ddm-approved.md): preserve the Anguk family, diversify with purpose, and let useful content determine duration. For publicity goals also use [acquisition direction](references/acquisition-video.md). Technical QA alone does not establish craft approval.
