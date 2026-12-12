@@ -30,7 +30,8 @@ in `docs/VREW_AUTOMATION.md` (new project "AI 목소리로 시작하기" → AI 
 line → 목소리 사용 → export WAV + SRT). Supervised: inspect the current UI after actions; stop on sign-in, purchase or new-permission prompts. Use existing free quota only when authorized. Never call historical Claude-only APIs from Codex.
 Without it: hand over `.txt` + `.vrew_sheet.md`; the user exports audio (wav/mp3; if only MP4, export MP4 —
 voice_fit extracts the audio) + SRT → `$P/voice/<stem>.vrew.wav` (+ `.vrew.srt`).
-Then re-cut the tool's SRT to one cue per row (tools join/split clips):
+For merged regional cues with a saved Vrew project, use `vrew_align.py` and the source-hash audit described in [regional evidence](../video-director/references/regional-evidence.md); do not call character-ratio cuts exact.
+Otherwise re-cut the tool's SRT to one cue per row (tools join/split clips):
 `python3 -I $S/scripts/srt_split.py $P/voice/<stem>.vrew.srt $P/voice/<stem>.json <audio> $P/voice/<stem>.vrew.rows.srt`.
 
 ## Step 3 — Fit the real voice (automated, tested with macOS voices)

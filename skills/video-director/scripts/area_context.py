@@ -1,6 +1,7 @@
 """Service and station context for the shared Mode B engine (no upstream writes)."""
 import copy
 import math
+import regional_features
 
 
 def contextual_facts(A, cfg):
@@ -62,6 +63,7 @@ def apply_context(A, scene, spec, facts, cfg, pack, lang, starts):
     """Keep station names and service meaning in all data-baked cards."""
     delivery = cfg.get('service', 'storage') == 'airport_delivery'
     if not delivery and not cfg.get('station_contexts'):
+        regional_features.apply(A,scene,spec,facts,cfg,pack,lang,starts)
         return
     font = A.LANG[lang]['font']; regular = A.LANG[lang]['reg']
     station_name = lambda b: b.get('station_context', cfg['station'])['name'][lang]
@@ -69,8 +71,12 @@ def apply_context(A, scene, spec, facts, cfg, pack, lang, starts):
     # never presented as a shared exit. Original primary station label remains.
     proj = A.M.Proj(facts['station']['lat'], facts['station']['lon'])
     nodes = {e['id']:e for e in A.load(cfg['osm'])['elements'] if e['type'] == 'node'}
-    for group in cfg.get('station_contexts', [])[1:]:
-        n = nodes[group['station']['osm_node']]; x,y = proj(n['lat'], n['lon'])
+    seen_stations = {cfg['station']['osm_node']}
+    for group in cfg.get('station_contexts', []):
+        station_id = group['station']['osm_node']
+        if station_id in seen_stations: continue
+        seen_stations.add(station_id)
+        n = nodes[station_id]; x,y = proj(n['lat'], n['lon'])
         scene['layers'].append({'type':'label','x':x,'y':y,'dy':90,'text':group['station']['name'][lang],
                                 'size':32,'font':font,'color':'#FFFFFF','bg':'#1F8F4E',
                                 'in':starts[1]+0.4,'out':starts[2]+0.3,'fade':0.3})
@@ -136,6 +142,7 @@ def apply_context(A, scene, spec, facts, cfg, pack, lang, starts):
                     camera['y'] -= 80 * camera['mpp']
     if matched != {b['id'] for b in facts['branches']}:
         raise ValueError('not all branch service/station cards adapted')
+    regional_features.apply(A,scene,spec,facts,cfg,pack,lang,starts)
 
 
 def facts_report(A, facts, cfg):

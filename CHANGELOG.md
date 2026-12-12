@@ -2,6 +2,12 @@
 Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Dongdaemun regional regression fixes
+- Separate observed Naver labels from OSM geometry; reject material disagreements before rendering.
+- Preserve official storage-hour comparisons across stations and reserve subtitle space.
+- Add verified hotel/mall/attraction secondary map labels with source hashes and crowded-label reporting.
+- Align merged Vrew cues with exported word clocks and decoded pauses; validate source hashes and measured source spans.
+- Add portable regional-feature regression tests; no private pilot data/media included.
 ### Regional evidence / Codex upgrade
 - Optional `install.sh --codex` soft links; keep existing skill folders and unrelated links, including Claude installations.
 - `area_pipeline.py` / `area_context.py`: current official/Naver evidence, delivery-versus-storage checks, explicit shop business hours distinct from delivery deadlines, project-scoped official-photo provenance and file hashes.

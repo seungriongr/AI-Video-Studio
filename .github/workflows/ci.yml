@@ -26,5 +26,6 @@ jobs:
         run: |
           python3 -I tests/test_portable.py
           python3 -I tests/test_area_pipeline.py
+          python3 -I tests/test_regional_features.py
       - name: end-to-end (synthetic footage, fake CapCut folder)
         run: zsh tests/e2e.sh
