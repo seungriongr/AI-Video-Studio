@@ -8,7 +8,7 @@ After structural and approximate visual QA, review with fresh eyes (separate rev
 | Facts/navigation | evidence ledger, shop/sign names, each turn/arrow, prices/hours/terminals, no unsupported promises | hard block; camera pan alone cannot confirm or disprove a turn |
 | Visual | inspect storyboard/actual frames; readability, safe zones, focal point, contrast, style coherence | critical obstruction blocks; advisory aesthetics revise |
 | Creative | hook matches payoff, purposeful cuts, no filler, sufficient arrival/service evidence | score and revise if necessary |
-| Aesthetic/creative | after technical QA passes: independent critique on the motion preview (`critique.md`) — bland, monotonous, cheap, templated, over-decorated, emotionless; each finding with a better solution | never a hard block; the top three changes are made or explicitly declined with a reason |
+| Aesthetic/creative | after technical QA passes: independent critique on the motion preview (`critique.md`) — bland, monotonous, cheap, templated, over-decorated, emotionless; each finding with a better solution | concrete craft defects can block an approved/finished label under [finish-quality.md](finish-quality.md); resolve findings or disclose REVISE/UNVERIFIED status |
 | Language/audio | three natural localizations, consistent facts, speech fits, pronunciation, mix and rights | factual/timing issues block; untested TTS or resource remains UNVERIFIED |
 
 Use PASS / FAIL / WARN / UNVERIFIED / N/A; every finding has timestamp, observed evidence, severity and action. A pan mismatch is always a mandatory review WARN. Confirm true walking direction from successive frames/user; if unresolved omit the arrow or ask, never blindly flip it. Choose --no-loop when the style does not require a seamless loop. Review warnings against style rather than treating a generic threshold as universal.
@@ -32,3 +32,5 @@ Iterate while the work still has real room to improve and the budget allows; nev
   ≤ 30 min machine time, ≤ 10 extra TTS credits (re-voice only when the copy changed), no paid service, ≤ 4
   independent reviews. `area_guide.py status <project>` prints builds, machine time, scores and continue/stop.
 - Installation still needs: 0 FAIL, facts re-checked, Mode A regression unchanged, existing projects unchanged.
+
+For this user's BeeLiber regional work, use [finish-quality.md](finish-quality.md) for the Anguk/DDM approved style, natural duration, phone-size typography and separate motion/listening acceptance. User acceptance and reviewer evidence are separate signals; neither should be invented.
