@@ -95,6 +95,17 @@ class RegionalFeatures(unittest.TestCase):
         self.assertGreater(prompt['sy'],747)
         self.assertLess(prompt['sx'],1020)
 
+    def test_dense_primary_points_are_reported_without_hiding_a_store(self):
+        facts=C.contextual_facts(A,self.cfg)
+        close=copy.deepcopy(facts['branches'][0]);close.update(id='third',g='C',lat=close['lat']+.00001)
+        facts['branches'].append(close)
+        scene={'camera':[dict(t=13,x=0,y=0,mpp=1)],
+               'layers':[dict(type='card',sx=60,sy=747,w=960,h=575,rows=[dict(text='Choose',size=58)])]}
+        R.comparison_layout(A,scene,facts,self.cfg,{'EN':{'pick_t':'Choose','shot':'Save'}},'EN',[0,2,4,8,12,16])
+        warnings=scene['comparison_review']
+        self.assertTrue(any(w['branches']==['A','C'] for w in warnings))
+        self.assertEqual(len(facts['branches']),3)
+
     def test_single_station_without_context_does_not_change_layout(self):
         facts=C.contextual_facts(A,self.cfg);cfg=copy.deepcopy(self.cfg);cfg.pop('station_contexts')
         scene={'camera':[dict(t=13,x=0,y=0,mpp=1)],'layers':[]};old=copy.deepcopy(scene)

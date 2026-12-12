@@ -230,6 +230,16 @@ def comparison_layout(A, scene, facts, cfg, pack, lang, starts):
     xs,ys=zip(*points)
     mpp=max((max(xs)-min(xs))/740,(max(ys)-min(ys))/(bottom-top),.55)
     cx,cy=(min(xs)+max(xs))/2,(min(ys)+max(ys))/2
+    scene['comparison_review'] = []
+    branches=facts['branches']
+    for i,b in enumerate(branches):
+        for other in branches[i+1:]:
+            x,y=proj(b['lat'],b['lon']);ox,oy=proj(other['lat'],other['lon'])
+            distance=math.hypot(x-ox,y-oy)/mpp
+            if distance<100:
+                scene['comparison_review'].append(dict(status='crowded_primary_points',
+                    branches=[b['g'],other['g']],distance_px=round(distance,1),
+                    action='Review labels/pins; enlarge or split the comparison before finished approval.'))
     for camera in scene['camera']:
         if camera['t']>=starts[-2]+.5:
             camera.update(x=cx,y=cy-(960-(top+bottom)/2)*mpp,mpp=mpp)
