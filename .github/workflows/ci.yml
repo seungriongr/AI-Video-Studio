@@ -29,3 +29,12 @@ jobs:
           python3 -I tests/test_regional_features.py
       - name: end-to-end (synthetic footage, fake CapCut folder)
         run: zsh tests/e2e.sh
+
+  mode-a-hdr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: install media tools for anonymous color regression
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Mode A HDR/SDR metadata and synthetic media tests
+        run: python3 -I tests/test_hdr_sdr.py --require-media-tools
