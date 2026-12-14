@@ -50,7 +50,7 @@ def classify(stream):
         return 'HLG' if transfer == 'arib-std-b67' else 'PQ'
     if transfer == 'bt709' and stream.get('color_primaries') == 'bt709' and stream.get('color_space') == 'bt709':
         return 'SDR'
-    raise ValueError('unconfirmed transfer/primaries; inspect source instead of guessing HDR')
+    raise ValueError('unconfirmed transfer/primaries/matrix: ' + str((transfer, stream.get('color_primaries'), stream.get('color_space'))) + '; inspect source instead of guessing HDR')
 
 
 def tone_filter(curve='hable', peak=10.0, npl=100.0):

@@ -47,10 +47,13 @@ FF=shutil.which('ffmpeg');FP=shutil.which('ffprobe')
 class Media(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name)
-        self.hdr=self.root/'hdr.mkv';self.sdr=self.root/'sdr.mkv'
+        self.hdr=self.root/'hdr.mp4';self.sdr=self.root/'sdr.mp4'
         for path,trc,prim,matrix in [(self.hdr,'arib-std-b67','bt2020','bt2020nc'),(self.sdr,'bt709','bt709','bt709')]:
             subprocess.run([FF,'-v','error','-f','lavfi','-i','testsrc2=size=64x96:rate=30:duration=0.4',
-                '-pix_fmt','yuv420p10le','-c:v','ffv1','-threads','1','-color_trc',trc,'-color_primaries',prim,'-colorspace',matrix,'-n',str(path)],check=True)
+                '-pix_fmt','yuv420p','-c:v','libx264','-preset','ultrafast','-threads','1','-color_range','tv','-color_trc',trc,'-color_primaries',prim,'-colorspace',matrix,'-n',str(path)],check=True)
+        for path,expected in [(self.hdr,'HLG'),(self.sdr,'SDR')]:
+            metadata=H.probe(path,FP)['streams'][0]
+            self.assertEqual(H.classify(metadata),expected,metadata)
         self.spec=dict(sources=[dict(path=str(p),durationUs=400000,width=64,height=96) for p in [self.hdr,self.sdr]],
             shots=[dict(file=0,src=0,dur=.3,speed=1,volume=0),dict(file=1,src=0,dur=.3,speed=1,volume=0)],
             texts=[dict(text='Synthetic caption',shot=0,x=0,y=0,scale=.5)],arrows=[],stickers=[],graphics=[])
