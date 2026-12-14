@@ -50,6 +50,7 @@ class Media(unittest.TestCase):
         self.hdr=self.root/'hdr.mp4';self.sdr=self.root/'sdr.mp4'
         for path,trc,prim,matrix in [(self.hdr,'arib-std-b67','bt2020','bt2020nc'),(self.sdr,'bt709','bt709','bt709')]:
             subprocess.run([FF,'-v','error','-f','lavfi','-i','testsrc2=size=64x96:rate=30:duration=0.4',
+                '-vf',f'setparams=color_primaries={prim}:color_trc={trc}:colorspace={matrix}:range=limited',
                 '-pix_fmt','yuv420p','-c:v','libx264','-preset','ultrafast','-threads','1','-color_range','tv','-color_trc',trc,'-color_primaries',prim,'-colorspace',matrix,'-n',str(path)],check=True)
         for path,expected in [(self.hdr,'HLG'),(self.sdr,'SDR')]:
             metadata=H.probe(path,FP)['streams'][0]
