@@ -94,6 +94,9 @@ Workspace (config `workspace`): `Input/` (read-only footage), `Brand/` (licensed
 | facts / decisions | `$P/plan.md`, `$P/notes.md`, `$P/footage.sha1` | |
 LANG = TW / JA / EN (or your profile's codes).
 
+## Mode A source color
+For overbright HDR filmed routes, read [HDR to SDR preparation](references/hdr-sdr.md) before overlays. This opt-in Mode A helper preserves originals, narration and old versions; Mode B is unchanged.
+
 ## Pipeline
 1. **Probe & protect**: `bin/probe_media <file>` → `spec.sources`; `shasum Input/<file> > $P/footage.sha1` (from workspace).
 2. **Analyse footage**: `bin/analyze_video <file> $P/analysis 0.5 2` (look at every sheet) · `bin/pan_track <file> 0.5`

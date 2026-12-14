@@ -24,6 +24,8 @@ quality bar. Never merge them into one video, and never force one mode's structu
 The existing production flow: footage analysis, cut, route arrows, landmarks, subtitles, voice, brand cover and end
 card. It is kept as it is. A map can appear as a short orientation shot, but the real walk is the story.
 
+For overbright HDR route footage, use [source-level HDR to SDR preparation](hdr-sdr.md) before brand/text compositing; do not apply it to Mode B maps.
+
 Mode A quality bar:
 - the route is correct and unambiguous;
 - every turn is backed by footage;
